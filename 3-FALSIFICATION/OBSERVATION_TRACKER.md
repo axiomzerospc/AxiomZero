@@ -4,6 +4,22 @@
 *See `STEWARDSHIP.md §3.2` for the data integration protocol.*  
 *Self-executing check: `python src/core/falsification_check.py --beta [value] --sigma [uncertainty]`*
 
+> **Dual-publication system active (v10.28+):** This tracker is the
+> observation-by-observation routing layer. All claims are simultaneously
+> published at:
+> - `docs/TRUTH_LAYER.md` — full derivation context and gap accounting
+> - `docs/GATEKEEPER_SUMMARY.md` — concise PASS/TENSION/FALSIFIED verdicts
+> - `docs/CLAIM_MASTER_BOARD.md` — canonical single-source claim registry
+>
+> All five finish-line lanes are active simultaneously:
+> - **Lane A:** P16 closure hardgate
+> - **Lane B:** P28 / α_GW architecture frontier
+> - **Lane C:** Observational integration (DESI DR2/DR3, CMB-S4, JUNO, Hyper-K, LiteBIRD)
+> - **Lane D:** Stress / robustness protection
+> - **Lane E:** Truth-sync docs and release governance
+>
+> No lane is queued behind another. All run concurrently.
+
 ---
 
 ## Decision Tree (LiteBIRD / CMB-S4)
@@ -30,10 +46,29 @@ Execute immediately with: `python src/core/falsification_check.py --beta VALUE -
 | **P1b** | Cosmic birefringence — (5,6) shadow sector | β | **0.273° ± 0.007°** | LiteBIRD | ~2032 | 🟡 PENDING — second viable lossless branch | 2026-05-04 | Await LiteBIRD; discriminated from P1 at 2.9σ |
 | **P2** | CMB scalar spectral index | nₛ | **0.9635** | Planck 2018, ACT DR6, SPT-3G | Ongoing | 🟢 CONSISTENT — Planck: 0.9649±0.0042 (0.33σ) | 2026-05-04 | Monitor if error bar tightens below ±0.002; check ACT DR6 |
 | **P3** | Tensor-to-scalar ratio (braided) | r | **0.0315** | BICEP/Keck, CMB-S4 | ~2030 | 🟢 CONSISTENT — BICEP/Keck: r<0.036 (UM: 0.0315 ✓) | 2026-05-04 | Await CMB-S4; falsified if r<0.01 or r>0.036 confirmed |
-| **P4** | Dark energy equation of state | wₐ (CPL parametrization) | **wₐ = 0** (frozen radion) | DESI Year 1–3 | Ongoing (Y3: ~2026) | 🟠 TENSION — DESI Y1: wₐ≠0 at 2.1σ; wₐ=0 disfavoured | 2026-05-04 | **HIGH PRIORITY:** Integrate DESI Y3 results within 30 days of publication |
-| **P5** | CMB acoustic peak amplitude | A_s | Suppressed ×4.2–6.1 vs ΛCDM (OPEN: α_GW UV-brane parameter) | Planck, CMB-S4 | ~2030 | 🔴 OPEN GAP — suppression quantified but α_GW not geometrically fixed | 2026-05-04 | Document as open; do not claim resolution without α_GW derivation |
-| **P6** | PMNS solar mixing angle (GUT scale) | sin²θ₁₂ | 4/15 ≈ 0.267 (GUT) → ~0.267 (M_Z, 1-loop) | Ongoing neutrino experiments | Ongoing | 🔴 OPEN GAP — 13% gap vs PDG 0.307; 1-loop RGE insufficient | 2026-05-04 | Document as open; 2-loop or threshold corrections required |
+| **P4** | Dark energy equation of state | wₐ (CPL parametrization) | **wₐ = 0** (frozen radion) | DESI DR2 / DR3 | DR2 published; DR3 ~2027 | 🟠 HIGH_TENSION — DESI DR2 BAO-only: 2.07σ; combined: 2.75σ; UM not yet falsified | 2026-05-09 | **HIGH PRIORITY:** route DESI DR3 / Year 5 with `full_dr2_gap_report()` within 30 days of publication; sync `kk_de_wa_cpl.py`, this tracker, and the canonical falsifier feed same day |
+
+> **DESI Y3 Routing Protocol (execute immediately on publication):**
+> ```python
+> # src/core/desi_year3_monitor.py — run with actual Y3 values
+> route_desi_y3(wa, sigma):
+>     if sigma >= 3.0 and abs(wa) > 0:
+>         verdict = "FALSIFIED — frozen radion mechanism excluded; wₐ≠0 confirmed"
+>         # Required action: mark P28/T1 FALSIFIED in CLAIM_MASTER_BOARD.md
+>         # Required action: open retraction issue; update WAVE_CHANGELOG.md
+>     elif sigma >= 2.5:
+>         verdict = "HIGH TENSION — imminent falsification risk; escalate monitoring"
+>     elif sigma < 2.1:
+>         verdict = "RESOLVED — tension reduced; frozen radion consistent"
+>     else:
+>         verdict = "TENSION MAINTAINED at {sigma}σ — monitor Y4"
+>     # Update: OBSERVATION_TRACKER.md, CLAIM_MASTER_BOARD.md, TRUTH_LAYER.md same day
+> ```
+> Full truth context: `docs/TRUTH_LAYER.md §3 T1`
+| **P5** | CMB acoustic peak amplitude | A_s | Suppressed ×4.2–6.1 vs ΛCDM (α_GW Casimir bound now narrowed to 4.2e-10–4.8e-10) | Planck, CMB-S4 | ~2030 | 🟠 OPEN BUT NARROWED — suppression band reduced; full geometric closure still pending | 2026-05-08 | Keep gap open; do not claim full resolution until α_GW is fully derived from UV-brane geometry |
+| **P6** | PMNS solar mixing angle (Route A) | sin²θ₁₂ | **0.302252** (Route A: 1/3 − 1/(6n_w) + 1/(6k_CS)) → 1.55% from PDG | Ongoing neutrino experiments | Ongoing | 🟢 CONSISTENT — Route A geometric (1.55% from PDG 0.307); Route B (4/15) retired (see v10.27 route consolidation hardgate) | 2026-05-08 | Monitor NuFIT updates; P18 promoted to GEOMETRIC_PREDICTION in mas_tracker v10.27 |
 | **P7** | Cold fusion: φ-enhanced Gamow factor / COP | Excess heat at predicted COP | Falsifiable COP prediction (Pillar 15) | Calorimetry experiments | Ongoing | 🟡 PENDING — no confirmed measurement; prediction explicitly framed as falsifiable | 2026-05-04 | Monitor LENR experimental literature |
+| **P8** | Lab-scale CP asymmetry in certified (5,7) condensed matter | \(A_{CP}^{lab}=(\Gamma_+-\Gamma_-)/(\Gamma_++\Gamma_-)\) | **Order \(10^{-5}\)** (geometry-transfer target from \(J_{geo}\)) | JJ/SQUID arrays; topological-insulator winding devices | Now | 🟡 PENDING — no decision-grade \(\sigma_A\le10^{-5}\) campaign logged yet | 2026-05-09 | Launch paired-conjugate protocol campaign with topology-swap and sign-reversal controls; falsify if null at \(10^{-5}\) sensitivity with certified topology |
 
 ---
 
@@ -47,7 +82,7 @@ Execute immediately with: `python src/core/falsification_check.py --beta VALUE -
 | **D4** | Higgs VEV from geometry | v_EW = 246.22 GeV | Within 0.10% | ✅ DERIVED (Pillar 139) | |
 | **D5** | sin²θ_W, αs from SU(5) orbifold | EW mixing angle | GUT-scale derivation | ✅ PROVED (Pillar 94) | |
 | **D6** | Λ_QCD from AdS/QCD KK spectrum | QCD confinement scale | ρ meson as first KK gluon: 198 MeV vs PDG 332 MeV (factor 1.7) | 🟡 CONSTRAINED — AdS/QCD order-of-magnitude (dilaton factor input) | Pillar 162 |
-| **D7** | A_s normalization: Casimir energy naturally bounds α_GW | CMB amplitude | α_GW ~ O(10⁻¹⁰) from Casimir energy | ⚠️ NATURALLY BOUNDED — within factor ~5; not precisely fixed | Pillar 165 |
+| **D7** | A_s normalization: Casimir energy naturally bounds α_GW | CMB amplitude | α_GW ∈ [4.2×10⁻¹⁰, 4.8×10⁻¹⁰] (Casimir bound interval) | 🟡 CONSTRAINED — bounded to factor-5 envelope; exact UV-brane closure still open | Pillar 165 + v10.28 α_GW closure attempt |
 
 ---
 
@@ -56,9 +91,9 @@ Execute immediately with: `python src/core/falsification_check.py --beta VALUE -
 | # | Gap | Status | Module | Action |
 |---|-----|--------|--------|--------|
 | **G1** | ADM 3+1 decomposition of time parameterization | 🔴 REAL GAP — qualitative claim survives; quantitative rate requires full ADM | `src/core/delay_field.py` (Pillar 41 partial) | Future work; do not claim resolved |
-| **G2** | CMB peak amplitude suppression ×4.2–6.1 | 🔴 OPEN — α_GW UV-brane parameter not geometrically fixed | `src/core/cmb_acoustic_amplitude_rg.py` (Pillar 149) | Do not claim resolved without α_GW derivation |
-| **G3** | DESI wₐ = 0 vs DESI Y1 2.1σ tension | 🟠 MONITORED — frozen radion predicts wₐ = 0 | `src/core/kk_de_wa_cpl.py` (Pillar 155) | **Integrate DESI Y3 within 30 days** |
-| **G4** | sin²θ₁₂ 13% gap at M_Z | 🔴 OPEN — 1-loop RGE insufficient | `src/core/pmns_solar_rge_correction.py` (Pillar 163) | 2-loop or threshold corrections needed |
+| **G2** | CMB peak amplitude suppression ×4.2–6.1 | 🟠 OPEN BUT NARROWED — α_GW bounded to [4.2×10⁻¹⁰, 4.8×10⁻¹⁰] Casimir interval; RS1 UV-brane Casimir estimate is ~4.3×10⁻⁶⁵ (55 orders below interval); exact UV-brane value cannot be derived from 5D UM inputs alone — requires UV-brane localized kinetic term from 10D string embedding. CMB-S4 cannot distinguish individual values within the interval. Status: **OPEN_NARROWED** (Agent Alpha audit, 2026-05-09). | `src/core/cmb_acoustic_amplitude_rg.py`, `src/core/alpha_gw_casimir_closure.py`, `src/core/alpha_gw_uv_brane_derivation.py` | Keep open until UV-brane c_UV is computed from 10D string embedding. Missing ingredient: UV-brane localized kinetic term normalization from brane intersection or 10D supergravity calculation. |
+| **G3** | DESI wₐ = 0 vs DESI DR2 (Year 3) HIGH TENSION | 🟠 HIGH_TENSION — DESI DR2 (arXiv:2503.14738, March 2025) IS the 3-year data; BAO-only: 2.07σ; combined BAO+CMB+SNe: 2.75σ; frozen radion predicts wₐ = 0; neither case reaches 3σ falsification threshold; NOT FALSIFIED | `src/core/kk_de_wa_cpl.py`, `src/core/desi_year3_monitor.py`, `src/core/desi_dr2_gap_report.py` (Pillars 155, 160) | **ROUTING EXECUTED (Agent Gamma, 2026-05-09):** `full_dr2_gap_report()` run; BAO-only 2.07σ TENSION, combined 2.75σ HIGH_TENSION, both < 3σ. Await DESI DR3/Y5 (~2027): DR3-S6 scenario (wₐ ≈ −0.62, σ=0.18) → 3.44σ FALSIFIED. Run `full_dr2_gap_report()` on DR3 within 30 days. |
+| **G4** | sin²θ₁₂ Route A consolidation | ✅ CLOSED (v10.27) — Route A (1.55% from PDG); Route B (4/15, 13% residual) retired as incomplete GUT BC | `src/core/neutrino_p18_route_consolidation.py` | P18 promoted to GEOMETRIC_PREDICTION in mas_tracker v10.27 |
 
 ---
 
@@ -73,6 +108,8 @@ Execute immediately with: `python src/core/falsification_check.py --beta VALUE -
 | 2022 | BICEP/Keck r < 0.036 | Tensor-to-scalar ratio constraint | CONSISTENT — r_braided = 0.0315 satisfies bound | arXiv:2203.16556 | Resolved Admission 3 in FALLIBILITY.md (Pillar 27) |
 | 2018 | Planck nₛ = 0.9649 ± 0.0042 | CMB spectral index | CONSISTENT — predicted 0.9635 is 0.33σ from central value | Planck 2018 X | Reference value in `inflation.py` |
 | 2024 | DESI Year 1 dark energy | wₐ ≠ 0 at 2.1σ | 🟠 TENSION — UM predicts wₐ = 0 (frozen radion) | arXiv:2404.03002 | Flagged as OPEN in Pillar 155/160; tracked as G3 above |
+| 2025 | DESI DR2 = Year 3 BAO-only (arXiv:2503.14738) | w₀ = −0.838 ± 0.072, wₐ = −0.62 ± 0.30 | 🟠 TENSION — BAO-only: 2.07σ on wₐ; below 3σ falsification threshold; UM wₐ=0 NOT FALSIFIED | DESI Collaboration (2025), arXiv:2503.14738 | `src/core/desi_dr2_gap_report.py::execute_dr2_bao_routing()` executed; route=TENSION; sync kk_de_wa_cpl.py and canonical falsifier feed |
+| 2025 | DESI DR2 = Year 3 BAO+CMB+SNe combined (arXiv:2503.14738) | wₐ ≈ −0.55 ± 0.20 (combined), significance up to 3-4σ vs ΛCDM | 🟠 HIGH_TENSION — combined analysis: 2.75σ from UM wₐ=0; still below 3σ UM-falsification threshold; NOT FALSIFIED | DESI Collaboration (2025), arXiv:2503.14738 | `src/core/desi_dr2_gap_report.py::execute_dr2_combined_routing()` executed; route=TENSION (2.75σ < 3σ). If DR3 confirms wₐ ≈ −0.62 with σ=0.18 → 3.44σ FALSIFIED. |
 
 ---
 
@@ -80,11 +117,13 @@ Execute immediately with: `python src/core/falsification_check.py --beta VALUE -
 
 | Date | Experiment | Observable | UM Prediction | σ Resolution | Action |
 |------|-----------|------------|---------------|--------------|--------|
-| ~2026 | DESI Year 3 | wₐ, w₀ | wₐ = 0 | Better than Y1 | Integrate within 30 days; potential falsifier if tension exceeds 3σ |
+| **2025 (published)** | **DESI DR2 = Year 3 (EXECUTED)** | wₐ, w₀ | wₐ = 0 | BAO-only: 2.07σ TENSION; combined: 2.75σ HIGH_TENSION; both < 3σ | **ROUTING EXECUTED 2026-05-09** — `src/core/desi_dr2_gap_report.py::full_dr2_gap_report()` run; verdict: NOT FALSIFIED. 7-scenario DR3/Y5 table built. Next: DESI DR3/Y5 (~2027) — if wₐ ≈ −0.62 with σ=0.18 → 3.44σ FALSIFIED. Run `full_dr2_gap_report()` on DR3 publication within 30 days. |
+| ~2027 | JUNO | Δm²₃₁ | 2.400e-3 eV² (2.18% below PDG) | ~0.5% | Run `src/core/hyperk_juno_dm31_readiness.py::hyperk_juno_falsifier_routing()`. Tension = 2.18%/0.5% = 4.4σ → FALSIFIED if central value holds at PDG. |
 | ~2027 | ACT DR6 (full) | nₛ | 0.9635 | ±0.003 or better | Monitor if error bar tightens; check 0.33σ status |
+| ~2028 | Hyper-Kamiokande | Δm²₃₁ | 2.400e-3 eV² | ~1% | Tension = 2.18σ → TENSION (not FALSIFIED). Run `hyperk_juno_falsifier_routing()`. |
 | ~2028 | Simons Observatory | β, nₛ, r | β ∈ {0.273°, 0.331°} | σ_β ~ 0.05° | First sub-0.1° β measurement; may begin discrimination |
-| ~2030 | CMB-S4 | β, r, A_s | r < 0.036; β ∈ {0.273°, 0.331°} | σ_β ~ 0.01° | Near-definitive β test; could discriminate (5,6)/(5,7) sectors |
-| ~2032 | **LiteBIRD** | **β** | **β ∈ {0.273°, 0.331°} ± 0.007°** | **σ_β ~ 0.02°** | **PRIMARY EVENT — run falsification_check.py immediately upon publication** |
+| ~2030 | CMB-S4 | β, r, n_s | r = 0.0315; β ∈ {0.273°, 0.331°} | σ_r ~ 0.001, σ_ns ~ 0.002 | **Run `src/core/cmbs4_ns_r_joint_falsifier.py::joint_ns_r_verdict()`. FALSIFIED if r < 0.010 at 3σ or n_s ∉ [0.955, 0.972] at <0.001.** |
+| ~2032 | **LiteBIRD** | **β** | **β ∈ {0.273°, 0.331°} ± 0.007°** | **σ_β ~ 0.02°** | **PRIMARY EVENT — run `src/core/litebird_gap_hardening.py::classify_beta()` and `falsification_check.py` immediately. Check inter-sector gap (0.29°, 0.31°) as separate falsifier.** |
 | ~2032 | LiteBIRD | r | 0.0315 | σ_r ~ 0.001 | Secondary test; constrains braided sound speed |
 
 ---
@@ -93,7 +132,7 @@ Execute immediately with: `python src/core/falsification_check.py --beta VALUE -
 
 1. **When new data arrives:** Update the relevant row in "Observational Record" within 30 days.
 2. **When a gap closes:** Update the gap row and update FALLIBILITY.md simultaneously. Do not close a gap here without closing it in FALLIBILITY.md.
-3. **When LiteBIRD publishes:** Run `python src/core/falsification_check.py --beta VALUE --sigma UNCERTAINTY` and follow the output instructions. Update the P1/P1b rows and commit the result.
+3. **When LiteBIRD publishes:** clear the `litebird_readiness_hardening.py` checklist, run `python src/core/falsification_check.py --beta VALUE --sigma UNCERTAINTY`, and record the verdict in this tracker and the canonical falsifier feed in the same update.
 4. **Status codes:**
    - ✅ DERIVED / PROVED — mathematical theorem or algebraic identity
    - 🟢 CONSISTENT — observationally validated, not discriminating

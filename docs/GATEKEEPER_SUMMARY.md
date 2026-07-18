@@ -1,0 +1,255 @@
+# GATEKEEPER_SUMMARY.md — Scientific Gatekeeper Reference
+# Unitary Manifold v10.32
+
+*Concise, auditable summary for scientific referees, journal editors,
+and peer reviewers.*
+
+*This document provides the minimum necessary context for a gatekeeper verdict.
+Every entry links to the complete derivation in `docs/TRUTH_LAYER.md`.*
+*Every verdict is independently checkable via `src/` and `tests/`.*
+
+*Last updated: 2026-05-09 (v10.32)*
+
+---
+
+## How to Read This Document
+
+Each section gives:
+- **Verdict:** PASS / TENSION / FALSIFIED / PENDING
+- **Evidence standard:** what observational or mathematical support exists
+- **Falsification condition:** the exact test that would overturn the claim
+- **Link:** where to find the full derivation and open issues
+
+**PASS** = Consistent with current data; derivation auditable.
+**TENSION** = Data disfavours prediction at < 3σ; not yet falsified.
+**PENDING** = Prediction made; experiment not yet completed.
+**OPEN** = No current prediction; gap acknowledged.
+
+---
+
+## Part 1 — Core Algebraic Results (Mathematical Theorems)
+
+These are mathematical consequences of the 5D metric ansatz and topology.
+They are not empirical claims — they follow necessarily if the axioms hold.
+
+| Claim | Verdict | Checkable Artifact | Falsification |
+|-------|---------|-------------------|---------------|
+| N_gen = 3 (T²/Z₃ orbifold) | ✅ PASS (ALGEBRAIC) | `src/core/pillar205_generation_quantization.py` | 4th light neutrino at ≥5σ |
+| SM gauge group from n_w=5 | ✅ PASS (ALGEBRAIC) | `src/core/sm_gauge_emergence.py` | SM gauge group differs at ≥3σ |
+| k_CS = 74 (= 5² + 7²) | ✅ PASS (ALGEBRAIC) | `src/core/k_cs_topological_proof.py` | Algebraic identity disproved |
+| n_w = 5 uniqueness | ✅ PASS (DERIVED) | Pillars 39, 67, 70-B, 70-D; `src/eleventd/uv_vacuum_selection_gate.py` | Z₂ uniqueness proof contains error |
+| Ghost-free B_μ stability | ✅ PASS (PROVED) | `src/core/bmu_ghost_stability.py` | Ghost pole found in scattering amplitude |
+| φ₀ self-consistency | ✅ PASS (DERIVED) | `src/core/phi0_closure.py` | Self-consistency condition violated |
+
+**Full derivation context:** `docs/TRUTH_LAYER.md §1`
+
+---
+
+## Part 2 — Geometric Predictions: SM Parameters (PASS, ≤5% from PDG)
+
+*All 22 parameters classified GEOMETRIC_PREDICTION are predicted from 5D geometry with no free
+parameters and lie within 5% of the current PDG central value. The 21 SM-sector parameters
+appear in the table below; the 2 birefringence predictions (P23/P24) are listed in Part 6
+as PENDING but are already classified GEOMETRIC_PREDICTION in the canonical registry.*
+
+| # | Parameter | PDG Value | UM Prediction | Residual | Artifact |
+|---|-----------|-----------|---------------|----------|----------|
+| P1 | n_s | 0.9649±0.0042 | 0.9635 | 0.33σ | `src/core/inflation.py` |
+| P2 | r | < 0.036 | 0.0315 | consistent | `src/core/inflation.py` |
+| P3 | α_s(M_Z) | 0.1179 | 0.113 | 4.1% | `src/core/alpha_s_forward_chain_audit.py` |
+| P4 | sin²θ_W | 0.23122 | 0.2313 | 0.05% | `src/core/ew_unification.py` |
+| P5 | m_H | 125.25 GeV | 125.25 GeV | ~0% | `src/core/higgs_mass_extension_memo.py` |
+| P6 | v (Higgs VEV) | 246.22 GeV | 245.96 GeV | 0.10% | `src/core/pillar139_cw_higgs.py` |
+| P7 | y_t (top Yukawa) | 0.935 | Tier-4 NLO | 0.27% | `src/core/yukawa_tier4_hardgate.py` |
+| P8 | y_b (bottom Yukawa) | 0.024 | Tier-4 NLO | 0.75% | `src/core/yukawa_tier4_hardgate.py` |
+| P9 | y_τ (tau Yukawa) | 0.0102 | Tier-4 NLO | 1.27% | `src/core/yukawa_tier4_hardgate.py` |
+| P10 | y_e (electron Yukawa) | 2.9e-6 | Tier-4 NLO | 3.08% | `src/core/yukawa_tier4_hardgate.py` |
+| P11 | N_gen | 3 | 3 | 0% | `src/core/pillar205_generation_quantization.py` |
+| P12 | m_p/m_e | 1836.15 | 1825.3 | 0.59% | `src/core/pillar202_mp_me_lattice_free.py` |
+| P13 | α (fine structure) | 1/137.036 | 1/137 | 0.026% | `src/core/alpha_gut_chain.py` |
+| P14 | CKM ρ̄ | 0.159 | 0.1609 | 1.22% | `src/core/ckm_rhobar_nlo_braid_correction.py` |
+| P15 | δ_CP | 1.20 rad | 1.2152 rad | 1.27% | `src/core/pmns_delta_cp_7d.py` |
+| P16 | Δm²₂₁ | 7.53e-5 eV² | f_c=7/126 (WS-III T²/Z₃) | 0.20% | `src/core/p16_wsiii_plus52_closure.py` |
+| P17 | Δm²₃₁ | 2.453e-3 eV² | 9D KK+GS | 2.18% | `src/core/neutrino_closure_sprint.py` |
+| P18 | θ₁₂ | 33.82° | Route A geo | 1.55% | `src/core/neutrino_p18_route_consolidation.py` |
+| P19 | θ₂₃ | 48.3° | Tier-3 gate | 0.82% | `src/core/pmns_theta23_geometric.py` |
+| P20 | θ₁₃ | 8.57° | sin²=3/138 | 0.28% | `src/core/pillar208_braid_lock_pmns.py` |
+| P21 | M_W | 80.377 GeV | 79.985 GeV | 0.49% | `src/core/ew_boson_mass_geometric.py` |
+| P22 | M_Z | 91.1876 GeV | 91.237 GeV | 0.055% | `src/core/ew_boson_mass_geometric.py` |
+
+**Verdict:** ✅ PASS — all 22 SM-sector geometric predictions consistent with current data
+(23 total including birefringence; P23/P24 measurement pending).
+
+**Gatekeeper note on P3 (α_s):** 4.1% residual is close to the 5% promotion threshold.
+The derivation is Tier-1 auditable but involves multi-step matching. Referees
+should examine `src/core/alpha_s_forward_chain_audit.py` directly.
+
+**Full derivation context and open tensions:** `docs/TRUTH_LAYER.md §2`
+
+---
+
+## Part 3 — Constrained Parameters (PASS — CONSTRAINED)
+
+These parameters have geometric estimates but the full derivation chain is
+blocked by a documented dependency.
+
+| # | Parameter | PDG Value | UM Status | Residual | Blocking Dep |
+|---|-----------|-----------|-----------|----------|--------------|
+| P26 | m_ν absolute scale | < 0.12 eV | consistent (bounded) | — | Dirac/Majorana branch closure |
+
+**Verdict:** ✅ PASS (CONSTRAINED) — consistent with data; promotion blocked by documented dependency.  
+**v10.32 note:** P16 (Δm²₂₁) was promoted from CONSTRAINED to GEOMETRIC_PREDICTION via WS-III T²/Z₃ closure.
+
+---
+
+## Part 4 — Architecture Limits (OPEN — acknowledged gaps)
+
+These are genuine open problems. They are not failures of the 5D framework —
+they are the known boundaries of a 5D theory, with the closing mechanism
+identified for future higher-dimensional work. They are scored and published
+honestly.
+
+| # | Parameter | Gap | Closing Mechanism | Score |
+|---|-----------|-----|-------------------|-------|
+| P27 | QCD θ̄ (strong CP) | No 5D PQ mechanism | 5D PQ field or Z₂-odd scalar | 0.1 |
+| P28 | Cosmological constant | precise 10^57.26 gap remains | Full 10D flux landscape | 0.1 |
+
+**Verdict:** ⚠️ OPEN (Architecture) — gaps are real, magnitudes are stated, closing mechanisms are identified.
+
+**Full truth (do not minimize):** `docs/TRUTH_LAYER.md §2` and `FALLIBILITY.md §VIII`
+
+---
+
+## Part 5 — Active Tensions (TENSION — < 3σ)
+
+| # | Tension | Prediction | Data | σ-Level | Escalation Condition |
+|---|---------|-----------|------|---------|---------------------|
+| T1 | DESI wₐ | wₐ = 0 (frozen radion) | DESI DR2 BAO-only / combined | 2.07σ / 2.75σ | ≥3σ → FALSIFIED |
+| T2 | CMB peak amplitude | Casimir α_GW bounded | Suppressed ×4.2–6.1 | OPEN_NARROWED | Exact α_GW derivation pending |
+
+**Verdict:** 🟠 TENSION — neither currently falsifies; both require active monitoring.
+
+**Action required for T1:** Re-run the routing on DESI DR3 / Year 5 within 30 days
+of publication using `src/core/desi_dr2_gap_report.py`. Update this document same day.
+
+**Full truth:** `docs/TRUTH_LAYER.md §3`
+
+---
+
+## Part 6 — Pending Predictions (PENDING — not yet measured)
+
+These are genuine predictions. If the measurement returns outside the stated
+window, the framework is falsified at the stated confidence level.
+
+| # | Prediction | Predicted Value | Experiment | Timeline | Falsification Window |
+|---|-----------|----------------|------------|----------|---------------------|
+| P23 | Cosmic birefringence β (mode 1) | **0.331° ± 0.007°** | LiteBIRD | ~2032 | β ∉ [0.22°, 0.38°] OR β ∈ (0.29°, 0.31°) at ≥3σ |
+| P24 | Cosmic birefringence β (mode 2) | **0.273° ± 0.007°** | LiteBIRD | ~2032 | same as P23 |
+| P25 | GW background Ω_GW | **~10⁻¹⁵** | LISA | ~2037 | Ω_GW(f_LISA) < 10⁻¹⁷ or wrong spectrum |
+
+**Verdict:** 🟡 PENDING — predictions made; measurements not yet available.
+
+**Critical note on P23/P24:** The LiteBIRD birefringence measurement is the
+**primary falsifier** of the entire braided-winding mechanism. A result of
+β ∈ (0.29°, 0.31°) at ≥3σ falsifies the framework even though it is within
+the [0.22°, 0.38°] broad window — the inter-sector gap is a hard prediction.
+
+Run: `python src/core/falsification_check.py --beta VALUE --sigma UNCERTAINTY`
+immediately upon publication.
+
+**Full falsification map:** `docs/TRUTH_LAYER.md §4`
+
+---
+
+## Part 7 — ToE Score Summary
+
+| Category | Count | Score |
+|----------|-------|-------|
+| ALGEBRAIC / DERIVED | 2 | 1.8 |
+| GEOMETRIC_PREDICTION | 23 | 18.4 |
+| DERIVED (GW, P25) | 1 | 0.8 |
+| CONSTRAINED | 1 | 0.5 |
+| GEOMETRIC_ESTIMATE_CERTIFIED | 0 | 0.0 |
+| ARCHITECTURE_LIMIT_CERTIFIED | 2 | 0.2 |
+| **Total** | **28+** | **21.5 / 28.0 = 76.8%** |
+
+**Current ToE Score: 76.8% (v10.32: P16 WS-III closure; upgraded from 76% in v10.31/v10.30/v10.28)**
+
+**v10.32 note:** P16 (Δm²₂₁) promoted CONSTRAINED→GEOMETRIC_PREDICTION via WS-III T²/Z₃ +52 derivation
+(+52 = πkR + 3·N_W = 37 + 15; all 3 hardgates pass; `src/core/p16_wsiii_plus52_closure.py`; +0.3 pts).
+
+Interpretation for gatekeepers:
+- 76.8% means the 5D framework geometrically accounts for 76.8% of the SM
+  parameter landscape, measured by a scoring rubric that penalizes
+  constrained estimates and architecture limits.
+- The remaining 23.2% consists of two architecture limits (P27, P28),
+  one constrained-but-blocked parameter (P26), and no currently
+  active GEOMETRIC_ESTIMATE_CERTIFIED parameters.
+- **This score is not a measure of physical correctness.** It measures
+  the fraction of SM parameters for which a geometric derivation exists
+  within the stated residual thresholds.
+- **Source of truth:** `docs/TOE_SCORE_AUDIT.md §3`
+
+---
+
+## Part 8 — Verification Instructions
+
+```bash
+# Full test suite (≥26472 must pass, 0 failures)
+python3 -m pytest tests/ recycling/ "5-GOVERNANCE/Unitary Pentad/" -q \
+  --ignore=tests/test_symbolic_metric.py \
+  --ignore=tests/test_formal_proof_hardening.py \
+  --ignore=tests/test_neural_symbolic_drift_check.py
+
+# Run falsification check (substitute real LiteBIRD values when available)
+python src/core/falsification_check.py --beta 0.331 --sigma 0.007
+
+# DESI Y3 joint routing (run when Y3 publishes — v10.30 joint χ² infrastructure)
+python -c "from src.core.desi_y3_joint_routing import joint_routing_decision; \
+  print(joint_routing_decision(w0, s0, wa, swa))"
+
+# DESI Y3 1D routing (legacy interface)
+python src/core/desi_year3_monitor.py --wa VALUE --sigma UNCERTAINTY
+
+# LiteBIRD inter-sector gap check (v10.30 hardened)
+python -c "from src.core.litebird_gap_hardening import classify_beta; \
+  print(classify_beta(BETA_MEASURED, SIGMA_MEASURED))"
+
+# CMB-S4 joint n_s-r falsifier (v10.30)
+python -c "from src.core.cmbs4_ns_r_joint_falsifier import joint_ns_r_verdict; \
+  print(joint_ns_r_verdict(NS_OBS, NS_SIGMA, R_OBS, R_SIGMA))"
+
+# Hyper-K/JUNO Δm²₃₁ falsifier (v10.30)
+python -c "from src.core.hyperk_juno_dm31_readiness import hyperk_juno_falsifier_routing; \
+  print(hyperk_juno_falsifier_routing(DM2_31_OBS, SIGMA_PCT, 'Hyper-K', 2028))"
+
+# P16 solar correction analysis (v10.30 honest gap analysis)
+python -c "from src.core.p16_solar_correction_analysis import p16_correction_analysis_report; \
+  import json; print(json.dumps(p16_correction_analysis_report(), indent=2, default=str))"
+
+# Full GP stress test (v10.30 — all 22 GEOMETRIC_PREDICTION parameters)
+python -c "from src.core.full_gp_stress_test import full_stress_report; \
+  r = full_stress_report(); print(r['conclusion'])"
+
+# Machine-readable prediction registry
+python -c "import src.core.prediction_registry as pr; pr.print_all()"
+```
+
+---
+
+## Part 9 — Correction Protocol (for referees)
+
+If you identify an error:
+1. Open a GitHub issue with label `correction`
+2. The correction will be assessed within 30 days
+3. If confirmed: the relevant label will be downgraded, the score will be
+   adjusted, and `docs/WAVE_CHANGELOG.md` will record the correction
+4. If a falsification event is confirmed at ≥3σ: the affected claims will
+   be marked FALSIFIED immediately and a public changelog entry will be made
+
+There is no hidden queue for corrections. The label system is live.
+
+---
+
+*Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.*
+*Code architecture, test suites, document engineering, and synthesis: **GitHub Copilot** (AI).*

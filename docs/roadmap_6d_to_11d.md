@@ -29,7 +29,7 @@ The loop is repeated from 5D to 11D, each rung burning an anchor and opening the
 | 3 | 7D → 8D | Gauge group SU(3)×SU(2)×U(1) | T²/Z₃ holonomy, Wilson lines | **RUNG_SOLID (rank-4 kill-switch)** |
 | 4 | 8D → 9D | Anomaly cancellation | Green-Schwarz mechanism in 9D | **RUNG_SOLID (hard-gate evidence)** |
 | 5 | 9D → 10D | Cosmological constant | Bousso-Polchinski flux landscape | **ARCHITECTURE_CERTIFIED** |
-| 6 | 10D → 11D | M-theory unification | Hořava-Witten S¹/Z₂ × CY₃ | **KICKOFF_IMPLEMENTED** |
+| 6 | 10D → 11D | M-theory unification | Hořava-Witten S¹/Z₂ × CY₃ | **RUNG_SOLID** |
 
 ---
 
@@ -41,6 +41,8 @@ Established by the AxiomZero axiom system and causal structure of the Unitary Ma
 - **2D/3D (Space/Entropy):** FTUM fixed-point vacuum (Pillar 5). Entropy monotonicity via φ-holographic entropy.
   
 *Reference: `src/core/evolution.py`, `src/multiverse/fixed_point.py`, `src/core/axiomzero_guard.py`*
+
+*Companion understanding scaffold: `1-THEORY/pillars/PILLAR_226_DIMENSIONAL_UNDERSTANDING_1D_TO_11D.md`*
 
 ---
 
@@ -151,6 +153,12 @@ In 8D, additional T² compactification introduces Wilson lines:
 **Tests:** `tests/test_eightd_wilson_line_gauge.py`  
 **Outcome:** all four kill-switch checks pass (`rank_conservation_check`, `wilson_line_quantization_check`, `unbroken_group_validation_check`, `axiomzero_seed_purity_check`) → Rung 3 gate satisfied.
 
+**Wave 13 sync (status-preserving):**
+- Added `src/core/ckm_rhobar_8d_wilson_refinement.py` as an 8D-informed P14
+  closure attempt using Wilson-line-weighted phase blending.
+- Hard-gate matrix showed nominal residual improvement but robustness gate not yet
+  closed; P14 status remains `CONSTRAINED`.
+
 ---
 
 ## Phase 4: Unification (9D–11D) — PLANNED
@@ -190,7 +198,7 @@ For ε_i ~ 10^{-122/74}: Λ_obs reachable within the discrete landscape scan.
 
 ---
 
-### Rung 6: 10D → 11D — KICKOFF_IMPLEMENTED ⚙️
+### Rung 6: 10D → 11D — RUNG_SOLID ✅ (Wave 12)
 
 **Anchor:** Unification of all 5 string theories  
 **Mechanism:** Hořava-Witten S¹/Z₂ × CY₃ — M-theory boundary
@@ -202,9 +210,11 @@ boundary of M-theory:
 - Bulk: 11D M-theory SUGRA (N=1 at leading order)
 
 **Kickoff checks:** boundary-brane structure, S¹/Z₂ interval consistency, RS1 reduction-consistency tolerance, AxiomZero purity  
+**Hard-gate checks:** SUGRA supercharge reduction (32→4, N=1), E₈×E₈ dimension (496), S¹/Z₂ boundary count (2), AxiomZero purity  
 **Module:** `src/eleventd/horava_witten_reduction.py`  
-**Tests:** `tests/test_eleventd_horava_witten_reduction.py`  
-**Status policy:** kickoff implementation only; promotion blocked without hard-gate evidence.
+**Hard-gate module:** `src/eleventd/horava_witten_hard_gate.py`  
+**Tests:** `tests/test_eleventd_horava_witten_reduction.py`, `tests/test_eleventd_horava_witten_hard_gate.py`  
+**Status policy:** RUNG_SOLID; promotion based on hard-gate evidence; full M-theory closure remains open.
 
 ---
 
@@ -231,6 +241,22 @@ boundary of M-theory:
 At 11D, the "source code" is a single geometric shape (the Hořava-Witten interval × CY₃).
 The entire 4D Standard Model emerges as the "compiled output" of this geometry.
 
+### v10.31 continuation lock — fix the UV seed, then burn the bridge
+
+The continuation sprint adds three structural rules on top of the Rung-6 scaffold:
+
+1. **Canonical UV vacuum gate:** `src/eleventd/uv_vacuum_selection_gate.py`
+   fixes the winning seed to `n_w = 5`, rejects `n_w = 7`, and keeps the verdict
+   machine-checkable.
+2. **Direct G₄ selection link:** `src/eleventd/g4_flux_vacuum_link.py` upgrades the
+   flux proof into a candidate-elimination artifact instead of a free-floating support note.
+3. **Bridge burn:** `src/eleventd/uv_to_5d_boundary_map.py` reduces the accepted UV data to the
+   clean 5D invariant set `{n_w=5, braid_pair=(5,7), k_CS=74, η̄=1/2, πkR=37}` and forbids
+   downstream runtime dependence on raw 11D symbols.
+
+This changes **mechanism clarity**, not the P1–P28 score.  The 11D ladder is treated as the
+closure engine above the 5D EFT, not as permanent runtime clutter inside it.
+
 ---
 
 ## Dimensional Bootstrap in the Repository
@@ -244,7 +270,7 @@ The entire 4D Standard Model emerges as the "compiled output" of this geometry.
 | 8D | `src/eightd/wilson_line_gauge.py` | `tests/test_eightd_wilson_line_gauge.py` | ✅ **RUNG_SOLID** |
 | 9D | `src/nined/anomaly_cancellation_gs.py` | `tests/test_nined_*.py` | ✅ **RUNG_SOLID** |
 | 10D | `src/tend/flux_landscape.py` | `tests/test_tend_*.py` | ✅ **ARCHITECTURE_CERTIFIED** |
-| 11D | `src/eleventd/horava_witten_reduction.py` | `tests/test_eleventd_*.py` | ⚙️ **KICKOFF_IMPLEMENTED** |
+| 11D | `src/eleventd/horava_witten_reduction.py`, `src/eleventd/horava_witten_hard_gate.py` | `tests/test_eleventd_*.py` | ✅ **RUNG_SOLID** |
 
 ---
 
@@ -261,5 +287,5 @@ The entire 4D Standard Model emerges as the "compiled output" of this geometry.
 
 ---
 
-*Roadmap version: 1.2 — 2026-05-07*  
-*DBP implementation: W9/W10 hard-gate updates + W11 kickoff artifacts*
+*Roadmap version: 1.5 — 2026-05-09*  
+*DBP implementation: W13 closure sprint sync + prior W12 hard-gate updates + v10.31 continuation lock*

@@ -20,14 +20,21 @@ the braided-winding mechanism.
 
 ## Contents
 
+### Falsification documents (primary content)
+
 | File | Purpose |
 |------|---------|
-| **`INDEPENDENT_PARALLEL_REVIEW_2026-05-01.md`** | **Independent adversarial review (May 2026) — 15 parallel investigation teams, full test-suite execution, hand-verified mathematics, competitor comparison, stress testing; explicit prove/disprove verdicts** |
-| `prediction.md` | All current quantitative predictions with their falsification thresholds |
-| `AUTOMATED_PEER_REVIEW.md` | Automated adversarial review of each major claim |
-| `REVIEW_CONCLUSION.md` | First-pass review conclusions with issue tracking |
-| `FINAL_REVIEW_CONCLUSION.md` | Final consolidated review conclusion |
-| `BIG_QUESTIONS.md` | The ten most important open questions whose resolution would change the status of the theory |
+| [**FALSIFICATION_CONDITIONS.md**](FALSIFICATION_CONDITIONS.md) | **Every explicit condition that falsifies the framework — numbered bright lines, kill thresholds, and what would survive as revision vs. outright falsification** |
+| [**FALSIFICATION_REGISTER.md**](FALSIFICATION_REGISTER.md) | **Structured register of all 17 falsifiable predictions: predicted value, current status, decisive experiment, timeline, and kill condition for each** |
+| [**THEORY_LANDSCAPE.md**](THEORY_LANDSCAPE.md) | **Comparative context: UM vs E8, Wolfram Physics, and Geometric Unity — dimension efficiency, symmetry breaking, falsification timelines, and LiteBIRD sensor profile** |
+| [`prediction.md`](prediction.md) | All current quantitative predictions with their falsification thresholds |
+
+### Peer reviews and adversarial analysis
+
+| File | Purpose |
+|------|---------|
+| [**ADVERSARIAL_REVIEWS/**](ADVERSARIAL_REVIEWS/README.md) | **📁 All adversarial/panel review rounds and repository responses/conclusions** — Omega 5-panel, IAS-posture, Stream B internal, Gemini Red Team 1–3, Cross-Disciplinary, Independent Parallel, Automated, Scaffold Response, and all versioned RESPONSES/ (v9.31–v10.4) |
+| [`BIG_QUESTIONS.md`](BIG_QUESTIONS.md) | The big questions the framework addresses — Q1–Q38 + adversarial round summary (v1.7, May 2026) |
 
 ---
 
@@ -57,6 +64,23 @@ The following results would falsify the framework:
 
 None of these would merely "revise" the framework — they would falsify its
 core inflation prediction.
+
+---
+
+## Adversarial Reviews Folder
+
+The [`ADVERSARIAL_REVIEWS/`](ADVERSARIAL_REVIEWS/README.md) subfolder
+consolidates all adversarial review rounds in one place, with a clear
+separation between:
+
+- **Adversarial / external reviews** — AI reviewers operating under instructions
+  to challenge or disprove the framework (Omega 5-panel, IAS-posture,
+  Stream B internal, Independent Parallel, Cross-Disciplinary, Gemini Red Teams).
+
+- **Repository responses and conclusions** — the repository's own understanding,
+  the formal scientific conclusion at each version milestone (v9.31–v10.4), and
+  how each challenge was resolved or absorbed. These live in
+  `ADVERSARIAL_REVIEWS/RESPONSES/`.
 
 ---
 

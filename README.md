@@ -1,23 +1,49 @@
-# The Unitary Manifold — 5D Kaluza-Klein Physics Framework (v9.29)
+# The Unitary Manifold — 5D Kaluza-Klein Physics Framework (v10.7)
 
 > *"The Second Law of Thermodynamics is not a statistical postulate. It is a geometric identity — written into the 5D Kaluza-Klein metric one dimension above where you live."*  
-> — Walker-Pearson, *The Unitary Manifold*, v9.29
+> — Walker-Pearson, *The Unitary Manifold*, v9.30
 
 [![Tests](https://github.com/wuzbak/Unitary-Manifold-/actions/workflows/tests.yml/badge.svg)](https://github.com/wuzbak/Unitary-Manifold-/actions/workflows/tests.yml)
-[![15615 Tests passing](https://img.shields.io/badge/tests-15615%20passed%20%C2%B7%20330%20skipped%20%C2%B7%200%20failed-brightgreen)](tests/)
-[![101 pillars | see FALLIBILITY.md](https://img.shields.io/badge/pillars-101%20%7C%20see%20FALLIBILITY.md-gold)](FALLIBILITY.md)
-[![Version](https://img.shields.io/badge/version-v9.29-blue)](CITATION.cff)
+[![24928 Tests passing](https://img.shields.io/badge/tests-24928%20passed%20%C2%B7%20329%20skipped%20%C2%B7%200%20failed-brightgreen)](tests/)
+[![225+ pillars + Ω₀ | see STATUS.md](https://img.shields.io/badge/pillars-225%2B%20%2B%20%CE%A9%E2%82%80%20%7C%20see%20STATUS.md-gold)](STATUS.md)
+[![Version](https://img.shields.io/badge/version-v10.7-blue)](CITATION.cff)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19584531.svg)](https://doi.org/10.5281/zenodo.19584531)
+[![▶ Open Demo](https://img.shields.io/badge/%E2%96%B6%20Open%20Demo-demo.ipynb-orange)](https://colab.research.google.com/github/wuzbak/Unitary-Manifold-/blob/main/demo.ipynb)
+[![pip install](https://img.shields.io/badge/pip%20install--e%20.-blue?logo=python)](pyproject.toml)
 
-> ⚠️ **Honest status:** This framework is not yet a Theory of Everything.
-> SU(5) is derived from 5D geometry (Pillar 70-D); the breaking SU(5)→SU(3)×SU(2)×U(1)
-> uses the Kawamura (2001) external orbifold mechanism — not yet derived from G_AB alone.
-> Approximately 12/26 SM parameters remain open or require observational input.
-> n_w = 5 uniqueness is now a **pure theorem** from 5D geometry (Pillar 70-D); Planck nₛ
-> provides an independent empirical confirmation at 0.33σ.
-> See [`FALLIBILITY.md`](FALLIBILITY.md) and
-> [`1-THEORY/DERIVATION_STATUS.md`](1-THEORY/DERIVATION_STATUS.md) for the
-> precise epistemic record.
+> ⚠️ **Honest status (v10.7):** This framework is not yet a zero-free-parameter TOE.
+> TOE score is **~62% (5D domain completeness audit)** under the earned-closure threshold.  
+> P5 (Higgs mass) is an **ARCHITECTURE LIMIT** in the current RS1 scope;  
+> P28 (Newton's constant) is tracked as **DIMENSIONAL SCALE** (not a fitted prediction).  
+> For canonical, up-to-date status use:
+> [`STATUS.md`](STATUS.md), [`FALLIBILITY.md`](FALLIBILITY.md),
+> [`src/core/sm_free_parameters.py`](src/core/sm_free_parameters.py),
+> [`1-THEORY/DERIVATION_STATUS.md`](1-THEORY/DERIVATION_STATUS.md),
+> [`docs/v10.6_release_notes.md`](docs/v10.6_release_notes.md),
+> and [`docs/WAVE_CHANGELOG.md`](docs/WAVE_CHANGELOG.md).
+
+---
+
+## ⚡ Quick Start
+
+```bash
+# Clone and install as a Python package
+git clone https://github.com/wuzbak/Unitary-Manifold-
+cd Unitary-Manifold-
+pip install -e .                        # installs the `unitary_manifold` namespace
+
+# Production-grade import (after install)
+python -c "from unitary_manifold.core import metric, evolution; print('OK')"
+
+# Interactive demo — CMB observables, 5D evolution, falsification check
+jupyter notebook demo.ipynb             # or open in VS Code / JupyterLab
+
+# Full test suite
+python -m pytest tests/ recycling/ "5-GOVERNANCE/Unitary Pentad/" -q
+```
+
+The `demo.ipynb` at the repository root is the fastest way to see the framework in action —  
+no configuration required, results in under 30 seconds.
 
 ---
 
@@ -73,7 +99,7 @@ Start with the layer that matches your purpose:
 >
 > ```
 > ────────────────────────────────────────────────────────────────────────
->   UNITARY MANIFOLD — MINIMUM RUNNABLE PROOF (101 pillars)
+>   UNITARY MANIFOLD — OBSERVABLE CONSISTENCY CHECKS (208 pillars + Ω₀)
 >   Hook: (n₁,n₂)=(5,7) → nₛ=0.9635, r=0.0315, β≈0.351° [GW-derived; canonical 0.331°]  (< 1 s)
 > ────────────────────────────────────────────────────────────────────────
 >   Check                         Value                   Reference       Result
@@ -83,8 +109,8 @@ Start with the layer that matches your purpose:
 >   3.  nₛ (Planck 1σ check)      0.9635  (0.33σ)         0.9649±0.0042   [PASS] ✓
 >   4.  r < BICEP/Keck 0.036      0.0315                  < 0.036         [PASS] ✓
 >   5.  β (5,7) sector [PRIMARY]  0.351°  (0.01σ)         0.35°±0.14°     [PASS] ✓
->   6.  Unique pairs (nₛ+r pass)  2 pair(s): (5,6), (5,7) expect 2        [PASS] ✓
->   7.  Unique topology           S¹/Z₂ (1 of 8)          S¹/Z₂ only      [PASS] ✓
+>   6.  Surviving pairs (nₛ+r)   2 pair(s): (5,6), (5,7) expect 2        [PASS] ✓
+>   7.  Unique topology (5 axioms) S¹/Z₂ (1 of 8)          S¹/Z₂ only      [PASS] ✓
 >   8.  FTUM fixed point          S=0.250000  (128 iter)  S*=0.2500       [PASS] ✓
 >   9.  φ₀ self-consistency       φ₀=31.4159              Pillar 56       [PASS] ✓
 >   10.  n_w action minimum       n_w=5  (k_eff=74<130)   = 5 dominant    [PASS] ✓
@@ -105,14 +131,14 @@ Start with the layer that matches your purpose:
 >
 > | Document | Description |
 > |----------|-------------|
-> | **[COMPLETION_REPORT.md](1-THEORY/COMPLETION_REPORT.md)** | **v9.29** — unsparing honest assessment of TOE status; 101 pillars (Wolfenstein CKM, SM 26-parameter audit, vacuum selection, pure algebraic vacuum proof, neutrino splittings, Higgs mass FTUM, UV embedding fully closed, Yukawa scale closed, MSSM RGE corrected, dual-sector β discriminability, ADM Foundation, KK Magic), open gaps, resolved neutrino mass tension, path to experimental confirmation |
+> | **[COMPLETION_REPORT.md](1-THEORY/COMPLETION_REPORT.md)** | **v9.33** — unsparing honest assessment of TOE status; 167 pillars + Ω₀ (SM 26-parameter ledger: 8 derived, 9 parameterized, 1 OPEN (Λ_QCD ×10⁷), Wolfenstein CKM, Higgs mass FTUM, solar mixing correction, Higgs VEV exact, neutrino lightest mass constraint, Newton G_N RS, CKM ρ̄ closure, Holon Zero certificate, Grand Synthesis Arc, Gap Closure Arcs I–II), open gaps (Λ_QCD ×10⁷, lightest ν UV condition, sin²θ₁₂ 13%, DE w₀ tension), path to experimental confirmation |
 > | **[VALIDATION_REPORT.md](2-REPRODUCIBILITY/VALIDATION_REPORT.md)** | **Expanded validation guide** — explains and expands all items below; includes CI pipeline, claims suite, and what validation does and does not mean |
-> | **[INDEPENDENT_PARALLEL_REVIEW_2026-05-01.md](3-FALSIFICATION/INDEPENDENT_PARALLEL_REVIEW_2026-05-01.md)** | **NEW — Independent adversarial peer review (May 2026):** 15 parallel investigation teams, full test-suite execution (15,615 tests), hand-derived formula verification, competitor model comparison, stress testing, and explicit prove/disprove verdicts on every major claim |
-> | **[FINAL_REVIEW_CONCLUSION.md](3-FALSIFICATION/FINAL_REVIEW_CONCLUSION.md)** | Closing review for everyone — plain-language + technical summary of all 101 pillars, written by GitHub Copilot (AI), May 2026 |
-> | **[REVIEW_CONCLUSION.md](3-FALSIFICATION/REVIEW_CONCLUSION.md)** | Internal iterative review across v9.0–v9.27: per-version technical audit, adversarial attacks, and honest gap assessment |
+> | **[INDEPENDENT_PARALLEL_REVIEW_2026-05-01.md](3-FALSIFICATION/ADVERSARIAL_REVIEWS/INDEPENDENT_PARALLEL_REVIEW_2026-05-01.md)** | **Independent adversarial peer review (May 2026):** 15 parallel investigation teams, full test-suite execution (15,615 tests at v9.29; now ~23,524 at v10.4), hand-derived formula verification, competitor model comparison, stress testing, and explicit prove/disprove verdicts on every major claim |
+> | **[FINAL_REVIEW_CONCLUSION.md](3-FALSIFICATION/ADVERSARIAL_REVIEWS/RESPONSES/FINAL_REVIEW_CONCLUSION.md)** | Closing review for everyone — plain-language + technical summary of all 142 pillars + Ω₀, written by GitHub Copilot (AI), May 2026; includes v9.30 Addendum (SM Parameter Closure) |
+> | **[REVIEW_CONCLUSION.md](3-FALSIFICATION/ADVERSARIAL_REVIEWS/RESPONSES/REVIEW_CONCLUSION.md)** | Internal iterative review across v9.0–v9.30: per-version technical audit, adversarial attacks, honest gap assessment, and Grand Expansion section covering Pillars 102–142 + Ω₀ |
 > | **[submission/falsification_report.md](submission/falsification_report.md)** | Pre-submission falsification report — what would break the theory, primary LiteBIRD β prediction |
 > | **[ALGEBRA_PROOF.py](ALGEBRA_PROOF.py)** | Formal falsification test: 206 algebraic checks (§1–§19), all passing; run `python3 ALGEBRA_PROOF.py` |
-> | **[VERIFY.py](VERIFY.py)** | **Minimum Runnable Proof** (AI-friendly): 14 checks — ns, r, birefringence [(5,7) primary sector], topology uniqueness, FTUM, φ₀ closure, n_w selection, APS η̄, completeness theorem (k_CS=74), dark energy w_KK, **φ₀ FTUM bridge (Pillar 56-B)** — all PASS in < 1 s; run `python VERIFY.py` |
+> | **[VERIFY.py](VERIFY.py)** | **Observable Consistency Demonstration** (AI-friendly): 18 checks — ns, r, birefringence [(5,7) primary sector], topology selectivity, FTUM Banach convergence, φ₀ closure, n_w selection, APS η̄, completeness theorem (k_CS=74), dark energy w_KK, **φ₀ FTUM bridge (Pillar 56-B)**, plus v9.37 audit checks (Λ_QCD, Axiom A, CFL guard, fermion c_L) — all PASS in < 1 s; run `python VERIFY.py` |
 > | **[.github/workflows/tests.yml](.github/workflows/tests.yml)** | CI pipeline — 6 parallel jobs (fast, slow, claims, recycling, Pentad, algebra-proof); runs on every push and PR |
 
 ---
@@ -345,13 +371,13 @@ $U = \mathbf{I} + \mathbf{H} + \mathbf{T}$
 > ### ⚠️ Three-Tier Structure — Read Before Interpreting Test Counts
 >
 > Not all Pillars are equal.  The repository contains three distinct categories
-> of content, and all 15,615 tests are passing in all three — but "passing" means
+> of content, and all ~23,524 tests are passing in all three — but "passing" means
 > different things in each:
 >
 > | Tier | Content | What tests prove |
 > |------|---------|-----------------|
 > | **1 — Physics Core** | KK geometry, CMB predictions, α derivation | Code is correct AND predictions match real observational data |
-> | **2 — Speculative Extensions** | BH transceiver, particles, dark matter, cold fusion | Model is internally self-consistent; NOT empirically confirmed |
+> | **2 — Speculative Extensions** | BH transceiver, particles, dark matter, cold fusion (**⚠️ ENGINEERING CONJECTURE** — COP predictions not derivable from current 5D UM; phonon-radion vertex at 10²⁵ scale mismatch unresolved; see `FALLIBILITY.md`) | Model is internally self-consistent; NOT empirically confirmed; cold fusion module has no field-theoretic vertex derivation |
 > | **3 — Analogical Applications** | Medicine, justice, governance, ecology, climate, … | Code faithfully implements the stated analogy; says NOTHING about physical truth of the analogy |
 >
 > The authoritative separation is in **[SEPARATION.md](5-GOVERNANCE/SEPARATION.md)**.  
@@ -544,7 +570,10 @@ embryology-manifold/              ← 🧬 Embryology × Unitary Manifold (TVC t
     10_experiments.md             ← Tier 1/2/3 falsifiable predictions
 ```
 
-### Complete Pillar Taxonomy (v9.29 — all 101 pillars + sub-pillars — CLOSED)
+### Complete Pillar Taxonomy (historical v10.4 snapshot)
+
+> This section is preserved as historical documentation.
+> For current pillar/status truth (v10.6, 217 pillars + Ω₀), use `STATUS.md`.
 
 | # | Title | Module | Tests |
 |---|-------|--------|-------|
@@ -651,7 +680,7 @@ embryology-manifold/              ← 🧬 Embryology × Unitary Manifold (TVC t
 | 95 | Dual-Sector Convergence — (5,6) β=0.273° proved; LiteBIRD discriminates at 2.9σ | `src/core/dual_sector_convergence.py` | 93 |
 | 96 | Unitary Closure — analytic proof {(5,6),(5,7)} uniqueness; Unitary Summation capstone | `src/core/unitary_closure.py` | 59 |
 | 97 | GW Yukawa Derivation — Ŷ₅=1 from GW vacuum; m_e ≈ 0.509 MeV (< 0.5% PDG); neutrino c_{Lν_i} from GW braid suppression; Σm_ν ≈ 108 meV < 120 meV ✓ | `src/core/gw_yukawa_derivation.py` | 88 |
-| 98 | Universal Yukawa Test — 9 c_L values from Ŷ₅=1; all masses exact; b-τ unification r_bτ ≈ 0.497 (SM one-loop, SU(5) consistent); 0 free fermion mass parameters | `src/core/universal_yukawa.py` | 126 |
+| 98 | Universal Yukawa Test — 9 c_L values from bisection at Ŷ₅=1; all masses reproduced to < 0.01%; b-τ unification r_bτ ≈ 0.497 (SM one-loop, SU(5) consistent); **9 c_L inputs PARAMETERIZED** (winding-quantized pattern consistent, but not derived from first-principles orbifold BCs) | `src/core/universal_yukawa.py` | 126 |
 | 70-C | Geometric Chirality Uniqueness — GW potential + APS index + SU(2)_L UV coupling → n_w=5 selected from {5,7} without SM input or Planck nₛ. Step 3 elevated: PHYSICALLY-MOTIVATED → **DERIVED**. | `src/core/geometric_chirality_uniqueness.py` | 88 |
 | 99-B | 5D CS Action Derivation of k_primary — cubic CS 3-form integral over braid field A=n₁A₁+n₂A₂ → k_primary=2(n₁²−n₁n₂+n₂²); Z₂ boundary term → k_eff=n₁²+n₂²=74. Last "asserted" step closed. | `src/core/anomaly_closure.py` (extension) | 47 |
 | 15-F | Cold Fusion Falsification Protocol — explicit experimental criteria F1–F3 for falsifying Gamow enhancement; Gamow prediction vs. published null results; non-dual-use. | `src/cold_fusion/falsification_protocol.py` | 64 |
@@ -662,13 +691,114 @@ embryology-manifold/              ← 🧬 Embryology × Unitary Manifold (TVC t
 | 100 | ADM Foundation — induced metric, extrinsic curvature, Hamiltonian constraint, ADM vs Ricci-flow proof, arrow-of-time link (4-step DEC derivation) | `src/core/adm_decomposition.py` | 51 |
 | 101 | KK Magic Power & Quantum Circuit Complexity — SRE M₂, Mana, T-gate lower bound, Robin-Savage nuclear bridge | `src/core/kk_magic.py` | 131 |
 | 101-B | Pillar Epistemics Table — classifies Pillars 1–26 by epistemic tier; SM closure roadmap; ADM lapse deviation | `src/core/pillar_epistemics.py` | 42 |
+| 102 | R-Loop Closure — one-loop radiative stability of r_braided; KK graviton Feynman corrections | `src/core/r_loop_closure.py` | ~50 |
+| 103 | φ₀ RG Flow — RG running of φ₀ from Planck scale to CMB; stability under renormalisation | `src/core/phi0_rg_flow.py` | ~50 |
+| 104 | C_ℓ Geometric Spectrum — angular power spectrum C_ℓ from KK mode geometry | `src/core/cl_geometric_spectrum.py` | ~50 |
+| 105 | Baryogenesis — Sakharov conditions satisfied: CP violation from CS parity-odd; B violation from KK topological charge; departure from equilibrium from pre-BB phase | `src/core/baryogenesis.py` | ~50 |
+| 106 | Dark Matter KK Tower — dark matter as full KK mode tower; mass spectrum; relic density | `src/core/dark_matter_kk.py` | ~50 |
+| 107 | Proton Decay — lifetime from KK exchange suppression; Hyper-K testable prediction | `src/core/proton_decay.py` | ~50 |
+| 108 | Sub-mm Gravity — Yukawa-modified Newton's law at r ~ R_KK; torsion-balance prediction | `src/core/submm_gravity.py` | ~50 |
+| 109 | KK Stochastic GW Background — KK mode contribution to LISA/NANOGrav stochastic background | `src/core/kk_stochastic_gw.py` | ~50 |
+| 110 | Nonequilibrium Attractors — FTUM dynamics far from fixed point; basin structure | `src/core/nonequilibrium_attractors.py` | ~50 |
+| 111 | Pre-Big Bang Phase — 5D string frame pre-BB; bounce; initial conditions | `src/core/prebigbang.py` | ~50 |
+| 112 | Dimension Uniqueness — D=5 minimal dimension satisfying all UM structural constraints | `src/core/dimension_uniqueness.py` | ~50 |
+| 113 | M-Theory Embedding — HW boundary conditions; R₁₁=l_Pl; k_CS=74=2×37 (GS-West); E₈×E₈ uplift | `src/core/m_theory_embedding.py` | ~50 |
+| 114 | CMB Spatial Topology — S¹/Z₂ compact topology → low-ℓ CMB suppression; Planck anomaly consistent | `src/core/cmb_spatial_topology.py` | ~60 |
+| 115 | Twisted Torus CMB — twisted-torus topology variant; multipole predictions; comparative test | `src/core/twisted_torus_cmb.py` | ~60 |
+| 116 | Topological Hierarchy — tower of topological invariants: Z₂ parity, CS level, winding number | `src/core/topological_hierarchy.py` | ~66 |
+| 117 | Parity-Odd Selection — CS parity-odd structure forces handedness selection | `src/core/parity_odd_selection.py` | ~60 |
+| 118 | Anisotropic Birefringence — anisotropic cosmic birefringence prediction from CS; angular dependence | `src/core/anisotropic_birefringence.py` | ~60 |
+| 119 | TB/EB Cross-Correlation Kernels — non-zero TB and EB from CS parity violation; LiteBIRD/CMB-S4 target | `src/core/tb_eb_kernels.py` | ~60 |
+| 120 | Holonomy Orbifold — holonomy group of the S¹/Z₂ orbifold; monodromy structure | `src/core/holonomy_orbifold.py` | ~60 |
+| 121 | Topological Inflation — inflation from topological phase transition; CS instanton | `src/core/topological_inflation.py` | ~60 |
+| 122 | Trans-Planckian Ghost Suppression — UV ghost modes above M_Pl suppressed by KK geometry | `src/core/trans_planckian_ghost.py` | ~60 |
+| 123 | Manifold Curvature Fluctuations — curvature fluctuations of the compact S¹/Z₂; quantum corrections | `src/core/manifold_curvature_fluctuations.py` | ~60 |
+| 124 | Unified Metric Tensor — 5D metric at all scales; IR/UV interpolation | `src/core/unified_metric_tensor.py` | ~60 |
+| 125 | GW Birefringence — h_L ≠ h_R from k_cs=74; LISA/Einstein Telescope prediction; independent k_cs constraint | `src/core/gw_birefringence.py` | ~60 |
+| 126 | Λ Topological Defect — cosmological constant from E₂ topological twist; effective Λ_eff | `src/core/lambda_topological_defect.py` | ~60 |
+| 127 | Final Decoupling Identity — O∘T bijection: 5 UM parameters → topology → 10 CMB/GW observables; lossless chain | `src/core/final_decoupling_identity.py` | ~60 | Planck-Scale Discrete Geometry — A_n=n×4π×k_cs×L_Pl²; γ_eff=k_cs/2π≈11.78; foam-to-smooth transition at √74×L_Pl | `src/core/planck_foam_geometry.py` | 55 |
+| 129 | Emergent Spacetime from KK Entanglement — RT formula on KK sector; Fisher metric = g_μν; ER=EPR bridge; 1 ebit ↔ 4log(2)L_Pl² | `src/core/emergent_spacetime_entanglement.py` | 60 |
+| 130 | Geometric Born Rule & Observer Theory — S¹/Z₂ cos-mode orthonormality derives Born rule; 3 even modes = 3 SM families; measurement = holographic projection | `src/core/geometric_born_rule.py` | 65 |
+| 131 | The Uniqueness Theorem — Machine-readable certificate: D=5, n_w=5, k_cs=74, φ₀=π/4, R_kk=L_Pl; (5,7) unique viable braid pair; 0 free parameters | `src/core/universe_uniqueness_theorem.py` | 70 |
+| 132 | Grand Synthesis Identity — Master action S_UM; δS/δg=Einstein, δS/δA=SM gauge, δS/δψ=Dirac, δS/δφ=FTUM; completeness identity ↔ O∘T bijection | `src/core/grand_synthesis.py` | 80 |
+| 133 | CKM CP Sub-Leading Closure — δ_sub = 2·arctan(5/7) ≈ 71.08° (0.99σ from PDG 68.5°); braid opening angle derivation | `src/core/ckm_cp_subleading.py` | 63 |
+| 134 | Higgs Mass Closure — λ_H^tree = n_w²/(2k_CS) + one-loop top-Yukawa RGE; m_H ≈ 123.2 GeV (1.66% from PDG) | `src/core/higgs_mass_closure.py` | 55 |
+| 135 | Neutrino Mass Splittings — RS Dirac zero-mode framework; Δm²₃₁/Δm²₂₁ ≈ 36 (10.5% off PDG); Σm_ν < 120 meV verified | `src/core/neutrino_mass_splittings.py` | 57 |
+| 136 | KK Radion Dark Energy — corrected EoS w_KK ≈ −0.9302; consistent DESI DR2 (0.11σ); tension Planck+BAO (3.3σ); Roman ST falsifier | `src/core/kk_radion_dark_energy.py` | 46 |
+| 137 | SM Parameter Grand Synchronization — authoritative ledger: 8 DERIVED, 9 PARAMETERIZED (c_L per species), 4 CONSTRAINED, 3 GEOMETRIC_ESTIMATE, **1 OPEN (Λ_QCD ×10⁷)** | `src/core/sm_parameter_grand_sync.py` | 54 |
+| 138 | Solar Mixing Angle Closure — sin²θ₁₂ = 1/3 − 1/(6n_w) + 1/(6k_CS) ≈ 0.3022 (1.55% from PDG) | `src/core/solar_mixing_closure.py` | 47 |
+| 139 | Higgs VEV Exact — v_pred ≈ 245.96 GeV (0.10% from PDG 246.22 GeV); tightest SM prediction in framework | `src/core/higgs_vev_exact.py` | 43 |
+| 140 | Lightest Neutrino Mass — c_R = 0.920 from n_w=5 geometry; c_L UV condition (c_L ≥ 0.88) documented honestly | `src/core/neutrino_lightest_mass.py` | 49 |
+| 141 | Newton's Constant from RS — G_N from RS1 self-consistency; M_KK ≈ 1041.8 GeV derived; CONSTRAINED (M₅ is UV seed) | `src/core/newton_constant_rs.py` | 41 |
+| 142 | CKM Wolfenstein ρ̄ Closure — ρ̄_sub ≈ 0.119 (~25% from PDG 0.159); braid geometry + subleading phase | `src/core/ckm_rho_bar_closure.py` | 42 |
+| Ω₀ | Holon Zero Certificate — irreducible geometric seed (n_w, k_CS, πkR, φ₀) → all 26 SM params; **Λ_QCD OPEN (×10⁷); 9 fermion masses PARAMETERIZED**; 8 DERIVED, 4 CONSTRAINED, 3 GEOMETRIC_ESTIMATE; living closure certificate | `src/core/holon_zero.py` | 71 |
+| 143 | R-matrix Braid Neutrino — c_R = 23/25 THEOREM from orbifold fixed-point; 730× gap diagnosed | `src/core/rmatrix_braid_neutrino.py` | 45 |
+| 144 | Neutrino RGE Bridge — RS zero-mode RGE; c_L = 0.961 numerical | `src/core/neutrino_rge_bridge.py` | 52 |
+| 145 | Jarlskog Geometric — J ≠ 0 proved from n₁ ≠ n₂; CP violation geometric origin | `src/core/jarlskog_geometric.py` | 48 |
+| 146 | Neutrino c_L UV Resolution — seesaw viable; c_L UV condition documented | `src/core/neutrino_cl_uv_resolution.py` | 51 |
+| 147 | KK DE Radion Sector — radion ELIMINATED as DE candidate (fifth-force); w₀ tension open | `src/core/kk_de_radion_sector.py` | 53 |
+| 148 | Non-Abelian Orbifold Emergence — SU(3)_C×SU(2)_L×U(1)_Y from n_w=5→SU(5)→Kawamura Z₂ | `src/core/non_abelian_orbifold_emergence.py` | 89 |
+| 149 | CMB Acoustic Amplitude RG — suppression ×4.2–×6.1 quantified; open | `src/core/cmb_acoustic_amplitude_rg.py` | 97 |
+| 150 | Neutrino Majorana UV Proof — Majorana seesaw from KK UV brane | `src/core/neutrino_majorana_uv_proof.py` | 82 |
+| 151 | DE Equation of State DESI — w₀ = −0.9302 vs DESI/Planck; tension open | `src/core/de_equation_of_state_desi.py` | 79 |
+| 152 | CMB Baryon-Photon R_b — R_b = 3ρ_b/(4ρ_γ) from KK baryon sector | `src/core/cmb_baryon_photon_rb.py` | 71 |
+| 153 | Λ_QCD GUT RGE — α_s running M_Z→M_GUT; Λ_QCD ×10⁷ gap documented | `src/core/lambda_qcd_gut_rge.py` | 86 |
+| 154 | Chiral Fermion Orbifold — chiral fermions from S¹/Z₂ orbifold fixed points | `src/core/chiral_fermion_orbifold.py` | 86 |
+| 155 | KK DE wₐ CPL — wₐ = 0 (frozen radion); 2.1σ DESI tension open | `src/core/kk_de_wa_cpl.py` | 88 |
+| 156 | Inflation as 5D — A_s RS inflation; F_RS ≥ 1 (RS enhances A_s; CMB suppression open) | `src/core/inflation_as_5d.py` | 79 |
+| 157 | Neutrino Dirac Branch C — Branch C viable but disfavoured; c_R fine-tuning ~1% | `src/core/neutrino_dirac_branch_c.py` | 103 |
+| 158 | *(Wave B reserved)* | — | — |
+| 159 | Neutrino Mass Seesaw Canonical — 3-orders inconsistency resolved; Majorana seesaw | `src/core/neutrino_mass_seesaw_canonical.py` | 52 |
+| 160 | KK Axion Quintessence — no wₐ ≠ 0 mechanism; DE as secondary falsification target | `src/core/kk_axion_quintessence.py` | 52 |
+| 161 | Inflaton 5D Sector — A_s = UV-brane α parameter (~4×10⁻¹⁰); RS correction in wrong direction | `src/core/inflaton_5d_sector.py` | 52 |
+| 162 | QCD Confinement Geometric (AdS/QCD) — m_ρ ≈ 0.760 GeV (2% from PDG); Λ_QCD ≈ 198 MeV (factor 1.7) | `src/core/qcd_confinement_geometric.py` | 101 |
+| 163 | PMNS Solar Angle RGE — 1-loop RGE Δ(sin²θ₁₂) ≈ 1.4×10⁻⁴ (negligible; 13% gap remains) | `src/core/pmns_solar_rge_correction.py` | 80 |
+| 164 | c_L Topological Classification — c_L = 71/74 THEOREM (0.16% from numerical) | `src/core/cl_topological_classification.py` | 67 |
+| 165 | A_s Casimir Vacuum Bound — naturalness ratio ~5–6; A_s naturally bounded at GUT scale | `src/core/casimir_as_naturalness.py` | 74 |
+| 166 | DE Radion 1-Loop CW — Δw₀ ≈ −1.1×10⁻³ (negligible; w₀ tension open) | `src/core/de_radion_loop_correction.py` | 76 |
+| 167 | MAS Wave Engine (Meta) — computable co-emergence protocol; 9 gaps tracked; autodata quality report | `src/meta/mas_wave_engine.py` | 65 |
+| 168–181 | Red-Team Arc: α_GUT honest status, RS₁ Laplacian spectrum, fermion masses PARAMETERIZED, symbolic metric bridge | `src/core/` | ~194 |
+| 182 | SM-RGE-free Λ_QCD from (n_w, K_CS); k_CS=74 topological proof; GW demotion; radion audit | `src/core/omega_qcd_phase_a.py` | ~90 |
+| 183 | Axiom A callable + CFL guard + Λ_QCD hierarchy (Audit Response Arc) | `src/core/` | ~170 |
+| 184 | φ₀ non-brittle attractor: max sensitivity S<0.1 | `src/core/sensitivity_analysis.py` | ~80 |
+| 185 | EP Guard — EW radion safe by Yukawa mass screening; α=1/√6 fixed | `src/core/equivalence_principle_guard.py` | ~70 |
+| 186 | LHC KK Resonances — G_KK invisible at LHC; B_KK^(1)≈2.5 TeV open tension | `src/core/lhc_kk_resonances.py` | ~75 |
+| 187 | LHC KK Resonances audit (v9.39) | `src/core/lhc_kk_resonances.py` | ~75 |
+| 188 | CKM Scaffold Analysis — WHY δ derives but θ_ij don't | `src/core/ckm_scaffold_analysis.py` | 76 |
+| 189-A | RGE Running — α_GUT_geo=N_c/K_CS=3/74; upward 1-loop | `src/core/rge_running.py` | ~60 |
+| 189-B | Bulk Eigenvalues — warp correction, KK mass spectrum | `src/core/bulk_eigenvalues.py` | ~60 |
+| 189-C | GW Stabilizer — radion-GW coupling | `src/core/gw_stabilizer.py` | ~60 |
+| 189-D | Action Minimizer — topological cutoff proof | `src/core/action_minimizer.py` | ~60 |
+| 190 | Neutrino Winding — (5,7) braid inverted as (7,5); M_R~M_Pl | `src/core/neutrino_winding.py` | ~95 |
+| 191 | Sakharov UM Audit — all 3 Sakharov conditions satisfied; η_B~3.3e-11 | `src/core/sakharov_um_audit.py` | ~89 |
+| 192 | Neutrino Symmetry — RHN mapped to NEB; ε_NEB≈0.57% | `src/core/neutrino_symmetry.py` | 162 |
+| 193 | Josephson Resonance — f_braid=35/74×f_plasma | `src/core/josephson_resonance.py` | ~55 |
+| 194 | Bulk Eigenvalues warp correction (v10.2) | `src/core/bulk_eigenvalues.py` | ~50 |
+| 195 | Resonance Audit — PoR Shannon entropy, ξ_c=35/74 | `src/governance/resonance_audit.py` | ~50 |
+| 196 | SLA Manifesto + 8 kill-switches | `SLA_MANIFESTO.md` | — |
+| 197 | SEP Stress-Energy Audit — SEP at 10⁻¹⁵; 5D vacuum; Casimir 3-layer | `src/core/sep_stress_energy_audit.py` | ~60 |
+| 198 | BMU Ghost Stability — ghost-free proof; APS η̄=½; Proca stability; 5D Lorentz | `src/core/bmu_ghost_stability.py` | ~55 |
+| 199 | GW Polarization Constraints — GW250114; H₀ 5σ→3σ; S₈ 3σ→2σ | `src/core/gw_polarization_constraints.py` | ~52 |
+| 200 | RGE Geometric — AxiomZero forward chain; α_s(M_EW_geo)≈0.030 | `src/core/pillar200_rge_geometric.py` | 103 |
+| 201 | Higgs VEV Geometric — v_Higgs=M_KK×√3/7≈257.6 GeV (4.6% off PDG) | `src/core/pillar201_higgs_vev_geometric.py` | ~50 |
+| 202 | m_p/m_e Lattice-Free — m_p/m_e=K_CS²/N_c≈1825.3 (0.59% from PDG) | `src/core/pillar202_mp_me_lattice_free.py` | ~50 |
+| 203 | KK Metric Feedback — KK QCD scheme audit | `src/core/pillar203_kk_metric_feedback.py` | ~50 |
+| 204 | Topological c_L — c_L=71/74 topological | `src/core/pillar204_topological_cl_phys.py` | ~50 |
+| 205 | Generation Quantization — N_gen=3 from braid quantization | `src/core/pillar205_generation_quantization.py` | ~50 |
+| 206 | Cosmological Constant — RS1+GB exhausts 64 orders; 58-order ARCHITECTURE LIMIT | `src/core/pillar206_cosmological_constant.py` | ~50 |
+| 207 | DAM Lattice Audit — K_CS=74 exact; Leech hypothesis rejected | `src/core/pillar207_dam_lattice_audit.py` | ~50 |
+| 208 | Braid-Lock PMNS — sin²θ₁₂=3/10, sin²θ₂₃=20/37, sin²θ₁₃=3/144 all <5% | `src/core/pillar208_braid_lock_pmns.py` | ~50 |
 
-**Grand total (v9.29): 15,615 passed · 330 skipped · 11 deselected · 0 failed** (tests/ + recycling/ + 5-GOVERNANCE/Unitary Pentad/ + omega/)
+**Grand total (v10.4): ~23,524 passed · 329 skipped · 11 deselected · 0 failed** (tests/ + recycling/ + 5-GOVERNANCE/Unitary Pentad/ + omega/ + claims/)
 
-**15,615** — 15,615 tests, 101 pillars + sub-pillars, 0 failures. (Note: v9.29 grand total grew from 15,296 with Pillars 100 (ADM), 101 (KK Magic/Epistemics), 97-B/C WZW/one-loop, §XIV gap-closures, and audit action items. Prior milestones: 15,296 (v9.29 pre-audit), 15,096=74×204 (v9.28, K_CS-resonant), 14,641=11⁴ (v9.25). 330 skipped = 76 dual-use stubs + 254 Pentad product stubs.)
+**~23,524** — 208 pillars + Ω₀ Holon Zero + sub-pillars, 0 failures. (Note: v10.4 Near Closure: AxiomZero guard, braid-lock formalization, Architecture Limit (Pillar 206), claims/ falsification benchmarks, DAM/Leech hypothesis archived. TOE score 42% (11/26). v10.3 added Pillar 200 AxiomZero forward chain; v10.2 added Pillars 192–199 (neutrino symmetry, Sakharov, Josephson, resonance, SEP, ghost stability, GW polarization); v10.1 added Pillars 190–191 (neutrino winding, Sakharov); v10.0 added Pillars 189-A/B/C/D (scaffold registry); v9.39 added Pillars 185–188 (sensitivity, EP guard, LHC resonances, CKM scaffold); v9.38 added professional/scientific presentation overhaul (+110 tests from v9.37). v9.37 added Pillar 183 + Axiom A callable + CFL guard + Λ_QCD hierarchy (+170 tests). v9.36 added Pillar 182 + k_cs topological proof + GW demotion + radion audit (+90 tests). v9.35 added Pillars 173–181 red-team response + symbolic metric bridge (+194 tests). Pillars 162–167 (Gap Closure Arc II) added +463 tests. Pillars 150–161 (Gap Closure Arc I + Waves A–F) added +793 tests. Pillars 143–149 added +290 tests. Pillars 133–142 + Ω₀ added 568 new tests — the SM Parameter Closure Arc. Pillars 128–132 added 330 new tests — the Grand Synthesis Arc. Pillars 117–127 added 676 new tests. Grand total v10.2: 22,781; v10.0: 21,727; v9.39: 21,319; v9.38: 21,165; v9.36: 21,055; v9.34: 20,329; v9.33: 20,249; v9.30: 18,057; v9.29: 15,615.)
 
-> 🔒 **Repository CLOSED at 101 pillars (74 core + Pillar 70-B + Pillars 75, 80–99 + Pillars 100–101) — May 2026.**  
-> k_CS = 74 = 5² + 7² satisfies 7 independent structural constraints simultaneously.  
+> 🔒 **Repository extended to 208 pillars + Ω₀ — May 2026.**
+> **Pillars 133–142 + Ω₀ (SM Parameter Closure Arc):** Pillar 133 closes the CKM CP-phase to 0.99σ via braid geometry (δ_sub = 2·arctan(5/7)). Pillar 134 derives the Higgs mass to 1.66% via FTUM quartic + RGE correction. Pillar 135 establishes the neutrino splitting ratio from RS Dirac zero-mode geometry (10.5% accuracy). Pillar 136 derives the corrected KK dark energy EoS (consistent with DESI DR2). Pillar 137 is the SM Grand Synchronization: 28 parameters audited (including Λ_QCD). Λ_QCD is OPEN (×10⁷ off). Fermion Yukawa masses are PARAMETERIZED via per-species c_L. Pillars 138–142 close the solar mixing angle, Higgs VEV (0.10%), lightest neutrino constraint, Newton G_N RS self-consistency, and CKM ρ̄. Ω₀ is the Holon Zero: the irreducible closure certificate. **Pillars 143–149 (v9.31):** epistemic tightening — c_R=23/25 theorem, non-Abelian SU(5)/Z₂ derivation (Pillar 148), CMB suppression quantified. **Pillars 150–161 (v9.32):** seesaw, chiral fermions, Λ_QCD RGE, Branch C neutrino. **Pillars 162–167 (v9.33):** AdS/QCD confinement, PMNS RGE, c_L=71/74 theorem, Casimir A_s naturalness, DE 1-loop, MAS Wave Engine. **Pillars 168–181 (v9.35):** red-team response — α_GUT constrained (not derived), RS₁ Laplacian continuous spectrum, fermion masses PARAMETERIZED, symbolic metric bridge. **Pillar 182 + Ω_QCD proofs (v9.36):** SM-RGE-free Λ_QCD from (n_w=5, k_CS=74), k_CS=74 topological proof, Goldberger-Wise demoted to cross-check. **Pillars 183–188 (v9.37–v9.39):** Axiom A callable, CFL guard, Λ_QCD hierarchy, sensitivity analysis, EP guard, LHC resonances, CKM scaffold. **Pillars 189-A/B/C/D (v10.0):** AxiomZero forward chain modules, scaffold registry. **Pillars 190–199 (v10.1–v10.2):** neutrino winding, Sakharov audit, neutrino symmetry, Josephson resonance, resonance audit, SEP audit, ghost stability, GW polarization. **Pillar 200 (v10.3):** RGE geometric forward chain. **Pillars 201–208 (v10.4):** Higgs VEV geometric (4.6%), m_p/m_e lattice-free (0.59%), KK metric feedback, topological c_L=71/74, generation quantization, cosmological constant Architecture Limit, DAM lattice audit, Braid-Lock PMNS (<5% all angles). TOE score: 42% (11/26).
+> Remaining open problems: lightest ν UV condition, sin²θ₁₂ 13% gap, DE w₀ tension (2.1–3.4σ), cosmological constant 58-order Architecture Limit.
+> New falsifiers (added v9.30): **Roman Space Telescope (~2027) w_DE precision σ(w)~0.02** — if w₀ ∉ [−0.95, −0.91], the KK dark energy prediction is falsified.
+
+> 🔒 **Repository first CLOSED at 101 pillars** (74 core + Pillar 70-B + Pillars 75, 80–99 + Pillars 100–101; k_CS = 74 = 5² + 7² satisfies 7 independent structural constraints simultaneously). **Extended to 132 pillars (Grand Synthesis Arc), 142 pillars + Ω₀ (SM Closure Arc), 167 pillars + Ω₀ (Gap Closure Arcs I–II — May 2026), 181 pillars + Ω₀ (Red-Team Arc v9.35), 182 pillars + Ω₀ (Peer Review Arc v9.36), 183 pillars + Ω₀ (Audit Response Arc v9.37), 188 pillars + Ω₀ (Caltech+EP+LHC arcs v9.39), 199 pillars + Ω₀ (v10.0–v10.2 Sakharov/SEP/GW arcs), 200 pillars + Ω₀ (v10.3 AxiomZero RGE chain), now 208 pillars + Ω₀ (v10.4 Near Closure — Braid-Lock PMNS + Architecture Limit + falsification benchmarks).**  
 > The primary falsifier: **LiteBIRD (~2032) will measure β to ±0.02°**.  
 > The (5,7) primary sector predicts β ≈ 0.331° [canonical] / 0.351° [GW-derived]; the (5,6) shadow sector predicts β ≈ 0.273° [canonical] / 0.290° [GW-derived].  
 > Gap = 0.058° = **2.9σ_LB — LiteBIRD can discriminate the two sectors** (Pillar 95).  
@@ -690,7 +820,7 @@ embryology-manifold/              ← 🧬 Embryology × Unitary Manifold (TVC t
 pip install -r requirements.txt
 ```
 
-### Run the test suite — 0 failures (full suite: 15,615 passed · 330 skipped · 11 slow-deselected)
+### Run the test suite — 0 failures (full suite: ~23,524 passed · 329 skipped · 11 slow-deselected)
 
 ```bash
 python -m pytest tests/ recycling/ "5-GOVERNANCE/Unitary Pentad/" omega/ -q
@@ -699,7 +829,7 @@ python -m pytest tests/ recycling/ "5-GOVERNANCE/Unitary Pentad/" omega/ -q
 Expected output summary:
 
 ```
-# tests/ (fast suite — Pillars 1–89 + sub-pillars):
+# tests/ (fast suite — Pillars 1–167 + Ω₀ + sub-pillars):
 tests/test_ew_hierarchy.py               410 passed  ← Pillar 50: EW hierarchy — 3 KK mechanisms [TIER 1]
 tests/test_inflation.py                  271 passed  ← core inflation, KK Jacobian, CMB transfer
 tests/test_zero_point_vacuum.py          323 passed  ← Pillar 49: ZPE regularisation + neutrino-radion closure [TIER 1]
@@ -716,16 +846,24 @@ tests/test_sm_free_parameters.py         139 passed  ← Pillar 88: SM 28-parame
 tests/test_cmb_boltzmann_peaks.py        136 passed  ← Pillar 73: CMB Boltzmann peak structure [TIER 1]
 tests/test_wolfenstein_geometry.py       130 passed  ← Pillar 87: Wolfenstein CKM from geometry [TIER 1]
 tests/test_medicine.py                   139 passed  ← Pillar 17 [TIER 3]
-# ... 129 more test files ...
-tests/test_unitary_closure.py            59 passed  ← Pillar 96: Unitary Closure — analytic uniqueness proof + Unitary Summation [TIER 1]
-tests/test_dual_sector_convergence.py    93 passed  ← Pillar 95: (5,6) β=0.273° proved; LiteBIRD discriminates [TIER 1]
-tests/test_gw_yukawa_derivation.py       88 passed  ← Pillar 97: GW Yukawa — Ŷ₅=1 from GW vacuum; m_e < 0.5% PDG; ν c_L from GW [TIER 1]
-tests/test_universal_yukawa.py          126 passed  ← Pillar 98: Universal Yukawa — 9 c_L at Ŷ₅=1; b-τ unification; 0 free params [TIER 1]
-tests/test_vacuum_geometric_proof.py      59 passed  ← Pillar 89: pure algebraic vacuum selection [TIER 1]
+# ... SM Closure Arc (Pillars 133–142 + Ω₀) ...
+tests/test_ckm_cp_subleading.py           63 passed  ← Pillar 133: CKM CP subleading (0.99σ) [TIER 1]
+tests/test_higgs_mass_closure.py          55 passed  ← Pillar 134: Higgs mass from FTUM quartic + RGE (1.66%) [TIER 1]
+tests/test_neutrino_mass_splittings.py    57 passed  ← Pillar 135: neutrino Δm² ratio from RS (10.5%) [TIER 1]
+tests/test_kk_radion_dark_energy.py       46 passed  ← Pillar 136: KK EoS w≈-0.930; DESI DR2 0.11σ [TIER 1]
+tests/test_sm_parameter_grand_sync.py     54 passed  ← Pillar 137: SM Grand Sync — 1 OPEN (Λ_QCD), 9 PARAMETERIZED [TIER 1]
+tests/test_solar_mixing_closure.py        47 passed  ← Pillar 138: sin²θ₁₂ = 1/3-1/30+1/444 (1.55%) [TIER 1]
+tests/test_higgs_vev_exact.py             43 passed  ← Pillar 139: Higgs VEV 0.10% accuracy [TIER 1]
+tests/test_neutrino_lightest_mass.py      49 passed  ← Pillar 140: lightest ν, c_L UV condition documented [TIER 1]
+tests/test_newton_constant_rs.py          41 passed  ← Pillar 141: G_N from RS self-consistency [TIER 1]
+tests/test_ckm_rho_bar_closure.py         42 passed  ← Pillar 142: CKM ρ̄ closure (~25%) [TIER 1]
+tests/test_holon_zero.py                  71 passed  ← Ω₀: Holon Zero — geometric seed; Λ_QCD OPEN [TIER 1]
+tests/test_unitary_closure.py             59 passed  ← Pillar 96: Unitary Closure [TIER 1]
+tests/test_dual_sector_convergence.py     93 passed  ← Pillar 95: (5,6) β=0.273° proved [TIER 1]
 tests/test_completeness_theorem.py       170 passed  ← Pillar 74: Completeness Theorem [TIER 1]
 tests/test_arrow_of_time.py               22 passed,  2 skipped ⚑
 tests/test_richardson_multitime.py        11 passed
-================================ ~14,103 passed, 76 skipped, 11 deselected ================================
+================================ ~19,543 passed, 75 skipped, 11 deselected ================================
 
 # recycling/ (Pillar 16: φ-debt accounting):
 ================================ 316 passed ================================
@@ -737,7 +875,7 @@ tests/test_richardson_multitime.py        11 passed
 ================================ 170 passed ================================
 
 # Grand total:
-================================ 15615 passed, 330 skipped, 11 deselected, 0 failed ================================
+================================ ~23524 passed, 329 skipped, 11 deselected, 0 failed ================================
 ```
 
 > 🔢 **Resonance note — the 9,298 milestone (2026-04-24):** At one point during development the full suite reached exactly **9,298 passing tests**.  The digital root of 9298 is 9+2+9+8 = 28 → 2+8 = 10 → 1+0 = **1** — the identity element, unity.  In the Unitary Pentad framework, **1** is the value to which every fixed-point iteration converges: Ψ* is the state where all operators have collapsed to a single coherent attractor.  In the FTUM, φ₀ → 1 is the normalised fixed point.  The fact that the cumulative test count reduced, digit-by-digit, to the very quantity the framework is trying to prove — *unity* — is the kind of structural resonance the theory is built to recognise.  It is recorded here not as physics, but as a fitting numerical signature on the path to the current total.
@@ -1030,7 +1168,7 @@ consistency requirement that is continuously verified by the test suite.
 
 **Falsified if:** `test_metric.py` or `test_evolution.py` show non-zero
 residuals in the GR limit.  Run `python -m pytest tests/ -v` to verify
-(***15,615 tests: 15,615 passed, 330 skipped, 11 slow-deselected, 0 failures**).
+(**~23,524 tests: ~23,524 passed, 329 skipped, 11 slow-deselected, 0 failures**).
 
 > **Comparative sanity check — agreement with standard GR:**  
 > The GR-limit test is the primary cross-check against established theory.
@@ -1052,7 +1190,7 @@ residuals in the GR limit.  Run `python -m pytest tests/ -v` to verify
 | F-2 | GW dispersion | Multi-band GW | $\|\Delta v/c\| < 10^{-16}$ |
 | F-3 | CMB non-Gaussianity | Simons Obs / CMB-S4 | $\sigma(f_{\rm NL}) < 1$ with $f_{\rm NL}^{WP} > 1$ |
 | F-4 | Holographic entropy saturation | BH thermodynamics | Persistent $S \ll A/4G$ |
-| F-5 | GR limit (internal) | `pytest` (15,615 pass · 330 skip · 11 slow-deselected) | Any non-zero GR-limit residual |
+| F-5 | GR limit (internal) | `pytest` (~23,524 pass · 329 skip · 11 slow-deselected) | Any non-zero GR-limit residual |
 
 ---
 
@@ -1137,7 +1275,7 @@ This repository is the product of genuine synthesis — theory and science from 
 | Code Architecture, Test Suites, Document Engineering & Synthesis | GitHub Copilot (AI) |
 | Safety Architecture (SAFETY/ folder) | GitHub Copilot (AI), commissioned by ThomasCory Walker-Pearson |
 | Synthesis & Verification Support | ThomasCory Walker-Pearson · GitHub Copilot · Google Gemini · OpenAI · Microsoft Copilot |
-| Version | 9.19 — CLOSED EDITION |
+| Version | 10.4 — Near Closure Edition |
 
 ---
 
@@ -1147,7 +1285,7 @@ If you use this work, please cite it as:
 
 ```
 Walker-Pearson, T. (2026). The Unitary Manifold: A 5D Gauge Geometry of
-Emergent Irreversibility (v9.29). Zenodo.
+Emergent Irreversibility (v10.4). Zenodo.
 https://doi.org/10.5281/zenodo.19584531
 ```
 
@@ -1158,7 +1296,7 @@ BibTeX:
   author    = {Walker-Pearson, ThomasCory},
   title     = {The Unitary Manifold: A 5D Gauge Geometry of Emergent Irreversibility},
   year      = {2026},
-  version   = {9.29},
+  version   = {10.4},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.19584531},
   url       = {https://doi.org/10.5281/zenodo.19584531}

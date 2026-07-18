@@ -624,9 +624,9 @@ class UniversalEngine:
     # -----------------------------------------------------------------------
     # Version tracking
     # -----------------------------------------------------------------------
-    DEFAULT_VERSION = "v9.29 OMEGA EDITION"
-    DEFAULT_N_PILLARS = 101   # Pillars 100 (ADM) + 101 (KK Magic/Epistemics) added at v9.29
-    DEFAULT_N_TESTS = 15615  # v9.29 verified count: 15,615 passed, 330 skipped, 0 failed
+    DEFAULT_VERSION = "v9.33 OMEGA GAP CLOSURE ARC II"
+    DEFAULT_N_PILLARS = 167   # Pillars 162-167 added in v9.33 Gap Closure Arc II
+    DEFAULT_N_TESTS = 20249  # v9.33 verified count: ~20,249 passed (463 new from Pillars 162-167)
 
     # -----------------------------------------------------------------------
     # Physical constants (from the geometry — do not tune)

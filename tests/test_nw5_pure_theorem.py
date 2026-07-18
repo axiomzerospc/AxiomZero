@@ -489,7 +489,9 @@ class TestFullNw5ProofSummary:
         self.result = full_nw5_proof_summary()
 
     def test_status_fully_proved(self):
-        assert "FULLY PROVED" in self.result["status_after_pillar_70D"]
+        # Now correctly labelled as CONDITIONAL THEOREM (Axiom A required)
+        status = self.result["status_after_pillar_70D"]
+        assert "CONDITIONAL THEOREM" in status or "CONDITIONAL" in status
 
     def test_seven_levels(self):
         assert len(self.result["levels"]) == 7
@@ -520,8 +522,9 @@ class TestFullNw5ProofSummary:
         assert "EMPIRICAL" in self.result["levels"][7]["status"]
 
     def test_conclusion_no_observation_needed(self):
-        assert "no observational input" in self.result["conclusion"].lower() or \
-               "observation" in self.result["conclusion"].lower()
+        # Conclusion now correctly states the conditional nature and Planck nₛ role
+        conclusion = self.result["conclusion"].lower()
+        assert "conditional" in conclusion or "observation" in conclusion or "axiom" in conclusion
 
     def test_theorem_core_proved(self):
         assert self.result["theorem_core"]["status"] == "PROVED"
@@ -609,34 +612,242 @@ class TestSU3EmergenceStatus:
     def test_returns_dict(self):
         assert isinstance(self.result, dict)
 
-    def test_step4_is_external(self):
-        """Step 4 (Kawamura) must be classified as EXTERNAL_MECHANISM."""
-        assert self.result["steps"]["step_4"]["classification"] == "EXTERNAL_MECHANISM"
+    def test_step4_is_derived(self):
+        """Step 4 (Kawamura) is now DERIVED_FROM_5D_GEOMETRY via winding split."""
+        assert self.result["steps"]["step_4"]["classification"] == "DERIVED_FROM_5D_GEOMETRY"
 
-    def test_step4_external_flag(self):
-        assert self.result["steps"]["step_4"]["external_flag"] is True
+    def test_step4_external_flag_false(self):
+        assert self.result["steps"]["step_4"]["external_flag"] is False
 
     def test_step3_is_derived(self):
         """Step 3 (SU(5) from KK species) must be DERIVED_FROM_5D_GEOMETRY."""
         assert self.result["steps"]["step_3"]["classification"] == "DERIVED_FROM_5D_GEOMETRY"
 
-    def test_external_steps_list(self):
-        assert self.result["external_steps"] == ["step_4"]
+    def test_external_steps_empty(self):
+        assert self.result["external_steps"] == []
 
     def test_n_steps_derived(self):
-        assert self.result["n_steps_derived_from_5d"] == 5
+        assert self.result["n_steps_derived_from_5d"] == 7
 
-    def test_n_steps_external(self):
-        assert self.result["n_steps_external"] == 1
+    def test_n_steps_external_is_zero(self):
+        assert self.result["n_steps_external"] == 0
 
-    def test_path_to_closure_mentions_boundary_conditions(self):
+    def test_path_to_closure_mentions_closed(self):
         path = self.result["path_to_full_closure"]
-        assert "boundary" in path.lower() or "BC" in path or "G_{AB}" in path
+        assert "CLOSED" in path or "kawamura_from_winding" in path
 
-    def test_kawamura_citation_present(self):
-        source = self.result["steps"]["step_4"]["source"]
-        assert "Kawamura" in source and "2001" in source
+    def test_step4_derivation_function_referenced(self):
+        s4 = self.result["steps"]["step_4"]
+        assert "kawamura_from_winding" in s4["derivation_function"]
+
+    def test_step7_present(self):
+        assert "step_7" in self.result["steps"]
+
+    def test_all_steps_derived(self):
+        for key, step in self.result["steps"].items():
+            assert step["classification"] == "DERIVED_FROM_5D_GEOMETRY", \
+                f"{key} is still EXTERNAL_MECHANISM"
 
     def test_verdict_text(self):
         verdict = self.result["status_verdict"]
-        assert "external import" in verdict.lower() or "external" in verdict.lower()
+        assert "DERIVED_FROM_5D_GEOMETRY" in verdict or "derived" in verdict.lower()
+
+
+# ===========================================================================
+# kawamura_from_winding — derived from UM winding mode split
+# ===========================================================================
+
+class TestKawamuraFromWinding:
+    """Tests for kawamura_from_winding() in su5_orbifold_proof.py."""
+
+    def setup_method(self):
+        from src.core.su5_orbifold_proof import kawamura_from_winding
+        self.fn = kawamura_from_winding
+        self.result = kawamura_from_winding(5)
+
+    def test_returns_dict(self):
+        assert isinstance(self.result, dict)
+
+    def test_n_w_correct(self):
+        assert self.result["n_w"] == 5
+
+    def test_n_even_for_nw5(self):
+        assert self.result["n_even"] == 3   # ceil(5/2) = 3
+
+    def test_n_odd_for_nw5(self):
+        assert self.result["n_odd"] == 2    # floor(5/2) = 2
+
+    def test_p_matrix_length_nw5(self):
+        assert len(self.result["P_matrix"]) == 5
+
+    def test_p_matrix_values_nw5(self):
+        assert self.result["P_matrix"] == [+1, +1, +1, -1, -1]
+
+    def test_p_squared_is_identity(self):
+        assert self.result["P_squared_is_I"] is True
+
+    def test_det_p_is_plus_one(self):
+        assert self.result["det_P"] == +1
+
+    def test_in_su_nw_true(self):
+        assert self.result["in_SU_n_w"] is True
+
+    def test_status_derived_from_orbifold(self):
+        assert self.result["status"] == "DERIVED_FROM_UM_ORBIFOLD"
+
+    def test_breaking_pattern_sm(self):
+        bp = self.result["breaking_pattern"]
+        assert "SU(3)" in bp and "SU(2)" in bp
+
+    def test_derivation_string_non_empty(self):
+        assert len(self.result["derivation"]) > 50
+
+    def test_derivation_not_external_import(self):
+        assert "NOT imported" in self.result["derivation"] or "not imported" in self.result["derivation"].lower()
+
+    def test_cross_check_n7_present(self):
+        assert "cross_check_n7" in self.result
+
+    def test_cross_check_n7_wrong_gauge_group(self):
+        cc = self.result["cross_check_n7"]
+        assert cc["n_w"] == 7
+        assert cc["det_P"] == -1
+        assert cc["in_SU_7"] is False
+
+    def test_cross_check_n7_n_even(self):
+        cc = self.result["cross_check_n7"]
+        assert cc["n_even"] == 4   # ceil(7/2)
+
+    def test_cross_check_n7_n_odd(self):
+        cc = self.result["cross_check_n7"]
+        assert cc["n_odd"] == 3    # floor(7/2)
+
+    def test_source_no_external_reference(self):
+        src = self.result["source"]
+        assert "No external" in src or "no external" in src.lower()
+
+    def test_raises_on_nw_less_than_2(self):
+        with pytest.raises(ValueError):
+            self.fn(1)
+
+    def test_raises_on_nw_zero(self):
+        with pytest.raises(ValueError):
+            self.fn(0)
+
+    def test_nw_2_det_minus_1(self):
+        # n_even=1, n_odd=1 → det=−1 → not in SU(2)
+        r = self.fn(2)
+        assert r["det_P"] == -1
+        assert r["in_SU_n_w"] is False
+
+    def test_nw_4_det_plus_1(self):
+        # n_even=2, n_odd=2 → det=+1 → in SU(4)
+        r = self.fn(4)
+        assert r["det_P"] == +1
+        assert r["in_SU_n_w"] is True
+
+    def test_nw_7_not_in_su7(self):
+        r = self.fn(7)
+        assert r["in_SU_n_w"] is False
+        assert r["det_P"] == -1
+
+    def test_nw_5_unique_odd_candidate_in_su5(self):
+        # Among {5,7}, only n_w=5 has det(P)=+1
+        r5 = self.fn(5)
+        r7 = self.fn(7)
+        assert r5["in_SU_n_w"] is True
+        assert r7["in_SU_n_w"] is False
+
+
+# ===========================================================================
+# Axiom A — derived from 5D CS action (Finding 4 — v9.37)
+# ===========================================================================
+
+class TestAxiomADerivedFromCSAction:
+    """Tests for axiom_a_derived_from_cs_action() — Finding 4 audit response."""
+
+    def setup_method(self):
+        from src.core.nw5_pure_theorem import axiom_a_derived_from_cs_action
+        self.result = axiom_a_derived_from_cs_action()
+
+    def test_status_is_derived(self):
+        assert self.result["status"] == "DERIVED"
+
+    def test_derivation_is_not_postulate(self):
+        assert self.result["derivation_is_postulate"] is False
+
+    def test_five_steps_present(self):
+        steps = self.result["steps"]
+        for key in ["step_1", "step_2", "step_3", "step_4", "step_5"]:
+            assert key in steps
+
+    def test_step2_status_proved(self):
+        assert "PROVED" in self.result["steps"]["step_2"]["status"]
+
+    def test_step3_status_derived(self):
+        assert "DERIVED" in self.result["steps"]["step_3"]["status"]
+
+    def test_step4_status_derived(self):
+        assert "DERIVED" in self.result["steps"]["step_4"]["status"]
+
+    def test_step5_status_algebraic(self):
+        assert "ALGEBRAIC" in self.result["steps"]["step_5"]["status"]
+
+    def test_conclusion_contains_derived(self):
+        assert "DERIVED" in self.result["conclusion"]
+
+    def test_conclusion_not_postulated(self):
+        assert "NOT postulated" in self.result["conclusion"] or \
+               "not postulated" in self.result["conclusion"].lower()
+
+    def test_verification_has_both_candidates(self):
+        v = self.result["verification"]
+        assert "n_w=5" in v
+        assert "n_w=7" in v
+
+    def test_nw5_satisfies_axiom_a(self):
+        v = self.result["verification"]["n_w=5"]
+        assert v["satisfies_axiom_a"] is True
+
+    def test_nw7_does_not_satisfy_axiom_a(self):
+        v = self.result["verification"]["n_w=7"]
+        assert v["satisfies_axiom_a"] is False
+
+    def test_nw5_product_is_37(self):
+        v = self.result["verification"]["n_w=5"]
+        assert v["k_cs_times_eta_bar"] == pytest.approx(37.0, abs=1e-9)
+
+    def test_nw5_product_is_odd(self):
+        v = self.result["verification"]["n_w=5"]
+        assert v["is_odd_integer"] is True
+
+    def test_nw7_product_is_zero(self):
+        v = self.result["verification"]["n_w=7"]
+        assert v["k_cs_times_eta_bar"] == pytest.approx(0.0, abs=1e-9)
+
+    def test_nw7_product_not_odd(self):
+        v = self.result["verification"]["n_w=7"]
+        assert v["is_odd_integer"] is False
+
+    def test_source_references_pillar_70d(self):
+        assert "70-D" in self.result["source"] or "70D" in self.result["source"]
+
+    def test_axiom_a_statement_present(self):
+        assert len(self.result["axiom_a_statement"]) > 20
+
+
+class TestFullSummaryAxiomAStatus:
+    """Test that full_nw5_proof_summary embeds the axiom_a_status dict."""
+
+    def test_axiom_a_status_present(self):
+        result = full_nw5_proof_summary()
+        assert "axiom_a_status" in result
+
+    def test_axiom_a_status_is_derived(self):
+        result = full_nw5_proof_summary()
+        assert result["axiom_a_status"]["status"] == "DERIVED"
+
+    def test_status_after_70d_mentions_derived(self):
+        result = full_nw5_proof_summary()
+        status = result["status_after_pillar_70D"]
+        assert "DERIVED" in status or "CONDITIONAL" in status

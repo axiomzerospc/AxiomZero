@@ -130,7 +130,7 @@ print(f"Stability at n=15: {engine.__class__(n_hil=15).hils().stability_floor:.3
 ---
 
 *Systems Engineering folder — updated April 2026 (v2: multi-audience bridge + upgrade roadmap).*  
-*Part of the Unitary Manifold repository (v9.29, 101 pillars + sub-pillars, 15,615 tests).*
+*Part of the Unitary Manifold repository (v9.30, 142 pillars + Ω₀ + sub-pillars, 18,057 tests).*
 
 *Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.
 Document engineering and synthesis: **GitHub Copilot** (AI).*

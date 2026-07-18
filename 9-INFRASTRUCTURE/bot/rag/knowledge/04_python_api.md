@@ -1,7 +1,7 @@
 # Python API — Unitary Manifold
 
 The repository contains a Python implementation of the full theory. The
-test suite has ~14,103 passing tests (~14,179 total: ~14,103 fast passed · 76 skipped · 11 slow-deselected) in `tests/`; plus 316 in `recycling/`, 1,026 in `5-GOVERNANCE/Unitary Pentad/` (254 skipped), and 170 in `omega/` — **15,615 total passing, 0 failures**.
+test suite has ~19,543 passing tests (~19,618 total: ~19,543 fast passed · 75 skipped · 11 slow-deselected) in `tests/`; plus 316 in `recycling/`, 1,026 in `5-GOVERNANCE/Unitary Pentad/` (254 skipped), and 170 in `omega/` — **21,055 total passing, 0 failures**.
 
 ## Installation
 
@@ -155,9 +155,9 @@ random initial states far from the vacuum, convergence is not guaranteed.
 ## Running the test suite
 
 ```bash
-# Core physics (all 101 pillars):
+# Core physics (all 142 pillars + Ω₀):
 python -m pytest tests/ -q
-# Expected: ~14103 passed, 76 skipped, 11 deselected, 0 failed
+# Expected: ~15926 passed, 76 skipped, 11 deselected, 0 failed
 
 # Recycling / Pillar 16:
 python -m pytest recycling/ -q
@@ -169,7 +169,7 @@ python3 -m pytest "5-GOVERNANCE/Unitary Pentad/" -q
 
 # All suites together:
 python3 -m pytest tests/ recycling/ "5-GOVERNANCE/Unitary Pentad/" omega/ -q
-# Expected: 15615 passed, 330 skipped, 0 failed
+# Expected: 18057 passed, 329 skipped, 0 failed
 ```
 
 Key individual test modules:

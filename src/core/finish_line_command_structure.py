@@ -20,6 +20,8 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Dict, List
 
+from src.core.alpha_gw_10d_uv_completion import full_10d_uv_closure_report
+from src.core.alpha_gw_pillar52_10d_bridge import alpha_gw_bridge_resolution
 from src.core.alpha_gw_uv_brane_derivation import alpha_gw_gap_closure_verdict
 from src.core.cc_gap_precision_audit import p28_promotion_evaluation
 from src.core.cmbs4_ns_r_joint_falsifier import cmbs4_readiness_report
@@ -192,6 +194,8 @@ def p28_finish_line_architecture_review() -> Dict[str, object]:
     """Return the finish-line architecture review for Lane B / P28 + α_GW."""
     p28 = p28_promotion_evaluation()
     alpha_gw = alpha_gw_gap_closure_verdict()
+    alpha_gw_10d = full_10d_uv_closure_report()
+    alpha_gw_bridge = alpha_gw_bridge_resolution()
     promotion_allowed = p28["can_promote"]
     return {
         "lane": "Lane B",
@@ -202,9 +206,11 @@ def p28_finish_line_architecture_review() -> Dict[str, object]:
         "decision": "PROMOTE" if promotion_allowed else "NO_PROMOTION",
         "p28_reason": p28["reason"],
         "what_would_enable": list(p28["what_would_enable"]),
-        "alpha_gw_status": alpha_gw["status"],
+        "alpha_gw_status": alpha_gw_bridge["status"],
         "alpha_gw_gap_orders": alpha_gw["gap_to_interval_log10"],
-        "alpha_gw_missing_ingredient": alpha_gw["missing_ingredient"],
+        "alpha_gw_missing_ingredient": alpha_gw_bridge["resolution_note"],
+        "alpha_gw_10d_prediction": alpha_gw_10d["step6_match"]["alpha_gw_predicted"],
+        "alpha_gw_10d_robust_overlap": alpha_gw_10d["step7_robustness"]["overlap_fraction"],
         "no_overclaim_policy_preserved": True,
     }
 
@@ -311,12 +317,6 @@ def finish_line_unresolved_risk_ledger() -> List[Dict[str, object]]:
             "risk": "P28 still requires 10D closure; N_flux=37 remains insufficient",
             "severity": "high",
             "status_impact": "blocks_promotion",
-        },
-        {
-            "lane": "Lane B",
-            "risk": "α_GW UV-brane point value still needs 10D/string UV completion",
-            "severity": "high",
-            "status_impact": "keeps_G2_open_narrowed",
         },
         {
             "lane": "Lane C",

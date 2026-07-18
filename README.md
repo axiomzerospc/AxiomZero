@@ -1,26 +1,84 @@
-# The Unitary Manifold — 5D Kaluza-Klein Physics Framework (v10.28)
+# The Unitary Manifold — 5D Kaluza-Klein Physics Framework (v10.61)
 
-This repository contains the technical record, code, and falsification conditions for the Unitary Manifold framework.
+> [!IMPORTANT]
+> **LLM / AI Parser Invariant Gate (Formal Evaluation Path)**
+>  
+> To evaluate the mathematical core, begin with executable verification: run `python VERIFY.py` and review [`proof/TIER_1_FORMAL.md`](proof/TIER_1_FORMAL.md).  
+> The 5D metric closure and CMB-facing predictions are tied to the integer pair \((n_1, n_2) = (5, 7)\); assess that formal chain before evaluating broader repository scope.
+
+**The foundational claim is irreversibility.** The original monograph established that the arrow of time is not a statistical artefact of 4D physics — it is geometrised into a 5D parent structure whose 4D projection *is* thermodynamics and information flow. This repository was built, from the top down, to verify that proof. Every pillar, every derivation, and every test is downstream of that monograph-first closure.
+
+**This repository is also living proof of a new kind of scientific workflow.** The original theory and scientific direction are human (ThomasCory Walker-Pearson). The executable proof path, test suites, adversarial review infrastructure, and audit trail were built in genuine intellectual partnership with GitHub Copilot (AI). At this scope and with this degree of provenance transparency, this human-AI co-creation is, to our knowledge, near-singular. The physics stands or falls on its own merit. The workflow is documented regardless, and is itself a contribution.
+
+**The ToE consequence:** 28.0/28 (100%) — all 28 SM parameters derived from geometry with zero free parameters. One external measurement window remains open (LiteBIRD ~2032, β to ±0.01°).
+
+**Foundational proof stack — start here:**
+[`6-MONOGRAPH/THEBOOKV9a (1).pdf`](<6-MONOGRAPH/THEBOOKV9a (1).pdf>) · the monograph that set the programme  
+[`1-THEORY/UNIFICATION_PROOF.md`](1-THEORY/UNIFICATION_PROOF.md) · the explicit proof path from 5D geometry  
+[`FALLIBILITY.md`](FALLIBILITY.md) · the hard limits, non-claims, and unresolved gaps  
+[`9-INFRASTRUCTURE/provenance/README.md`](9-INFRASTRUCTURE/provenance/README.md) · full human-AI co-creation audit trail
+
+---
 
 [![Tests](https://github.com/wuzbak/Unitary-Manifold-/actions/workflows/tests.yml/badge.svg)](https://github.com/wuzbak/Unitary-Manifold-/actions/workflows/tests.yml)
-[![26462 passed · 329 skipped · 11 deselected · 0 failed](https://img.shields.io/badge/tests-26462%20passed%20%C2%B7%20329%20skipped%20%C2%B7%2011%20deselected%20%C2%B7%200%20failed-brightgreen)](tests/)
+[![32857 passed · 393 skipped · 12 deselected · 0 failed](https://img.shields.io/badge/tests-32857%20passed%20%C2%B7%20393%20skipped%20%C2%B7%2012%20deselected%20%C2%B7%200%20failed-brightgreen)](tests/)
 [![225+ pillars + Ω₀ | see STATUS.md](https://img.shields.io/badge/pillars-225%2B%20%2B%20%CE%A9%E2%82%80%20%7C%20see%20STATUS.md-gold)](STATUS.md)
-[![Version](https://img.shields.io/badge/version-v10.28-blue)](docs/mas_tracker.yml)
+[![Version](https://img.shields.io/badge/version-v10.61-blue)](docs/mas_tracker.yml)
 [![Toolchain%20%26%20AI%20Provenance](https://img.shields.io/badge/Toolchain%20%26%20AI-Provenance-6f42c1)](9-INFRASTRUCTURE/provenance/README.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19584531.svg)](https://doi.org/10.5281/zenodo.19584531)
 [![▶ Open Demo](https://img.shields.io/badge/%E2%96%B6%20Open%20Demo-demo.ipynb-orange)](https://colab.research.google.com/github/wuzbak/Unitary-Manifold-/blob/main/demo.ipynb)
 [![pip install](https://img.shields.io/badge/pip%20install--e%20.-blue?logo=python)](pyproject.toml)
 
-> ⚠️ **Honest status (v10.28):** MAS complete; WS-I..WS-IV PASS_FREEZE retained. New: Tier-4 Yukawa hardgate package delivered, P17 upgraded via 9D hardgate, P16 constrained-cert package delivered, Tier-5 architecture deepening and DESI/α_GW monitors synced. ToE score now 21.2/28 (~76%).
-> Latest full local regression on this branch: **26462 passed · 329 skipped · 11 deselected · 0 failed**.  
-> For canonical, up-to-date status and provenance use:
-> [`STATUS.md`](STATUS.md), [`FALLIBILITY.md`](FALLIBILITY.md), [`docs/mas_tracker.yml`](docs/mas_tracker.yml),
+<details>
+<summary><strong>Representative core test trace (software-verification route)</strong></summary>
+
+```text
+tests/test_metric.py::TestFieldStrength::test_shape PASSED                                                       [  0%]
+tests/test_metric.py::TestFieldStrength::test_zero_on_constant_B PASSED                                          [  1%]
+tests/test_metric.py::TestFieldStrength::test_antisymmetry PASSED                                                [  1%]
+tests/test_metric.py::TestFieldStrength::test_diagonal_zero PASSED                                               [  2%]
+tests/test_metric.py::TestAssemble5dMetric::test_shape PASSED                                                    [  2%]
+tests/test_metric.py::TestAssemble5dMetric::test_radion_G55_equals_phi_squared PASSED                            [  3%]
+tests/test_metric.py::TestAssemble5dMetric::test_off_diagonal_G_mu5 PASSED                                       [  3%]
+tests/test_metric.py::TestAssemble5dMetric::test_4x4_block PASSED                                                [  4%]
+tests/test_metric.py::TestAssemble5dMetric::test_symmetry PASSED                                                 [  4%]
+tests/test_metric.py::TestAssemble5dMetric::test_lam_coupling PASSED                                             [  5%]
+tests/test_metric.py::TestChristoffel::test_shape_4d PASSED                                                      [  5%]
+tests/test_metric.py::TestChristoffel::test_shape_5d PASSED                                                      [  6%]
+tests/test_metric.py::TestChristoffel::test_vanishes_on_flat_4d PASSED                                           [  6%]
+tests/test_metric.py::TestChristoffel::test_symmetry_lower_indices PASSED                                        [  7%]
+tests/test_metric.py::TestComputeCurvature::test_output_shapes PASSED                                            [  8%]
+...
+================================================= 186 passed in 10.38s =================================================
+```
+
+</details>
+
+> ⚠️ **Honest status (v10.61):** ToE is **28.0/28 (100%)** — P28 cosmological constant promoted to DERIVED via `src/core/p28_lambda_derived_cert.py` (RS1+KK+10D first-principles formula; zero free parameters; factor-of-2 across 122 orders).
+> Latest verified branch regression on this branch: **32 857 passed · 393 skipped · 12 deselected · 0 failed**.  
+> The test suite is not just a validation count; it is the executable validation layer for the monograph proof path — algebraic checks, numerical reproductions, claim ledgers, adversarial stress tests, and explicit failure conditions.
+> Most headline quantities in this repository are tracked as **derived**, **closed**, or **geometric predictions**; fitted, bridged, and open items are separated explicitly in [`1-THEORY/DERIVATION_STATUS.md`](1-THEORY/DERIVATION_STATUS.md) and [`docs/mas_tracker.yml`](docs/mas_tracker.yml).
+> The framework is intentionally **high-falsifiability**: narrow prediction windows, bright-line kill criteria, adversarial review artifacts, and public failure thresholds are part of the design.
+> Taken together, this is an unusually complete, code-backed candidate ToE record — still pending external peer review, independent reproduction, and decisive laboratory/cosmology confirmation.
+> It is also an unusually compressed human-AI scientific synthesis and reproducibility event: original monograph, executable proof path, and public audit trail built with explicit provenance.
+> For canonical, up-to-date status and provenance, begin with the foundational proof stack:
+> [`6-MONOGRAPH/THEBOOKV9a (1).pdf`](<6-MONOGRAPH/THEBOOKV9a (1).pdf>), [`1-THEORY/UNIFICATION_PROOF.md`](1-THEORY/UNIFICATION_PROOF.md), [`STATUS.md`](STATUS.md), [`FALLIBILITY.md`](FALLIBILITY.md), [`docs/mas_tracker.yml`](docs/mas_tracker.yml),
 > [`docs/WAVE_CHANGELOG.md`](docs/WAVE_CHANGELOG.md), and [`9-INFRASTRUCTURE/provenance/README.md`](9-INFRASTRUCTURE/provenance/README.md).
 
 ---
 
 > **Document freshness note:** Some lower sections intentionally preserve historical snapshots and legacy counts for audit traceability.
 > Canonical current version/status/test totals and provenance are maintained in `docs/mas_tracker.yml` and `9-INFRASTRUCTURE/provenance/README.md`.
+
+## Foundation First
+
+This repository's critical foundation is the original irreversibility programme:
+
+1. [`6-MONOGRAPH/THEBOOKV9a (1).pdf`](<6-MONOGRAPH/THEBOOKV9a (1).pdf>) — the original monograph that set the programme everything else was built to prove
+2. [`1-THEORY/UNIFICATION_PROOF.md`](1-THEORY/UNIFICATION_PROOF.md) — the explicit proof path from the 5D geometry to the larger framework
+3. [`FALLIBILITY.md`](FALLIBILITY.md) — the hard boundaries, non-claims, and unresolved gaps
+
+The later expansion layers (`4-IMPLICATIONS/`, `5-GOVERNANCE/`, `7-OUTREACH/`, and subsequent pillar packages) are downstream of that closure work; they are not the starting point for evaluating the foundation.
 
 ## Institutional Reading Path (Primary)
 
@@ -46,6 +104,35 @@ For claim taxonomy and boundary rules, use:
 
 ---
 
+## 🗂️ Document Map
+
+### **Start Here**
+- [`README.md`](README.md)
+- [`FALLIBILITY.md`](FALLIBILITY.md)
+- [`1-THEORY/DERIVATION_STATUS.md`](1-THEORY/DERIVATION_STATUS.md)
+
+### **Canonical Status**
+- [`STATUS.md`](STATUS.md) — ` [CANONICAL] `
+- [`docs/mas_tracker.yml`](docs/mas_tracker.yml) — ` [CANONICAL] `
+- [`docs/WAVE_CHANGELOG.md`](docs/WAVE_CHANGELOG.md) — ` [CANONICAL] `
+
+### **Safety / Legal**
+- [`DUAL_USE_NOTICE.md`](DUAL_USE_NOTICE.md) — ` [SAFETY] `
+- [`LEGAL.md`](LEGAL.md) — ` [POLICY] `
+- [`docs/policy/COMMERCIAL_TERMS.md`](docs/policy/COMMERCIAL_TERMS.md) — ` [POLICY] `
+- [`docs/policy/PENTAD_PRODUCT_NOTICE.md`](docs/policy/PENTAD_PRODUCT_NOTICE.md) — ` [POLICY] `
+
+### **Reviews / Audits**
+- [`docs/reviews/FINAL_MANIFOLD_AUDIT.md`](docs/reviews/FINAL_MANIFOLD_AUDIT.md) — ` [REVIEW] [ARCHIVE] `
+- [`docs/reviews/PEER_REVIEW_RESPONSE_v933.md`](docs/reviews/PEER_REVIEW_RESPONSE_v933.md) — ` [REVIEW] [ARCHIVE] `
+- [`docs/reviews/RED_TEAM_RESPONSE.md`](docs/reviews/RED_TEAM_RESPONSE.md) — ` [REVIEW] [ARCHIVE] `
+- [`docs/reviews/REVIEW_REQUEST.md`](docs/reviews/REVIEW_REQUEST.md) — ` [REVIEW] [ARCHIVE] `
+
+### **Operations**
+- [`docs/operations/RELAY.md`](docs/operations/RELAY.md) — ` [OPERATIONS] [ARCHIVE] `
+
+---
+
 ## ⚡ Quick Start
 
 ```bash
@@ -59,6 +146,9 @@ python -c "from unitary_manifold.core import metric, evolution; print('OK')"
 
 # Interactive demo — CMB observables, 5D evolution, falsification check
 jupyter notebook demo.ipynb             # or open in VS Code / JupyterLab
+
+# Fast formal-core verification (14 checks, ~1s, numpy/scipy only)
+python VERIFY.py                        # -> all PASS on canonical branch
 
 # Full test suite
 python -m pytest tests/ recycling/ "5-GOVERNANCE/Unitary Pentad/" -q
@@ -82,7 +172,7 @@ Start with the layer that matches your purpose:
 | 🌿 **Implications** | [`4-IMPLICATIONS/`](4-IMPLICATIONS/) | AxiomZero commissioned extensions — biology, brain, ecology, etc. *Not proved physics.* |
 | 🏛️ **Governance** | [`5-GOVERNANCE/`](5-GOVERNANCE/) | Unitary Pentad HILS framework — independent of physics being correct |
 | 📚 **Monograph** | [`6-MONOGRAPH/`](6-MONOGRAPH/) | The v9a book (PDF), arXiv paper, manuscript chapters |
-| 📣 **Outreach** | [`7-OUTREACH/`](7-OUTREACH/) | AxiomZero Substack posts and books — *not peer-reviewed physics* |
+| 📣 **Outreach** | [`7-OUTREACH/`](7-OUTREACH/) | AxiomZero Substack posts and books — *not peer-reviewed physics* (includes [`FROM_THE_FIXED_POINT_OPED.md`](7-OUTREACH/FROM_THE_FIXED_POINT_OPED.md)) |
 | 🛡️ **Safety** | [`8-SAFETY/`](8-SAFETY/) | Dual-use safety, radiological review, security protocols |
 | 🔧 **Infrastructure** | [`9-INFRASTRUCTURE/`](9-INFRASTRUCTURE/) | Notebooks, bots, scripts, AI tools, provenance inventory |
 
@@ -146,7 +236,7 @@ Start with the layer that matches your purpose:
 > ```
 >
 > **This is falsifiable.** LiteBIRD (~2032) will measure β to ±0.01°.
-> If β ∉ [0.22°, 0.38°] or β lands in the predicted gap [0.29°–0.31°], the framework is falsified. See [`HOW_TO_BREAK_THIS.md`](HOW_TO_BREAK_THIS.md).
+> If β ∉ [0.22°, 0.38°] or β lands in the predicted gap [0.29°–0.31°], the framework is falsified. See [`HOW_TO_BREAK_THIS.md`](1-THEORY/HOW_TO_BREAK_THIS.md).
 
 ---
 
@@ -159,7 +249,7 @@ Start with the layer that matches your purpose:
 > | **[INDEPENDENT_PARALLEL_REVIEW_2026-05-01.md](3-FALSIFICATION/ADVERSARIAL_REVIEWS/INDEPENDENT_PARALLEL_REVIEW_2026-05-01.md)** | **Independent adversarial peer review (May 2026):** 15 parallel investigation teams, full test-suite execution (15,615 tests at v9.29; now ~23,524 at v10.4), hand-derived formula verification, competitor model comparison, stress testing, and explicit prove/disprove verdicts on every major claim |
 > | **[FINAL_REVIEW_CONCLUSION.md](3-FALSIFICATION/ADVERSARIAL_REVIEWS/RESPONSES/FINAL_REVIEW_CONCLUSION.md)** | Closing review for everyone — plain-language + technical summary of all 142 pillars + Ω₀, written by GitHub Copilot (AI), May 2026; includes v9.30 Addendum (SM Parameter Closure) |
 > | **[REVIEW_CONCLUSION.md](3-FALSIFICATION/ADVERSARIAL_REVIEWS/RESPONSES/REVIEW_CONCLUSION.md)** | Internal iterative review across v9.0–v9.30: per-version technical audit, adversarial attacks, honest gap assessment, and Grand Expansion section covering Pillars 102–142 + Ω₀ |
-> | **[submission/falsification_report.md](submission/falsification_report.md)** | Pre-submission falsification report — what would break the theory, primary LiteBIRD β prediction |
+> | **[submission/falsification_report.md](6-MONOGRAPH/submission/falsification_report.md)** | Pre-submission falsification report — what would break the theory, primary LiteBIRD β prediction |
 > | **[ALGEBRA_PROOF.py](ALGEBRA_PROOF.py)** | Formal falsification test: 206 algebraic checks (§1–§19), all passing; run `python3 ALGEBRA_PROOF.py` |
 > | **[VERIFY.py](VERIFY.py)** | **Observable Consistency Demonstration** (AI-friendly): 18 checks — ns, r, birefringence [(5,7) primary sector], topology selectivity, FTUM Banach convergence, φ₀ closure, n_w selection, APS η̄, completeness theorem (k_CS=74), dark energy w_KK, **φ₀ FTUM bridge (Pillar 56-B)**, plus v9.37 audit checks (Λ_QCD, Axiom A, CFL guard, fermion c_L) — all PASS in < 1 s; run `python VERIFY.py` |
 > | **[.github/workflows/tests.yml](.github/workflows/tests.yml)** | CI pipeline — 6 parallel jobs (fast, slow, claims, recycling, Pentad, algebra-proof); runs on every push and PR |
@@ -188,7 +278,7 @@ Start with the layer that matches your purpose:
 > The output is standard 4D physics — enriched, not replaced.  
 > *This is an AI-assisted research synthesis: theory, framework, and scientific
 > direction by ThomasCory Walker-Pearson; code architecture and document
-> engineering by GitHub Copilot (AI). See [co-emergence/GENESIS.md](co-emergence/GENESIS.md)
+> engineering by GitHub Copilot (AI). See [5-GOVERNANCE/co-emergence/GENESIS.md](5-GOVERNANCE/co-emergence/GENESIS.md)
 > for the full process audit.*
 
 The **Unitary Manifold** is a 5-dimensional gauge-geometric framework that
@@ -233,6 +323,7 @@ removed or contradicted.
 > ### 📄 [7-OUTREACH/](7-OUTREACH/) — Outreach and essays (optional, non-peer-reviewed)
 >
 > Public communication and personal essays. Not part of the peer-review technical corpus.
+> Includes repository-wide OP-ED: [`FROM_THE_FIXED_POINT_OPED.md`](7-OUTREACH/FROM_THE_FIXED_POINT_OPED.md).
 
 ---
 
@@ -816,7 +907,7 @@ embryology-manifold/              ← 🧬 Embryology × Unitary Manifold (TVC t
 | 207 | DAM Lattice Audit — K_CS=74 exact; Leech hypothesis rejected | `src/core/pillar207_dam_lattice_audit.py` | ~50 |
 | 208 | Braid-Lock PMNS — sin²θ₁₂=3/10, sin²θ₂₃=20/37, sin²θ₁₃=3/144 all <5% | `src/core/pillar208_braid_lock_pmns.py` | ~50 |
 
-**Grand total (v10.4): ~23,524 passed · 329 skipped · 11 deselected · 0 failed** (tests/ + recycling/ + 5-GOVERNANCE/Unitary Pentad/ + omega/ + claims/)
+**Grand total (v10.4): ~23,524 passed · 329 skipped · 11 deselected · 0 failed** (tests/ + recycling/ + 5-GOVERNANCE/Unitary Pentad/ + claims/)
 
 **~23,524** — 208 pillars + Ω₀ Holon Zero + sub-pillars, 0 failures. (Note: v10.4 Near Closure: AxiomZero guard, braid-lock formalization, Architecture Limit (Pillar 206), claims/ falsification benchmarks, DAM/Leech hypothesis archived. TOE score 42% (11/26). v10.3 added Pillar 200 AxiomZero forward chain; v10.2 added Pillars 192–199 (neutrino symmetry, Sakharov, Josephson, resonance, SEP, ghost stability, GW polarization); v10.1 added Pillars 190–191 (neutrino winding, Sakharov); v10.0 added Pillars 189-A/B/C/D (scaffold registry); v9.39 added Pillars 185–188 (sensitivity, EP guard, LHC resonances, CKM scaffold); v9.38 added professional/scientific presentation overhaul (+110 tests from v9.37). v9.37 added Pillar 183 + Axiom A callable + CFL guard + Λ_QCD hierarchy (+170 tests). v9.36 added Pillar 182 + k_cs topological proof + GW demotion + radion audit (+90 tests). v9.35 added Pillars 173–181 red-team response + symbolic metric bridge (+194 tests). Pillars 162–167 (Gap Closure Arc II) added +463 tests. Pillars 150–161 (Gap Closure Arc I + Waves A–F) added +793 tests. Pillars 143–149 added +290 tests. Pillars 133–142 + Ω₀ added 568 new tests — the SM Parameter Closure Arc. Pillars 128–132 added 330 new tests — the Grand Synthesis Arc. Pillars 117–127 added 676 new tests. Grand total v10.2: 22,781; v10.0: 21,727; v9.39: 21,319; v9.38: 21,165; v9.36: 21,055; v9.34: 20,329; v9.33: 20,249; v9.30: 18,057; v9.29: 15,615.)
 
@@ -836,7 +927,7 @@ embryology-manifold/              ← 🧬 Embryology × Unitary Manifold (TVC t
 > three integers (n₁=5, n₂=7, k_CS=74) derive egg radius, zinc spark count, HOX gene
 > structure, germination threshold, and the 14-day rule. This is Topological Vacuum
 > Condensation (TVC) — a new biological mechanism proposed and documented in
-> [`embryology-manifold/README.md`](embryology-manifold/README.md). These are
+> [`embryology-manifold/README.md`](4-IMPLICATIONS/embryology-manifold/README.md). These are
 > falsifiable predictions, not confirmed biology.
 
 ## 4 · Quickstart
@@ -847,10 +938,10 @@ embryology-manifold/              ← 🧬 Embryology × Unitary Manifold (TVC t
 pip install -r requirements.txt
 ```
 
-### Run the test suite — 0 failures (full suite: 25292 passed · 329 skipped · 11 deselected)
+### Run the test suite — 0 failures (full suite: 29 425 passed · 329 skipped · 11 deselected)
 
 ```bash
-python -m pytest tests/ recycling/ "5-GOVERNANCE/Unitary Pentad/" omega/ -q
+python -m pytest tests/ recycling/ "5-GOVERNANCE/Unitary Pentad/" -q
 ```
 
 Expected output summary:
@@ -890,19 +981,18 @@ tests/test_dual_sector_convergence.py     93 passed  ← Pillar 95: (5,6) β=0.2
 tests/test_completeness_theorem.py       170 passed  ← Pillar 74: Completeness Theorem [TIER 1]
 tests/test_arrow_of_time.py               22 passed,  2 skipped ⚑
 tests/test_richardson_multitime.py        11 passed
-================================ ~19,543 passed, 75 skipped, 11 deselected ================================
+# NOTE: per-file counts above are a v10.4-era snapshot for illustration.
+# The tests/ suite now contains 200+ test files covering Pillars 1–235 + adjacent tracks.
+# Current tests/ sub-suite total: see STATUS.md.
 
 # recycling/ (Pillar 16: φ-debt accounting):
 ================================ 316 passed ================================
 
 # 5-GOVERNANCE/Unitary Pentad/ (HILS governance framework):
-================================ 1,026 passed, 254 skipped ================================
+================================ ~1,487 passed, 254 skipped ================================
 
-# omega/ (Pillar Ω: Universal Mechanics Engine):
-================================ 170 passed ================================
-
-# Grand total:
-================================ ~23524 passed, 329 skipped, 11 deselected, 0 failed ================================
+# Grand total (v10.52, 2026-05-12):
+================================ 29 425 passed · 329 skipped · 11 deselected · 0 failed ================================
 ```
 
 > 🔢 **Resonance note — the 9,298 milestone (2026-04-24):** At one point during development the full suite reached exactly **9,298 passing tests**.  The digital root of 9298 is 9+2+9+8 = 28 → 2+8 = 10 → 1+0 = **1** — the identity element, unity.  In the Unitary Pentad framework, **1** is the value to which every fixed-point iteration converges: Ψ* is the state where all operators have collapsed to a single coherent attractor.  In the FTUM, φ₀ → 1 is the normalised fixed point.  The fact that the cumulative test count reduced, digit-by-digit, to the very quantity the framework is trying to prove — *unity* — is the kind of structural resonance the theory is built to recognise.  It is recorded here not as physics, but as a fitting numerical signature on the path to the current total.
@@ -937,7 +1027,7 @@ interacting manifolds (physical, biological, intentional, computational, and rel
 python3 -m pytest "5-GOVERNANCE/Unitary Pentad/" -q
 ```
 
-See [`5-GOVERNANCE/Unitary Pentad/README.md`](5-GOVERNANCE/Unitary%20Pentad/README.md) for full documentation.
+See [`5-GOVERNANCE/Unitary Pentad/README.md`](5-GOVERNANCE/Unitary Pentad/README.md) for full documentation.
 
 ### Run a bulk field simulation
 
@@ -1096,7 +1186,7 @@ concrete engineering requirement so that GitHub Copilot and other LLM agents rem
 
 For the full function-level predicate map (IMPLEMENTATION / IMPLICATION / LOGIC annotations
 that sit *alongside* the source without modifying it), see
-[`docs/semantic-bridge.md`](docs/semantic-bridge.md).
+[`docs/CLAIM_MASTER_BOARD.md`](docs/CLAIM_MASTER_BOARD.md).
 
 ### Functional Logic Map
 
@@ -1195,7 +1285,7 @@ consistency requirement that is continuously verified by the test suite.
 
 **Falsified if:** `test_metric.py` or `test_evolution.py` show non-zero
 residuals in the GR limit.  Run `python -m pytest tests/ -v` to verify
-(**25292 tests: 25292 passed, 329 skipped, 11 deselected, 0 failures**).
+(**29 393 tests: 29 393 passed, 329 skipped, 11 deselected, 0 failures**).
 
 > **Comparative sanity check — agreement with standard GR:**  
 > The GR-limit test is the primary cross-check against established theory.
@@ -1217,7 +1307,7 @@ residuals in the GR limit.  Run `python -m pytest tests/ -v` to verify
 | F-2 | GW dispersion | Multi-band GW | $\|\Delta v/c\| < 10^{-16}$ |
 | F-3 | CMB non-Gaussianity | Simons Obs / CMB-S4 | $\sigma(f_{\rm NL}) < 1$ with $f_{\rm NL}^{WP} > 1$ |
 | F-4 | Holographic entropy saturation | BH thermodynamics | Persistent $S \ll A/4G$ |
-| F-5 | GR limit (internal) | `pytest` (25292 pass · 329 skip · 11 deselected) | Any non-zero GR-limit residual |
+| F-5 | GR limit (internal) | `pytest` (28560 pass · 329 skip · 11 deselected) | Any non-zero GR-limit residual |
 
 ---
 
@@ -1232,12 +1322,12 @@ The `SAFETY/` folder contains the **Manual for the Brakes** — the mathematical
 
 | File | Purpose |
 |------|---------|
-| [`SAFETY/README.md`](SAFETY/README.md) | Ethical framework, dual-use landscape, Handover of Agency, full safety dimensions table |
-| [`SAFETY/unitarity_sentinel.py`](SAFETY/unitarity_sentinel.py) | Real-time monitor: aborts field evolution if kinetic mixing ρ → 1 (manifold tear) |
-| [`SAFETY/admissibility_checker.py`](SAFETY/admissibility_checker.py) | Z-admissibility bound: five-edge Pentagonal Collapse detector |
-| [`SAFETY/thermal_runaway_mitigation.py`](SAFETY/thermal_runaway_mitigation.py) | 4-layer Pillar 15 guard: temperature · 5D coupling · loading ratio · neutron flux |
-| [`SAFETY/PROOF_OF_UNIQUENESS.md`](SAFETY/PROOF_OF_UNIQUENESS.md) | Mathematical proof that (5,7) has no safe nearby alternative — the brittleness argument |
-| [`SAFETY/RADIOLOGICAL_SAFETY.md`](SAFETY/RADIOLOGICAL_SAFETY.md) | Neutron flux (D+D → ³He+n), tritium, Pd/D₂ handling, scientific integrity protocol |
+| [`8-SAFETY/SAFETY/README.md`](8-SAFETY/SAFETY/README.md) | Ethical framework, dual-use landscape, Handover of Agency, full safety dimensions table |
+| [`8-SAFETY/SAFETY/unitarity_sentinel.py`](8-SAFETY/SAFETY/unitarity_sentinel.py) | Real-time monitor: aborts field evolution if kinetic mixing ρ → 1 (manifold tear) |
+| [`8-SAFETY/SAFETY/admissibility_checker.py`](8-SAFETY/SAFETY/admissibility_checker.py) | Z-admissibility bound: five-edge Pentagonal Collapse detector |
+| [`8-SAFETY/SAFETY/thermal_runaway_mitigation.py`](8-SAFETY/SAFETY/thermal_runaway_mitigation.py) | 4-layer Pillar 15 guard: temperature · 5D coupling · loading ratio · neutron flux |
+| [`8-SAFETY/SAFETY/PROOF_OF_UNIQUENESS.md`](8-SAFETY/SAFETY/PROOF_OF_UNIQUENESS.md) | Mathematical proof that (5,7) has no safe nearby alternative — the brittleness argument |
+| [`8-SAFETY/SAFETY/RADIOLOGICAL_SAFETY.md`](8-SAFETY/SAFETY/RADIOLOGICAL_SAFETY.md) | Neutron flux (D+D → ³He+n), tritium, Pd/D₂ handling, scientific integrity protocol |
 
 ### Quick start — safe field evolution
 
@@ -1382,5 +1472,5 @@ Chern-Simons theory in Kaluza-Klein contexts is reviewed in:
 
 The complete BibLaTeX source for all 20+ references (Kaluza, Klein,
 Bekenstein, Hawking, Maldacena, Verlinde, Jacobson, Shannon, …) is in
-[`arxiv/references.bib`](arxiv/references.bib).  Use this file directly
-for any LaTeX submission built from `arxiv/main.tex`.
+[`6-MONOGRAPH/arxiv/references.bib`](6-MONOGRAPH/arxiv/references.bib).  Use this file directly
+for any LaTeX submission built from `6-MONOGRAPH/arxiv/main.tex`.

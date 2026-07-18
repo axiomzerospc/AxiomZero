@@ -1,7 +1,7 @@
 # STATUS.md — Unitary Manifold Pillar Registry
 
-*Unitary Manifold v10.31 — Effective 2026-05-09*  
-*Pillar set status tracked canonically in `docs/mas_tracker.yml` (MAS complete; WS-I..WS-IV PASS_FREEZE retained; v10.31 finish-line sprint delivered: 5-lane command structure, P16/P28 honest hardgate reviews, one-command observation routing, and release-governance lock).*
+*Unitary Manifold v10.61 — Effective 2026-05-15*  
+*Pillar set status tracked canonically in `docs/mas_tracker.yml` (v10.61 wave: Pillar 245 adjacent 11D terminal full-closure engine — 5 lanes certified, runtime seed locked, bridge burned, 76 new tests). Live validation run committed — see `docs/WAVE_CHANGELOG.md`.*
 
 > **Dual-publication system active (v10.28+):** All scientific claims are now
 > simultaneously available at two layers:
@@ -29,7 +29,8 @@
 | Recycling (Pillar 16 φ-debt entropy) | `recycling/` | ✅ CLOSED |
 | Unitary Pentad (HILS governance) | 18 modules | ✅ CLOSED (independent framework) |
 
-**Latest verified branch regression:** 26826 passed · 329 skipped · 11 deselected · 0 failed
+**Latest verified branch regression:** 32 857 passed · 393 skipped · 12 deselected · 0 failed  
+*(v10.61: +76 tests — Pillar 245 11D terminal full-closure engine)*
 
 ---
 
@@ -86,8 +87,13 @@ for the full tracking table.
 |--------|-----------|---------------------|
 | `src/core/kk_de_wa_cpl.py` (Pillar 155) | wₐ = 0 vs DESI 2.1σ tension | DESI Year 3 (~2026) |
 | `src/core/inflation.py` | β ∈ {0.273°, 0.331°} primary prediction | LiteBIRD (~2032) |
-| `src/core/cmb_acoustic_amplitude_rg.py` (Pillar 149) | ×4.2–6.1 peak suppression; α_GW not fixed | CMB-S4 (~2030) |
-| `src/core/pmns_solar_rge_correction.py` (Pillar 163) | sin²θ₁₂ 13% gap at M_Z | Future precision neutrino measurements |
+| `src/core/cmb_acoustic_amplitude_rg.py` (Pillar 149) | ×4.2–6.1 peak suppression; framework-level α_GW lane closed by 10D hardgate benchmark, with 5D-only derivation limitation retained | CMB-S4 (~2030) |
+| `src/core/pmns_solar_rge_correction.py` (Pillar 163) | Route-A + 1-loop RGE cross-check keeps sin²θ₁₂ within ~1.5% of PDG; legacy 4/15 path retained only as audit | Future precision neutrino measurements |
+| `src/core/pillar_nw_uniqueness_hardening.py` | n_w∈{1..10} simultaneous-constraint elimination with χ² residual preference tracking (5 over 7) | Future first-principles uniqueness hardening |
+| `src/core/pillar_cmb_peak_hardening.py` | Named residual `CMB_PEAK_RESIDUAL_FACTOR` + analytic/numeric suppression and ±10% sensitivity | CMB-S4 (~2030) |
+| `src/core/pillar_phi0_cross_check.py` | Independent holographic-boundary φ₀ route; agreement tracked by `PHI0_CROSS_CHECK_RELATIVE_ERROR` (<1%) | Ongoing cross-derivation verification |
+| `src/core/pillar_desi_tension_monitor.py` | Joint DESI tension tracker for exact KK prediction (w₀=-1, wₐ=0) with WARNING/CRITICAL routing | DESI Year 3/4 updates |
+| `src/core/pillar_kcs_robustness.py` | K near 74 braid-pair enumeration and β(K_CS±1) sensitivity guard | LiteBIRD / birefringence updates |
 
 ---
 
@@ -95,6 +101,16 @@ for the full tracking table.
 
 | Version | Arc | Pillars | Tests | Date |
 |---------|-----|---------|-------|------|
+| v10.61 | Adjacent 11D terminal full-closure engine: 5 lanes certified (HW kickoff, HW hard-gate, G₄-flux vacuum link, UV vacuum selection, bridge-burn to 5D), runtime seed locked at {n_w=5, k_cs=74, braid=(5,7)} | `pillar245_eleventd_full_closure.py` | +76 | 2026-05-15 |
+| v10.60 | Adjacent 10D branch completion lane: deterministic branch-finish audit across R5 flux landscape, alpha_GW UV closure, P28 first-principles λ chain, P28 10D closure, and UV vacuum-seed handoff; explicit separation from later 11D / full-closure work | `pillar244_tend_branch_completion_engine.py` | +24 | 2026-05-15 |
+| v10.59 | P28 DERIVED cert: cosmological constant derived from RS1+KK+10D geometry (zero free parameters; log₁₀ residual < 0.31); ToE 27.8→28.0/28 = 100% | `p28_lambda_derived_cert.py` | +36 | 2026-05-15 |
+| v10.58 | Adjacent interoperability lane: USIVF (ET-inspired workflow manifests, symbolic consistency contracts, cosmology pipeline compatibility, math verification, governance+assistant traceability) — 52 new tests | pillar243/ adjacent track (non-hardgate) | +52 | 2026-05-15 |
+| v10.55 | Adjacent quantum lane: multi-dim FH lattice (1D/2D/3D/braid_kk), geometry-aware routing, curved-space FH scaffolding, XDiag production parity (schema guard, extended metrics, health check) — 186 new tests | quantum/ adjacent track (non-hardgate) | +186 | 2026-05-14 |
+| v10.54 | Quantum side-project closure: FH exact diag + UM-KK Mott bridge + XDiag parity — 545 new tests | quantum/ adjacent track | +545 | 2026-05-13 |
+| v10.53 | Gap Closure Sprint: ADM time parameterization (T3), 5D PQ axion (SC3), Higgs naturalness KK (A3) | adm_time_parameterization, pq_axion_5d_geometry, higgs_naturalness_5d_fixedpoint | +112 | 2026-05-13 |
+| v10.52 | CKM/PMNS NLO+see-saw closure + EW precision (S,T,U,Γ_Z,Γ_W) + canonical ledger sync | 104 extension, EW precision extension, docs/session sync | +new targeted suites | 2026-05-11 |
+| v10.51 | 4-Gap closure sprint + CKM λ_W + ADM entropy rate + execution follow-ons | 102–109, 106–107 sprint artifacts | +new targeted suites | 2026-05-11 |
+| v10.44 | Local radion quantization + numerical LOS Boltzmann + PMNS/LISA routing + canonical ledger consistency | infrastructure / monitoring / closure support | +new targeted suites | 2026-05-11 |
 | v10.6 | MAS Wave Plan — Braid c_L spectrum, RS neutrino spectrum, ρ̄ q-deform, Higgs CW limit, G_N derivation | 213–217 | +427 | 2026-05-07 |
 | v10.5 | First-Principles Advance — Universal Yukawa BC, neutrino splittings, Higgs mass audit, ADM decomposition | 209–212 | +353 | 2026-05-06 |
 | v10.4 | Near Closure — AxiomZero guard, Braid-Lock PMNS, Architecture Limit, claims/ benchmarks, DAM archived | 201–208 + axiomzero_guard | +196 | 2026-05-06 |
@@ -158,7 +174,7 @@ for the full tracking table.
 
 | Module | Pillar | Status |
 |--------|--------|--------|
-| Ω₀ Holon Zero (`holon_zero/`) | Ω₀ | ✅ CLOSED |
+| Ω₀ Holon Zero (`5-GOVERNANCE/Unitary Pentad/holon_zero/`) | Ω₀ | ✅ CLOSED |
 | APS spin structure | Pillar 70-B | ✅ CLOSED |
 | Geometric chirality uniqueness | Pillar 70-C | ✅ CLOSED |
 | Z₂-odd CS boundary condition | Pillar 70-D | ✅ CLOSED |
@@ -207,7 +223,99 @@ specific failure mode that this condition guards against.
 
 ---
 
-## v10.2 Additions — Caltech Red-Team Audit (May 2026)
+## v10.5 Additions — Precision, Formal-Proof & Toolchain Expansion (May 2026)
+
+### Infrastructure integrations (non-pillar; all in `src/core/`)
+
+| Module | Description | Tests | Status |
+|--------|-------------|-------|--------|
+| `p28_lambda_first_principles.py` | P28 first-principles λ derivation hardgate; confirms GEOMETRIC_PREDICTION | `test_precision_audit.py` | ✅ CLOSED |
+| `p28_lambda_promotion_hardgate.py` | Pass/fail decision rule for P28 GEOMETRIC_PREDICTION promotion | — | ✅ CLOSED |
+| `formal_proof_hardening.py` | Lean4 theorem artifact bridge (structural verification) | `test_formal_proof_hardening.py` | ✅ CLOSED |
+| `jax_backend.py` | JAX-accelerated field evolution + `grad_spectral_index()` via AD | `test_jax_backend.py` | ✅ CLOSED |
+| `z3_pentad_checker.py` | Z3 SMT bounds verification for N_W, K_CS, C_S, n_s, r | `test_z3_pentad_checker.py` | ✅ CLOSED |
+| `triple_point.py` | Triple-Point bridge: Lean4 ↔ JAX ↔ Z3 unified certificate | `test_triple_point.py` | ✅ CLOSED |
+| `kk_vqe.py` | KK-VQE: (5,7) braid Hamiltonian as 2-qubit VQE ansatz | `test_kk_vqe.py` | ✅ CLOSED |
+| `wandb_logger.py` | W&B experiment tracker (optional; skipped in CI) | `test_wandb_logger.py` | ✅ CLOSED |
+| `precision_audit.py` | Four-lane precision certificate (64/128/256/512 bit); drift=0 | `test_precision_audit.py` | ✅ CLOSED |
+| `neural_symbolic_drift_check.py` | φ₀ Monte-Carlo drift monitor | `test_neural_symbolic_drift_check.py` | ✅ CLOSED |
+| `litebird_proof_alternative.py` | Pillar 45-E: Lane A/B/C lab campaign engine | `test_litebird_proof_alternative.py` (112) | ✅ CLOSED |
+
+### Lean4 formal proofs
+
+| File | Content | Status |
+|------|---------|--------|
+| `lean4/UnitaryManifold/Basic.lean` | Spectral index bound, φ₀ consistency, SE braid minimality | ✅ CLOSED |
+
+### Side project
+
+| Location | Description | Status |
+|----------|-------------|--------|
+| `src/unitary_os/` | Unitary OS — independent operating system project; **ARCHIVED** (directory removed; decision 2026-05-15: scope sunset, not part of physics framework; see `docs/archived_hypotheses/`) | 🔴 ARCHIVED |
+| `src/quantum/` (Fermi–Hubbard lane) | Adjacent quantum-simulation research track (Hamiltonian, JW/BK mappings, execution, benchmarks) | 🔵 ENGINEERING_COMPLETE (non-hardgate) |
+| `src/quantum/xdiag_bridge/` | XDiag↔UM adjacent integration lane: schema contract (schema version guard, `assert_schema_version`), UM→XDiag export, XDiag→UM ingest, extended parity gate (required: ground_energy/first_gap/staggered_magnetization; optional: charge_gap/spin_gap/double_occupancy), production health check, deterministic routing | 🔵 ENGINEERING_COMPLETE (non-hardgate; steward approval granted) |
+| `src/quantum/fh_lattice.py` | Geometry-aware multi-dimensional FH lattice: 1D chain, 2D square, 3D cubic, KK-natural (5,7) braid ring — LatticeGeometry, FermiHubbardLattice, factory functions, memory estimation | 🔵 ENGINEERING_COMPLETE (non-hardgate) |
+| `src/quantum/fh_lattice_routing.py` | Geometry-aware routing and memory-budget enforcement: three-zone routing (um_exact_dense / bridge_crosscheck / xdiag_sparse), preflight checks, per-geometry thresholds, scaling estimates | 🔵 ENGINEERING_COMPLETE (non-hardgate) |
+| `src/quantum/fh_curved.py` | Curved-space FH scaffolding: radion-modulated hopping t_{ij}=t₀·exp[−λ|φᵢ−φⱼ|] with KK-natural coupling λ=c_s/n_w, CurvedFermiHubbardLattice (duck-typed), KK braid ring spec, separation guard | 🔵 ENGINEERING_COMPLETE (non-hardgate) |
+
+### Applied Research Tracks (Pillars 218–244)
+
+Adjacent applied research pillars — not hard-gate physics claims, but honest quantitative explorations that connect the Unitary Manifold geometry to real-world domains. Each ships a source module, full test suite, and a detailed markdown document.
+
+| Pillar | Module | Description | Tests | Status |
+|--------|--------|-------------|-------|--------|
+| 218 | `src/core/pillar218_quantum_control.py` | Quantum Computing & Control Systems: (5,7) braid structure → topological error correction; KK holonomy gate fidelity; φ₀ error threshold | 80 | 🔵 ADJACENT TRACK |
+| 219 | `src/core/pillar219_interstellar_travel.py` | Interstellar Travel: honest energy/time/radiation analysis; propulsion comparison; Alcubierre exotic-energy estimate; KK warp-geometry bound | 83 | 🔵 ADJACENT TRACK |
+| 220 | `src/core/pillar220_energy_manifold.py` | Manifold Applied to Energy: φ-debt entropy accounting from household → civilization; KK tower efficiency scaling; 2050 pathway feasibility | 82 | 🔵 ADJACENT TRACK |
+| 221 | `src/core/pillar221_sound_energy.py` | Sound and Sound Energy: SPL/intensity/force models, harvesting estimates, ultrasound attenuation + MI safety windows | 23 | 🔵 ADJACENT TRACK |
+| 222 | `src/core/pillar222_nanotechnology_control_systems.py` | Nanotechnology and Control Systems: diffusion transport, release kinetics, PID nanoscale positioning, readiness scoring | 22 | 🔵 ADJACENT TRACK |
+| 223 | `src/core/pillar223_medical_imaging_diagnosis.py` | Medical Imaging and Health Diagnosis: ultrasound resolution, CT risk, Bayesian diagnostics, multimodal fusion, triage and cross-pillar alignment | 22 | 🔵 ADJACENT TRACK |
+| 224 | `src/core/pillar224_quantum_bottleneck_calculator.py` | Quantum Computing Bottleneck Calculator: 12 readiness bottlenecks scored deterministically; timeline uncertainty routing; cross-pillar alignment with Pillar 218 | 112 | 🔵 ADJACENT TRACK |
+| 227 | `src/core/pillar227_ai_robotics_bottleneck_engine.py` | AI & Robotics 2026 bottleneck engine: 3 strategic hurdles + 12 bottlenecks scored deterministically; readiness index + Monte Carlo uncertainty routing | 25 | 🔵 ADJACENT TRACK |
+| 228 | `src/core/pillar228_cancer_bottleneck_calculator.py` | Cancer Bottleneck Calculator: research-to-cure pipeline analysis; treatment access scoring; φ-pathway entropy bottleneck identification | 199 | 🔵 ADJACENT TRACK |
+| 229 | `src/core/pillar229_ai_robotics_solutions_engine.py` | AI & Robotics Solutions Engine: strategic solution pathways for bottlenecks identified in Pillar 227; Monte Carlo feasibility scoring | 129 | 🔵 ADJACENT TRACK |
+| 230 | `src/core/pillar230_cancer_solutions_engine.py` | Cancer Solutions Engine: targeted solution paths for bottlenecks identified in Pillar 228; clinical translation readiness scoring | 158 | 🔵 ADJACENT TRACK |
+| 232 | `src/core/pillar232_universal_cancer_control_framework.py` | Universal Cancer Control Framework: integrated cross-pillar synthesis (Pillars 228–230) with policy-level routing, resource allocation scoring, and LiteBIRD-era timeline anchoring | 34 | 🔵 ADJACENT TRACK |
+| 233 | `src/core/pillar233_quantum_safe_crypto_bottleneck.py` | Quantum-Safe Cryptography Transition Bottleneck Calculator: 3 strategic hurdles + 8 NIST FIPS 203/204/205-anchored technical bottlenecks scored deterministically; gap scores reproducible and auditable | 167 | 🔵 ADJACENT TRACK |
+| 234 | `src/core/pillar234_quantum_safe_crypto_solutions.py` | Quantum-Safe Cryptography Solutions Engine: intervention ROI ranking, readiness trajectory projection via PHI0 attractor, bandwidth overhead, IoT feasibility, enterprise CBOM planning | 141 | 🔵 ADJACENT TRACK |
+| 235 | `src/core/pillar235_solar_physics_open_questions_engine.py` | Solar Physics Open Questions Engine: deterministic diagnostics, uncertainty simulations, and falsification lanes for 12 major unsolved solar-physics questions | 18 | 🔵 ADJACENT TRACK |
+| 236 | `src/core/pillar236_critique_hardening_engine.py` | Critique Hardening Engine: external-validation ledgering, source-quality ladder labeling, preregistered falsification routing, Monte Carlo stability simulation — reproducible scientific practice hardening | 17 | 🔵 ADJACENT TRACK |
+| 237 | `src/core/pillar237_civilizational_resilience_os.py` | Civilizational Resilience Operating System (CROS): deterministic multi-sector resilience scoring for integrated civilizational continuity planning; sector bottlenecks, portfolio mode, coordinated unison mode | 34 | 🔵 ADJACENT TRACK |
+| 238 | `src/core/pillar238_global_disease_forecast_response_fabric.py` | Global Health Systems Surge Readiness & Response Calculator: deterministic public-health-system capacity gaps, transmission-rate estimation, and coordinated response-adequacy routing | 29 | 🔵 ADJACENT TRACK |
+| 239 | `src/core/pillar239_autonomous_infrastructure_stability_engine.py` | Autonomous Infrastructure Stability Engine: safe autonomy deployment envelope calculator; deterministic stability scoring for autonomous infrastructure systems | 29 | 🔵 ADJACENT TRACK |
+| 240 | `src/core/pillar240_precision_agriculture_food_security_command.py` | Precision Agriculture & Food Security Command Layer: food-system resilience and allocation engine; deterministic scoring for agricultural capacity, food security routing, and supply-chain stability | 30 | 🔵 ADJACENT TRACK |
+| 241 | `src/core/pillar241_planetary_early_warning_response_grid.py` | Planetary Early Warning & Coordinated Response Grid: compound-risk warning and response prioritization; deterministic hazard scoring across climate, infrastructure, health-system, and ecological sectors | 34 | 🔵 ADJACENT TRACK |
+| 242 | `src/core/pillar242_planetary_coherence_cascade_resilience_engine.py` | Planetary Coherence & Cascade Resilience Engine (PCCRE): co-emergent synthesis of Pillars 237–241 + OMEGA; Unified Planetary Readiness Index, Cascade Coupling Matrix (C_S=12/37 derived), Compound Cascade Failure Probability | 75 | 🔵 ADJACENT TRACK |
+| 243 | `src/core/pillar243_unified_scientific_interoperability_validation_fabric.py` | Unified Scientific Interoperability & Validation Fabric (USIVF): deterministic five-lane interoperability scoring (numerical workflow, symbolic consistency, cosmology contracts, math verification, governance+assistant traceability) with reproducible manifests and explicit separation guard | 52 | 🔵 ADJACENT TRACK |
+| 244 | `src/core/pillar244_tend_branch_completion_engine.py` | 10D Branch Completion & Closure Handoff Engine: deterministic five-lane finish audit for the existing 10D branch (R5 flux landscape, alpha_GW UV closure, P28 λ first-principles chain, P28 10D closure, UV vacuum-seed handoff) with explicit separation from later 11D / terminal full-closure work | 24 | 🔵 ADJACENT TRACK |
+
+### Key numerical results (v10.5)
+
+| Result | Value | Notes |
+|--------|-------|-------|
+| P28 ToE contribution | 0.7 pts → GEOMETRIC_PREDICTION | RS1+KK+10D hardgate |
+| Overall ToE score | **99.3%** (27.8/28.0) | Unchanged from v10.4 |
+| 512-bit precision drift | **0.000e+00** | (5,7) stable at DPS=155 |
+| LiteBIRD alt composite | **STRONGLY_SUPPORTED** | Simulation at prediction values |
+| LiteBIRD alt evidence | 1.0/1.0 — VERY STRONG | All 3 lanes decision-grade |
+
+### v10.44 implementation note (2026-05-11)
+
+- `src/core/phi_radion_quantization.py`: local canonical quantization of radion fluctuations around the FTUM attractor, with JAX normalization and 256/512-bit audits.
+- `src/core/adm_quantitative_closure.py`: extended with off-attractor Ricci/ADM mismatch scans and radion local-quantization evidence.
+- `src/core/cmb_boltzmann_full.py`: extended with numerical line-of-sight integration, JAX transfer cross-check, and precision peak audit.
+- `src/core/finish_line_observation_engine.py`: extended with PMNS θ₁₂ and LISA Ω_GW routing plus same-commit payloads for `3-FALSIFICATION/OBSERVATION_TRACKER.md`, `docs/WAVE_CHANGELOG.md`, `docs/TRUTH_LAYER.md`, `docs/CLAIM_MASTER_BOARD.md`, and the canonical ledgers.
+- `src/core/canonical_ledger_consistency.py`: machine-readable consistency check — now covers core ledgers (README, STATUS, FALLIBILITY, DERIVATION_STATUS, WAVE_CHANGELOG, mas_tracker) **plus** onboarding docs (CONTRIBUTING, 2-REPRODUCIBILITY/README, 9-INFRA/TEST/README, copilot-instructions, wiki×2, MCP_INGEST, WHAT_THIS_MEANS).
+
+### Regression gate (v10.52)
+
+```
+python3 -m pytest tests/ recycling/ "5-GOVERNANCE/Unitary Pentad/" -q
+Expected: 29 425 passed · 329 skipped · 11 deselected · 0 failed
+```
+
+*Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.*  
+*Code architecture, test suites, document engineering, and synthesis: **GitHub Copilot** (AI).*
 
 | Pillar | Module | Description | Status |
 |--------|--------|-------------|--------|

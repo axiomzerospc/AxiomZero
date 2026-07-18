@@ -9,11 +9,16 @@ import pytest
 from src.core.desi_year3_monitor import (
     DESI_DR2,
     MONITOR_INTEGRATION_TARGETS,
+    REQUIRED_RELEASE_FIELDS,
     UM_PREDICTION,
     routing_decision,
     route_desi_y3,
     tension_from_measurement,
     update_with_new_data,
+    validate_release_payload,
+    strict_release_ingest,
+    desi_year3_mock_drill,
+    release_day_decision_packet,
     falsification_verdict,
     monitoring_report,
     desi_year3_placeholder,
@@ -64,7 +69,7 @@ def test_tension_from_measurement_self_consistent():
 
 
 def test_tension_from_measurement_zero_sigma_raises():
-    """Zero sigma should give inf tension."""
+    """Legacy loose helper keeps inf behavior for zero sigma."""
     result = tension_from_measurement(-1.0, 0.0, -0.5, 0.0)
     assert result["tension_w0_sigma"] == float("inf")
     assert result["tension_wa_sigma"] == float("inf")
@@ -109,10 +114,103 @@ def test_update_increased_wa_tension():
     assert result["um_tension"]["tension_wa_sigma"] > result["baseline_tension"]["tension_wa_sigma"]
 
 
+def test_update_with_new_data_zero_sigma_raises():
+    with pytest.raises(ValueError):
+        update_with_new_data("DESI Year 3", 2026, -0.84, 0.0, -0.4, 0.2)
+
+
 def test_update_has_explicit_routing():
     result = update_with_new_data("DESI Year 3", 2026, -0.84, 0.07, -0.05, 0.20)
     assert result["routing"]["route"] == "PASS"
     assert "kk_de_wa_cpl.py" in " ".join(result["routing"]["integration_targets"])
+
+
+def test_validate_release_payload_ok():
+    payload = {
+        "release_name": "DESI Year 3",
+        "year": 2026,
+        "w0_central": -0.84,
+        "w0_sigma": 0.06,
+        "wa_central": -0.40,
+        "wa_sigma": 0.20,
+        "reference": "DESI Collaboration (2026)",
+        "datasets": "BAO + CMB + SNe Ia",
+    }
+    validated = validate_release_payload(payload)
+    assert validated["release_name"] == "DESI Year 3"
+
+
+def test_validate_release_payload_missing_field_raises():
+    payload = {
+        "release_name": "DESI Year 3",
+        "year": 2026,
+    }
+    with pytest.raises(ValueError):
+        validate_release_payload(payload)
+
+
+def test_strict_release_ingest_ready_packet():
+    payload = {
+        "release_name": "DESI Year 3",
+        "year": 2026,
+        "w0_central": -0.84,
+        "w0_sigma": 0.06,
+        "wa_central": -0.40,
+        "wa_sigma": 0.20,
+        "reference": "DESI Collaboration (2026)",
+        "datasets": "BAO + CMB + SNe Ia",
+    }
+    packet = strict_release_ingest(payload)
+    assert packet["pipeline"] == "DESI_Y3_STRICT_INGEST"
+    assert packet["normalization"] == "alias-aware"
+    assert packet["ready_for_release_day"] is True
+    assert packet["route"] in ("PASS", "TENSION", "FALSIFIED")
+
+
+def test_validate_release_payload_accepts_aliases():
+    payload = {
+        "release": "DESI Year 3",
+        "year": 2026,
+        "w0": -0.84,
+        "w0_err": 0.06,
+        "wa": -0.40,
+        "wa_err": 0.20,
+        "citation": "DESI Collaboration (2026)",
+        "data": "BAO + CMB + SNe Ia",
+    }
+    validated = validate_release_payload(payload)
+    assert validated["release_name"] == "DESI Year 3"
+    assert validated["w0_sigma"] == pytest.approx(0.06)
+
+
+def test_validate_release_payload_nonfinite_raises():
+    payload = {
+        "release_name": "DESI Year 3",
+        "year": 2026,
+        "w0_central": -0.84,
+        "w0_sigma": float("inf"),
+        "wa_central": -0.40,
+        "wa_sigma": 0.20,
+        "reference": "DESI Collaboration (2026)",
+        "datasets": "BAO + CMB + SNe Ia",
+    }
+    with pytest.raises(ValueError):
+        validate_release_payload(payload)
+
+
+def test_validate_release_payload_bounds_raises():
+    payload = {
+        "release_name": "DESI Year 3",
+        "year": 2026,
+        "w0_central": -0.84,
+        "w0_sigma": 0.06,
+        "wa_central": 8.0,
+        "wa_sigma": 0.20,
+        "reference": "DESI Collaboration (2026)",
+        "datasets": "BAO + CMB + SNe Ia",
+    }
+    with pytest.raises(ValueError):
+        validate_release_payload(payload)
 
 
 def test_routing_decision_falsified():
@@ -190,7 +288,7 @@ def test_desi_year3_placeholder_returns_dict():
     result = desi_year3_placeholder()
     assert isinstance(result, dict)
     assert result["release"] == "DESI Year 3"
-    assert result["status"] == "PENDING — results not yet published"
+    assert result["status"] == "READY_FOR_STRICT_INGEST"
 
 
 def test_desi_year3_placeholder_year():
@@ -201,3 +299,49 @@ def test_desi_year3_placeholder_year():
 def test_desi_year3_placeholder_targets():
     result = desi_year3_placeholder()
     assert result["integration_targets"] == MONITOR_INTEGRATION_TARGETS
+
+
+def test_desi_year3_placeholder_required_fields():
+    result = desi_year3_placeholder()
+    assert result["required_fields"] == REQUIRED_RELEASE_FIELDS
+
+
+def test_mock_drill_returns_dict():
+    drill = desi_year3_mock_drill()
+    assert isinstance(drill, dict)
+    assert drill["pipeline"] == "DESI_Y3_MOCK_DRILL"
+
+
+def test_mock_drill_covers_all_routes():
+    drill = desi_year3_mock_drill()
+    assert drill["all_routes_covered"] is True
+    assert drill["route_counts"]["PASS"] > 0
+    assert drill["route_counts"]["TENSION"] > 0
+    assert drill["route_counts"]["FALSIFIED"] > 0
+
+
+def test_mock_drill_scenarios_have_required_fields():
+    drill = desi_year3_mock_drill()
+    assert drill["total_scenarios"] == len(drill["scenarios"])
+    for row in drill["scenarios"]:
+        for key in ("scenario", "wa_central", "wa_sigma", "route", "wa_tension_sigma"):
+            assert key in row
+        assert row["wa_tension_sigma"] >= 0.0
+
+
+def test_release_day_decision_packet_ready():
+    payload = {
+        "release_name": "DESI Year 3",
+        "year": 2026,
+        "w0_central": -0.84,
+        "w0_sigma": 0.06,
+        "wa_central": -0.40,
+        "wa_sigma": 0.20,
+        "reference": "DESI Collaboration (2026)",
+        "datasets": "BAO + CMB + SNe Ia",
+    }
+    packet = release_day_decision_packet(payload)
+    assert packet["pipeline"] == "DESI_Y3_RELEASE_DAY_DECISION_PACKET"
+    assert packet["ready_for_publication"] is True
+    assert packet["required_same_day_sync"] is True
+    assert packet["severity"] in ("LOW", "ELEVATED", "CRITICAL")

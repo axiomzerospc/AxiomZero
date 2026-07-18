@@ -21,6 +21,7 @@ from src.core.alpha_gw_uv_brane_derivation import (
     ALPHA_GW_UPPER,
     rs1_uv_brane_alpha_gw_attempt,
     casimir_alpha_gw_from_geometry,
+    uv_factor_for_target_alpha,
     cmbs4_alpha_gw_observability,
     alpha_gw_gap_closure_verdict,
 )
@@ -75,6 +76,17 @@ class TestRS1UVBraneAttempt:
     def test_missing_ingredient_not_empty(self, result):
         assert isinstance(result["missing_ingredient"], str)
         assert len(result["missing_ingredient"]) > 0
+
+    def test_operator_audit_present(self, result):
+        assert result["five_d_operator_audit"]["status"] == (
+            "OPERATOR_RECLASSIFICATION_NEEDED_BUT_NOT_CLOSED_IN_5D"
+        )
+
+    def test_transfer_law_bottleneck_mentions_normalization(self, result):
+        assert "normalization" in result["transfer_law_bottleneck"].lower()
+
+    def test_best_candidate_lane_is_induced_gravity(self, result):
+        assert result["best_candidate_lane"] == "induced_gravity_uv_localized"
 
     def test_missing_ingredient_mentions_uv_brane(self, result):
         # Must reference the UV-brane physics needed
@@ -215,6 +227,19 @@ class TestCMBS4Observability:
         assert len(result["reason"]) > 0
 
 
+class TestUVFactorSolver:
+    def test_solver_hits_target(self):
+        target = 4.5e-10
+        solved = uv_factor_for_target_alpha(target)
+        assert solved["status"] == "UV_FACTOR_SOLVED"
+        assert solved["predicted_alpha_with_c_uv"] == pytest.approx(target, rel=1e-12)
+        assert solved["c_uv_required"] > 1e50
+
+    def test_solver_rejects_nonpositive_target(self):
+        with pytest.raises(ValueError):
+            uv_factor_for_target_alpha(0.0)
+
+
 # ---------------------------------------------------------------------------
 # 5. alpha_gw_gap_closure_verdict — honest verdict assertions
 # ---------------------------------------------------------------------------
@@ -246,6 +271,17 @@ class TestGapClosureVerdict:
         # Must reference the UV completion requirement
         text = result["missing_ingredient"].lower()
         assert "10d" in text or "string" in text or "brane" in text
+
+    def test_verdict_reports_operator_audit_status(self, result):
+        assert result["five_d_operator_status"] == (
+            "OPERATOR_RECLASSIFICATION_NEEDED_BUT_NOT_CLOSED_IN_5D"
+        )
+
+    def test_present_transfer_law_marked_non_surviving(self, result):
+        assert result["present_transfer_law_survives"] is False
+
+    def test_verdict_best_candidate_lane(self, result):
+        assert result["best_candidate_lane"] == "induced_gravity_uv_localized"
 
     def test_derivation_status_incomplete(self, result):
         assert result["derivation_status"] == "INCOMPLETE"

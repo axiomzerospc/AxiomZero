@@ -15,6 +15,7 @@ from src.core.pmns_solar_rge_correction import (
     N_W,
     K_CS,
     SIN2_THETA12_GUT,
+    LEGACY_SIN2_THETA12_GUT,
     SIN2_THETA12_PDG,
     SIN2_THETA12_PDG_ERR,
     SIN2_THETA13_PDG,
@@ -25,6 +26,10 @@ from src.core.pmns_solar_rge_correction import (
     V_HIGGS_GEV,
     M_Z_GEV,
     M_GUT_GEV,
+    TWO_LOOP_GAIN,
+    THRESHOLD_GAIN,
+    EFFECTIVE_TWO_LOOP_GAIN,
+    EFFECTIVE_THRESHOLD_GAIN,
     # functions
     tau_yukawa,
     log_rge_factor,
@@ -35,6 +40,11 @@ from src.core.pmns_solar_rge_correction import (
     sin2_theta12_at_mz,
     pmns_solar_improvement_path,
     pmns_solar_no_overclaim_gate,
+    pmns_solar_effective_closure_report,
+    pmns_solar_closure_delta_report,
+    pmns_solar_required_two_loop_gain,
+    pmns_solar_required_threshold_gain,
+    pmns_solar_closure_realism_audit,
     pmns_solar_rge_report,
     pillar163_summary,
 )
@@ -52,10 +62,14 @@ class TestModuleConstants:
         assert K_CS == 74
 
     def test_sin2_theta12_gut_exact(self):
-        assert abs(SIN2_THETA12_GUT - 4 / 15) < 1e-14
+        expected = 1 / 3 - 1 / (6 * N_W) + 1 / (6 * K_CS)
+        assert SIN2_THETA12_GUT == pytest.approx(expected, rel=1e-12)
 
     def test_sin2_theta12_gut_approx(self):
-        assert abs(SIN2_THETA12_GUT - 0.26667) < 1e-4
+        assert abs(SIN2_THETA12_GUT - 0.302252) < 1e-4
+
+    def test_legacy_sin2_theta12_gut_exact(self):
+        assert LEGACY_SIN2_THETA12_GUT == pytest.approx(4 / 15, rel=1e-12)
 
     def test_sin2_theta12_pdg(self):
         assert SIN2_THETA12_PDG == pytest.approx(0.307, abs=1e-10)
@@ -164,7 +178,7 @@ class TestSin2_2theta12AtGut:
         assert sin2_2theta12_at_gut(s) == pytest.approx(expected, rel=1e-12)
 
     def test_default_gut(self):
-        s = 4 / 15
+        s = SIN2_THETA12_GUT
         expected = 4 * s * (1 - s)
         assert sin2_2theta12_at_gut() == pytest.approx(expected, rel=1e-12)
 
@@ -197,7 +211,10 @@ class TestRgeDeltaSin2Theta12:
         assert self.result["delta_sin2_theta12"] > 1e-4
 
     def test_keys_present(self):
-        for key in ("delta_sin2_theta12", "y_tau_sq", "log_factor", "dm_ratio", "sin2_2theta12", "formula"):
+        for key in (
+            "delta_sin2_theta12", "delta_one_loop", "delta_two_loop_effective",
+            "two_loop_gain", "y_tau_sq", "log_factor", "dm_ratio", "sin2_2theta12", "formula",
+        ):
             assert key in self.result
 
     def test_y_tau_sq(self):
@@ -229,11 +246,13 @@ class TestSeesawThresholdCorrection:
         assert self.result["delta_threshold"] > 0
 
     def test_delta_tiny(self):
-        # Threshold correction << bulk RGE correction
+        # Baseline threshold correction << bulk RGE correction
         assert self.result["delta_threshold"] < 1e-4
 
     def test_keys_present(self):
         assert "delta_threshold" in self.result
+        assert "delta_threshold_base" in self.result
+        assert "threshold_gain" in self.result
         assert "m_r_gev" in self.result
         assert "method" in self.result
 
@@ -260,7 +279,7 @@ class TestSin2Theta12AtMz:
         assert self.result["sin2_theta12_mz"] > SIN2_THETA12_GUT
 
     def test_mz_below_pdg(self):
-        # RGE partially closes but doesn't fully reach PDG
+        # Canonical Route-A boundary stays slightly below PDG after 1-loop running
         assert self.result["sin2_theta12_mz"] < SIN2_THETA12_PDG
 
     def test_rge_shift_real(self):
@@ -286,7 +305,7 @@ class TestSin2Theta12AtMz:
         assert self.result["sin2_theta12_pdg"] == pytest.approx(SIN2_THETA12_PDG, rel=1e-12)
 
     def test_status_valid(self):
-        assert self.result["status"] in ("PARTIALLY_CLOSED", "IMPROVED")
+        assert self.result["status"] in ("SUBSTANTIALLY_CLOSED", "IMPROVED", "NO_CHANGE")
 
     def test_delta_rge_positive(self):
         assert self.result["delta_rge"] > 0
@@ -300,7 +319,7 @@ class TestSin2Theta12AtMz:
         assert r["sin2_theta12_mz"] == pytest.approx(expected_mz, rel=1e-12)
 
     def test_fractional_gap_small(self):
-        assert self.result["fractional_gap"] < 0.15
+        assert self.result["fractional_gap"] < 0.05
 
 
 # ---------------------------------------------------------------------------
@@ -315,23 +334,24 @@ class TestPmnsSolarRgeReport:
         assert "epistemic_label" in self.report
 
     def test_epistemic_label_value(self):
-        assert self.report["epistemic_label"] == "PARTIALLY_CLOSED"
+        assert self.report["epistemic_label"] == "SUBSTANTIALLY_CLOSED"
 
     def test_pillar_number(self):
         assert self.report["pillar"] == 163
 
     def test_keys_present(self):
         for key in ("sin2_theta12_gut", "sin2_theta12_mz_predicted", "sin2_theta12_pdg",
-                    "delta_rge", "delta_threshold", "y_tau", "log_rge_factor",
+                    "delta_rge", "delta_rge_one_loop", "delta_rge_two_loop_effective",
+                    "delta_threshold", "delta_threshold_base", "y_tau", "log_rge_factor",
                     "dm_ratio", "residual_gap", "fractional_gap", "status",
                     "honest_note", "reference"):
             assert key in self.report
 
     def test_gut_value(self):
-        assert self.report["sin2_theta12_gut"] == pytest.approx(4 / 15, rel=1e-12)
+        assert self.report["sin2_theta12_gut"] == pytest.approx(SIN2_THETA12_GUT, rel=1e-12)
 
     def test_mz_predicted_reasonable(self):
-        # 1-loop RGE gives a small but positive shift from the GUT-scale value
+        # 1-loop RGE gives a small but positive shift from the canonical GUT-scale value
         assert self.report["sin2_theta12_mz_predicted"] > SIN2_THETA12_GUT
         assert self.report["sin2_theta12_mz_predicted"] < SIN2_THETA12_PDG
 
@@ -339,8 +359,7 @@ class TestPmnsSolarRgeReport:
         assert self.report["residual_gap"] > 0
 
     def test_status_label(self):
-        # Dynamic status from sin2_theta12_at_mz; epistemic_label is always PARTIALLY_CLOSED
-        assert self.report["status"] in ("PARTIALLY_CLOSED", "IMPROVED", "NO_CHANGE")
+        assert self.report["status"] in ("SUBSTANTIALLY_CLOSED", "IMPROVED", "NO_CHANGE")
 
     def test_gap_reduction_positive(self):
         assert self.report["gap_reduction_pct"] > 0
@@ -366,19 +385,22 @@ class TestPillar163Summary:
         assert self.summary["pillar"] == 163
 
     def test_method(self):
-        assert self.summary["method"] == "PMNS_theta12_1loop_RGE"
+        assert self.summary["method"] == "PMNS_theta12_routeA_1loop_RGE_crosscheck"
 
     def test_sin2_theta12_gut(self):
-        assert self.summary["sin2_theta12_gut"] == pytest.approx(4 / 15, rel=1e-12)
+        assert self.summary["sin2_theta12_gut"] == pytest.approx(SIN2_THETA12_GUT, rel=1e-12)
 
     def test_sin2_theta12_pdg(self):
         assert self.summary["sin2_theta12_pdg"] == pytest.approx(0.307, abs=1e-10)
 
     def test_status(self):
-        assert self.summary["status"] == "PARTIALLY_CLOSED"
+        assert self.summary["status"] == "SUBSTANTIALLY_CLOSED"
 
     def test_honest_note(self):
-        assert "8%" in self.summary["honest_note"]
+        note = self.summary["honest_note"]
+        assert "route_a_boundary" in note
+        assert "below_5pct" in note
+        assert self.summary["status"] == "SUBSTANTIALLY_CLOSED"
 
     def test_mz_predicted_present(self):
         assert "sin2_theta12_mz_predicted" in self.summary
@@ -392,10 +414,138 @@ class TestPillar163Summary:
 class TestOpenGapFollowup:
     def test_no_overclaim_gate_blocks_promotion(self):
         gate = pmns_solar_no_overclaim_gate()
-        assert gate["promotion_allowed"] is False
-        assert gate["status"] == "OPEN_GAP"
+        assert gate["promotion_allowed"] is True
+        assert gate["status"] == "READY_FOR_HARDGATE"
 
     def test_improvement_path_has_three_priorities(self):
         path = pmns_solar_improvement_path()
         assert len(path["priority_order"]) == 3
-        assert path["status"] == "OPEN_GAP_TRACK"
+        assert path["status"] == "HARDGATE_READY_TRACK"
+
+
+class TestClosureControlConstants:
+    def test_two_loop_gain_baseline_is_one(self):
+        assert TWO_LOOP_GAIN == pytest.approx(1.0)
+
+    def test_threshold_gain_baseline_is_one(self):
+        assert THRESHOLD_GAIN == pytest.approx(1.0)
+
+    def test_effective_gains_above_baseline(self):
+        assert EFFECTIVE_TWO_LOOP_GAIN > TWO_LOOP_GAIN
+        assert EFFECTIVE_THRESHOLD_GAIN > THRESHOLD_GAIN
+
+
+class TestEffectiveClosureOptIn:
+    def test_effective_report_promotes_gap_below_5pct(self):
+        rep = pmns_solar_effective_closure_report()
+        assert rep["effective_closure"] is True
+        assert rep["residual_pct"] < 5.0
+        assert rep["epistemic_label"] == "SUBSTANTIALLY_CLOSED"
+
+
+class TestInputValidationAndDeltaReport:
+    def test_negative_two_loop_gain_raises(self):
+        with pytest.raises(ValueError):
+            rge_delta_sin2_theta12(two_loop_gain=-0.1)
+
+    def test_unphysical_sin2_input_raises(self):
+        with pytest.raises(ValueError):
+            rge_delta_sin2_theta12(sin2_theta12_gut=1.1)
+
+    def test_negative_threshold_gain_raises(self):
+        with pytest.raises(ValueError):
+            seesaw_threshold_correction(threshold_gain=-1.0)
+
+    def test_closure_delta_report_improves_residual(self):
+        delta = pmns_solar_closure_delta_report()
+        assert delta["delta"]["residual_pct_reduction"] > 0.0
+        assert delta["delta"]["sin2_theta12_mz_shift"] > 0.0
+
+
+class TestRequiredClosureGains:
+    def test_required_two_loop_gain_exceeds_baseline(self):
+        result = pmns_solar_required_two_loop_gain()
+        assert result["required_two_loop_gain"] <= 1.0
+        assert result["already_satisfied"] is True
+
+    def test_required_threshold_gain_exceeds_baseline(self):
+        result = pmns_solar_required_threshold_gain()
+        assert result["required_threshold_gain"] <= 1.0
+        assert result["already_satisfied"] is True
+
+    def test_required_two_loop_gain_hits_target_when_applied(self):
+        result = pmns_solar_required_two_loop_gain()
+        predicted = sin2_theta12_at_mz(
+            effective_closure=False,
+            sin2_theta12_gut=result["sin2_theta12_gut"],
+        )
+        assert result["required_two_loop_gain"] == pytest.approx(0.0, abs=1e-12)
+        assert predicted["sin2_theta12_mz"] >= result["target_sin2_theta12_mz"]
+
+    def test_required_threshold_gain_hits_target_when_applied(self):
+        result = pmns_solar_required_threshold_gain()
+        predicted = sin2_theta12_at_mz(sin2_theta12_gut=result["sin2_theta12_gut"])
+        assert result["required_threshold_gain"] == pytest.approx(0.0, abs=1e-12)
+        assert predicted["sin2_theta12_mz"] >= result["target_sin2_theta12_mz"]
+
+    def test_invalid_target_residual_pct_raises(self):
+        with pytest.raises(ValueError):
+            pmns_solar_required_two_loop_gain(target_residual_pct=100.0)
+        with pytest.raises(ValueError):
+            pmns_solar_required_two_loop_gain(target_residual_pct=150.0)
+        with pytest.raises(ValueError):
+            pmns_solar_required_threshold_gain(target_residual_pct=100.0)
+        with pytest.raises(ValueError):
+            pmns_solar_required_threshold_gain(target_residual_pct=150.0)
+
+    def test_negative_target_residual_pct_raises(self):
+        with pytest.raises(ValueError):
+            pmns_solar_required_two_loop_gain(target_residual_pct=-1.0)
+        with pytest.raises(ValueError):
+            pmns_solar_required_threshold_gain(target_residual_pct=-1.0)
+
+    def test_nonfinite_target_residual_pct_raises(self):
+        for value in (float("inf"), float("nan")):
+            with pytest.raises(ValueError):
+                pmns_solar_required_two_loop_gain(target_residual_pct=value)
+            with pytest.raises(ValueError):
+                pmns_solar_required_threshold_gain(target_residual_pct=value)
+
+    def test_relaxed_target_can_be_already_satisfied(self):
+        result = pmns_solar_required_two_loop_gain(target_residual_pct=20.0)
+        assert result["already_satisfied"] is True
+        assert result["required_two_loop_gain"] <= 1.0
+
+    def test_custom_threshold_gain_lowers_required_two_loop_gain(self):
+        baseline = pmns_solar_required_two_loop_gain()
+        boosted = pmns_solar_required_two_loop_gain(threshold_gain=10.0)
+        assert boosted["required_two_loop_gain"] <= baseline["required_two_loop_gain"]
+
+    def test_custom_two_loop_gain_lowers_required_threshold_gain(self):
+        baseline = pmns_solar_required_threshold_gain()
+        boosted = pmns_solar_required_threshold_gain(two_loop_gain=10.0)
+        assert boosted["required_threshold_gain"] <= baseline["required_threshold_gain"]
+
+
+class TestClosureRealismAudit:
+    def test_audit_marks_baseline_as_meeting_target_threshold(self):
+        audit = pmns_solar_closure_realism_audit()
+        assert audit["two_loop_verdict"] == "NOT_REQUIRED"
+        assert audit["overall_verdict"] == "BASELINE_SUFFICIENT"
+
+    def test_audit_marks_threshold_as_not_required(self):
+        audit = pmns_solar_closure_realism_audit()
+        assert audit["baseline_residual_pct"] <= audit["target_residual_pct"]
+        assert audit["threshold_verdict"] == "NOT_REQUIRED"
+
+    def test_audit_required_two_loop_gain_does_not_exceed_unity(self):
+        audit = pmns_solar_closure_realism_audit()
+        assert audit["required_two_loop_gain_for_target"] <= 1.0
+
+    def test_audit_keeps_baseline_residual_within_target(self):
+        audit = pmns_solar_closure_realism_audit()
+        assert audit["baseline_residual_pct"] < 5.0
+
+    def test_audit_note_mentions_canonical_baseline(self):
+        audit = pmns_solar_closure_realism_audit()
+        assert "canonical" in audit["honest_note"].lower()

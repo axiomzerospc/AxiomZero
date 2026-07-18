@@ -49,11 +49,16 @@ __all__ = [
     "DESI_DR2",
     "UM_PREDICTION",
     "MONITOR_INTEGRATION_TARGETS",
+    "REQUIRED_RELEASE_FIELDS",
     # Functions
     "tension_from_measurement",
     "routing_decision",
     "route_desi_y3",
     "update_with_new_data",
+    "validate_release_payload",
+    "strict_release_ingest",
+    "desi_year3_mock_drill",
+    "release_day_decision_packet",
     "falsification_verdict",
     "monitoring_report",
     "desi_year3_placeholder",
@@ -81,6 +86,32 @@ MONITOR_INTEGRATION_TARGETS: List[str] = [
     "3-FALSIFICATION/OBSERVATION_TRACKER.md",
     "src/core/canonical_falsifier_evidence_feed.py",
 ]
+
+REQUIRED_RELEASE_FIELDS: List[str] = [
+    "release_name",
+    "year",
+    "w0_central",
+    "w0_sigma",
+    "wa_central",
+    "wa_sigma",
+    "reference",
+    "datasets",
+]
+_PAYLOAD_ALIASES = {
+    "release": "release_name",
+    "w0": "w0_central",
+    "w0_err": "w0_sigma",
+    "wa": "wa_central",
+    "wa_err": "wa_sigma",
+    "citation": "reference",
+    "data": "datasets",
+}
+
+
+def _validate_positive_sigmas(w0_sigma: float, wa_sigma: float) -> None:
+    """Shared strict-ingest sigma positivity guard."""
+    if w0_sigma <= 0 or wa_sigma <= 0:
+        raise ValueError("w0_sigma and wa_sigma must be strictly positive.")
 
 #: UM predictions for w₀ and wₐ
 UM_PREDICTION: Dict = {
@@ -247,6 +278,9 @@ def update_with_new_data(
     -------
     dict with full comparison vs DESI DR2 baseline and UM prediction.
     """
+    # Keep direct-call safety even though strict_release_ingest() also validates.
+    _validate_positive_sigmas(w0_sigma, wa_sigma)
+
     new_tension = tension_from_measurement(
         w0_central, w0_sigma, wa_central, wa_sigma, release_name
     )
@@ -289,6 +323,170 @@ def update_with_new_data(
             f"UM tension: {wa_tension_new:.1f}σ (vs {wa_tension_dr2:.1f}σ at DESI DR2). "
             f"{'Tension reduced ✅' if wa_improvement > 0 else 'Tension increased ⚠️'}."
         ),
+    }
+
+
+def validate_release_payload(payload: Dict) -> Dict:
+    """Validate and normalise a strict DESI-style release payload."""
+    normalized_payload = dict(payload)
+    for alias, canonical in _PAYLOAD_ALIASES.items():
+        if canonical not in normalized_payload and alias in normalized_payload:
+            normalized_payload[canonical] = normalized_payload[alias]
+
+    missing = [key for key in REQUIRED_RELEASE_FIELDS if key not in normalized_payload]
+    if missing:
+        raise ValueError(f"Missing required fields: {', '.join(missing)}")
+
+    release_name = str(normalized_payload["release_name"]).strip()
+    reference = str(normalized_payload["reference"]).strip()
+    datasets = str(normalized_payload["datasets"]).strip()
+    year = int(normalized_payload["year"])
+    w0_central = float(normalized_payload["w0_central"])
+    w0_sigma = float(normalized_payload["w0_sigma"])
+    wa_central = float(normalized_payload["wa_central"])
+    wa_sigma = float(normalized_payload["wa_sigma"])
+
+    if year < int(DESI_DR2["year"]):
+        raise ValueError(f"year must be >= {DESI_DR2['year']} for this monitoring pipeline.")
+    if year > 2100:
+        raise ValueError("year must be <= 2100 for this monitoring pipeline.")
+    if not release_name:
+        raise ValueError("release_name must be non-empty.")
+    _validate_positive_sigmas(w0_sigma, wa_sigma)
+    numeric_fields = {
+        "w0_central": w0_central,
+        "w0_sigma": w0_sigma,
+        "wa_central": wa_central,
+        "wa_sigma": wa_sigma,
+    }
+    for name, value in numeric_fields.items():
+        if not math.isfinite(value):
+            raise ValueError(f"{name} must be finite, got {value!r}")
+    # Broad ingest guardrails for physical plausibility / typo resistance:
+    #   w0 is expected near O(1) around -1 and wa in an O(1) dynamical range,
+    #   so we keep a conservative superset envelope for CPL-like posteriors
+    #   used in DESI/Planck-style dark-energy fits.
+    # These are not hard cosmology priors, only strict-ingest safety bounds.
+    if not (-3.0 <= w0_central <= 1.0):
+        raise ValueError("w0_central outside physics-safe ingest bounds [-3, 1].")
+    if not (-5.0 <= wa_central <= 5.0):
+        raise ValueError("wa_central outside physics-safe ingest bounds [-5, 5].")
+    if not (0.0 < w0_sigma <= 2.0):
+        raise ValueError("w0_sigma outside physics-safe ingest bounds (0, 2].")
+    if not (0.0 < wa_sigma <= 2.0):
+        raise ValueError("wa_sigma outside physics-safe ingest bounds (0, 2].")
+    if not reference:
+        raise ValueError("reference must be non-empty.")
+    if not datasets:
+        raise ValueError("datasets must be non-empty.")
+
+    return {
+        "release_name": release_name,
+        "year": year,
+        "w0_central": w0_central,
+        "w0_sigma": w0_sigma,
+        "wa_central": wa_central,
+        "wa_sigma": wa_sigma,
+        "reference": reference,
+        "datasets": datasets,
+    }
+
+
+def strict_release_ingest(payload: Dict) -> Dict:
+    """Strict release-ingest entrypoint for DESI Year-3 readiness."""
+    valid = validate_release_payload(payload)
+    analysis = update_with_new_data(
+        release_name=valid["release_name"],
+        year=valid["year"],
+        w0_central=valid["w0_central"],
+        w0_sigma=valid["w0_sigma"],
+        wa_central=valid["wa_central"],
+        wa_sigma=valid["wa_sigma"],
+        reference=valid["reference"],
+        datasets=valid["datasets"],
+    )
+
+    return {
+        "pipeline": "DESI_Y3_STRICT_INGEST",
+        "validated_payload": valid,
+        "normalization": "alias-aware",
+        "analysis": analysis,
+        "route": analysis["routing"]["route"],
+        "integration_targets": list(MONITOR_INTEGRATION_TARGETS),
+        "ready_for_release_day": True,
+    }
+
+
+def desi_year3_mock_drill() -> Dict[str, object]:
+    """Run a release-day mock drill matrix across PASS/TENSION/FALSIFIED lanes."""
+    scenarios = [
+        {"name": "pass_centered", "wa_central": -0.05, "wa_sigma": 0.20},
+        {"name": "pass_broad_sigma", "wa_central": -0.15, "wa_sigma": 0.40},
+        {"name": "tension_2sigma", "wa_central": -0.30, "wa_sigma": 0.15},
+        {"name": "tension_2p5sigma", "wa_central": -0.50, "wa_sigma": 0.20},
+        {"name": "falsified_3sigma", "wa_central": -0.60, "wa_sigma": 0.20},
+        {"name": "falsified_4sigma", "wa_central": -0.80, "wa_sigma": 0.20},
+    ]
+    packet_rows = []
+    route_counts = {"PASS": 0, "TENSION": 0, "FALSIFIED": 0}
+
+    for i, s in enumerate(scenarios):
+        payload = {
+            "release_name": f"DESI Year 3 Mock {i + 1}",
+            "year": 2026,
+            "w0_central": -0.84,
+            "w0_sigma": 0.06,
+            "wa_central": s["wa_central"],
+            "wa_sigma": s["wa_sigma"],
+            "reference": "DESI mock-drill synthetic payload",
+            "datasets": "BAO + CMB + SNe Ia (synthetic)",
+        }
+        packet = strict_release_ingest(payload)
+        route = str(packet["route"])
+        route_counts[route] += 1
+        packet_rows.append(
+            {
+                "scenario": s["name"],
+                "wa_central": s["wa_central"],
+                "wa_sigma": s["wa_sigma"],
+                "route": route,
+                "wa_tension_sigma": packet["analysis"]["um_tension"]["tension_wa_sigma"],
+            }
+        )
+
+    return {
+        "pipeline": "DESI_Y3_MOCK_DRILL",
+        "total_scenarios": len(scenarios),
+        "route_counts": route_counts,
+        "all_routes_covered": all(route_counts[r] > 0 for r in ("PASS", "TENSION", "FALSIFIED")),
+        "scenarios": packet_rows,
+        "integration_targets": list(MONITOR_INTEGRATION_TARGETS),
+        "status": "READY_FOR_RELEASE_DAY_DRILL_COMPLETE",
+    }
+
+
+def release_day_decision_packet(payload: Dict) -> Dict[str, object]:
+    """Build a strict, publish-ready decision packet for a real DESI release day."""
+    ingest = strict_release_ingest(payload)
+    analysis = ingest["analysis"]
+    route = str(ingest["route"])
+    route_to_severity = {
+        "PASS": "LOW",
+        "TENSION": "ELEVATED",
+        "FALSIFIED": "CRITICAL",
+    }
+    return {
+        "pipeline": "DESI_Y3_RELEASE_DAY_DECISION_PACKET",
+        "release": analysis["release"],
+        "year": analysis["year"],
+        "route": route,
+        "severity": route_to_severity[route],
+        "wa_tension_sigma": analysis["um_tension"]["tension_wa_sigma"],
+        "w0_tension_sigma": analysis["um_tension"]["tension_w0_sigma"],
+        "integration_targets": list(MONITOR_INTEGRATION_TARGETS),
+        "required_same_day_sync": True,
+        "ready_for_publication": True,
+        "analysis": analysis,
     }
 
 
@@ -375,8 +573,8 @@ def monitoring_report() -> Dict:
             ),
         },
         "update_instructions": (
-            "When DESI Year 3 results are available, call:\n"
-            "  update_with_new_data('DESI Year 3', 2026, w0_obs, w0_err, wa_obs, wa_err, ref, datasets)"
+            "When DESI Year 3 results are available, call strict_release_ingest(payload) "
+            "with required fields from REQUIRED_RELEASE_FIELDS."
         ),
     }
 
@@ -391,7 +589,18 @@ def desi_year3_placeholder() -> Dict:
     return {
         "release": "DESI Year 3",
         "year": 2026,
-        "status": "PENDING — results not yet published",
+        "status": "READY_FOR_STRICT_INGEST",
+        "required_fields": list(REQUIRED_RELEASE_FIELDS),
+        "example_payload": {
+            "release_name": "DESI Year 3",
+            "year": 2026,
+            "w0_central": -0.84,
+            "w0_sigma": 0.06,
+            "wa_central": -0.40,
+            "wa_sigma": 0.20,
+            "reference": "DESI Collaboration (2026), preprint",
+            "datasets": "BAO Year 3 + CMB + SNe Ia",
+        },
         "expected_datasets": "BAO Year 3 + CMB (ACT DR6 / Planck PR4) + DESY5 SNe",
         "expected_improvement": "~2× improvement in wₐ precision (σ_wₐ ≈ 0.15–0.20)",
         "um_falsification_threshold": (
@@ -399,8 +608,8 @@ def desi_year3_placeholder() -> Dict:
             "requires new geometric sector (quintessence or bulk field)."
         ),
         "action_on_release": (
-            "Update DESI_DR3 dict and call update_with_new_data() to refresh "
-            "the tension analysis automatically."
+            "Validate payload with validate_release_payload() and ingest via "
+            "strict_release_ingest() to route and publish integration targets."
         ),
         "integration_targets": list(MONITOR_INTEGRATION_TARGETS),
     }

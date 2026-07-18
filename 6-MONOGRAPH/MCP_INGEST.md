@@ -11,13 +11,13 @@
 | Field | Value |
 |-------|-------|
 | Name | Unitary Manifold |
-| Version | 10.4 — Near Closure Edition |
+| Version | 10.52 — CKM/PMNS closure extension + EW precision cluster + ledger sync |
 | Lead Author | ThomasCory Walker-Pearson (AxiomZero Technologies) |
 | Affiliation | AxiomZero Technologies (DBA, est. March 26, 2026) / Independent Researcher, Pacific Northwest, USA |
 | Contributors | GitHub Copilot (code architecture, test suites, document engineering, synthesis) · Google Gemini · OpenAI · Microsoft Copilot (synthesis & verification) |
 | GitHub | `https://github.com/wuzbak/Unitary-Manifold-` |
 | Pages | `https://wuzbak.github.io/Unitary-Manifold-/` |
-| License | Defensive Public Commons v1.0 (theory/content) · AGPL-3.0 (software) · see [`LEGAL.md`](LEGAL.md) |
+| License | Defensive Public Commons v1.0 (theory/content) · AGPL-3.0 (software) · see [`LEGAL.md`](../LEGAL.md) |
 | Language | Python 3.12, LaTeX |
 | Dependencies | numpy ≥ 1.24, scipy ≥ 1.11 |
 
@@ -34,7 +34,7 @@ not a statistical postulate.
 
 > *Claims are internally closed within the Unitary Manifold framework and validated by numerical tests included in this repository.*
 
-**Self-completion status (v10.4):** All six completion requirements are solved internally, plus 107 additional pillars (102–208 + Ω₀: Grand Expansion + Grand Synthesis Arc + SM Parameter Closure Arc + Gap Closure Arcs I–II + Red-Team Response Arc + Peer Review Arc + Near Closure arc) closed. REPOSITORY COMPLETE (v10.4 — 208 pillars + Ω₀ Holon Zero + sub-pillars). ~23,524 tests. TOE score: 42% (11/26). SM 26-parameter ledger: **11 DERIVED** (<5% error, including Braid-Lock PMNS + Higgs VEV geometric), **9 PARAMETERIZED** (per-species c_L fitted), **3 CONSTRAINED** (5–25%), **3 GEOMETRIC_ESTIMATE**. Primary falsifier: LiteBIRD (~2032) β ∈ {0.273°, 0.331°}. Architecture Limit: cosmological constant 58-order gap formally bounded as outside RS1 domain.
+**Canonical status (v10.52):** Pillar set is closed under canonical governance, with active monitoring modules for incoming data releases. ToE score remains **27.8/28.0 (99.3%)** on the legacy denominator per `docs/TOE_SCORE_AUDIT.md`, while P29–P33 EW precision extension rows are now tracked in `docs/CLAIM_MASTER_BOARD.md`. Primary falsifier remains LiteBIRD birefringence with admissible window [0.22°, 0.38°] and explicit excluded gap [0.29°, 0.31°]. For canonical truth-sync use `docs/CLAIM_MASTER_BOARD.md`, `docs/TRUTH_LAYER.md`, and `docs/GATEKEEPER_SUMMARY.md`.
 
 | Requirement | Status | Identity |
 |---|---|---|
@@ -82,7 +82,15 @@ such that `UΨ* = Ψ*`.
 
 ---
 
-## 3 · File Map (all tracked files)
+## 3 · File Map (canonical entry points)
+
+> Canonical first reads for agents:
+> - `6-MONOGRAPH/MCP_INGEST.md` (this file)
+> - `4-IMPLICATIONS/WHAT_THIS_MEANS.md`
+> - `9-INFRASTRUCTURE/llms.txt`
+> - `docs/CLAIM_MASTER_BOARD.md`
+> - `docs/TRUTH_LAYER.md`
+> - `docs/GATEKEEPER_SUMMARY.md`
 
 ```
 /
@@ -458,7 +466,7 @@ To register this project in the official MCP community registry:
 | **OpenAPI / JSON-LD schema** | Embed `schema.org/ScholarlyArticle` metadata in Pages HTML for structured AI crawling |
 | **GitHub Topic tags** | Add topics: `mcp`, `model-context-protocol`, `physics`, `kaluza-klein`, `ai-ready` |
 | **Notebook demos** | Jupyter notebooks showing full pipeline runs; renderable on GitHub + nbviewer |
-| **Test suite** | `pytest` unit tests — **~21,055 passed · 329 skipped · 11 slow-deselected · 0 failures** (tests/ + recycling/ + 5-GOVERNANCE/Unitary Pentad/ + omega/). **~21,055** — all 182 pillars + Ω₀ + sub-pillars passing. |
+| **Test suite** | `pytest` unit tests — **32 857 passed · 393 skipped · 12 deselected · 0 failed** (tests/ + recycling/ + 5-GOVERNANCE/Unitary Pentad/). |
 | **Pre-commit hooks** | `black` + `ruff` auto-formatting so code is always clean for AI ingest |
 | **AGENTS.md** | Declare AI agent access policies and preferred ingest paths |
 

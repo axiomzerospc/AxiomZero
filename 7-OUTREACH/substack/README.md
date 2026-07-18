@@ -7,7 +7,7 @@
 
 > ⚠️ **Historical snapshot notice:** Test counts, pillar counts, and version numbers mentioned
 > within individual post drafts reflect the state of the repository **at the time of writing**.
-> The current verified totals are: **23,524 tests passing · 329 skipped · 0 failures · 208 pillars (v10.4)**.
+> The current verified totals are: **28,560 tests passing · 329 skipped · 11 deselected · 0 failures · 208 pillars (v10.44)**.
 > Individual posts have not been retroactively updated to preserve their historical authenticity.
 
 ## Directory Structure
@@ -16,8 +16,8 @@ This directory is organized into two subdirectories:
 
 ```
 substack/
-├── posts/      ← All post-*.md and epilog-*.md article drafts (Posts 00–128+)
-├── books/      ← All book-*.md full-length book drafts (11 books)
+├── posts/      ← All post-*.md and epilog-*.md article drafts (Posts 00–151+)
+├── books/      ← All book-*.md full-length book drafts (17 books)
 └── README.md   ← This file
 ```
 
@@ -345,28 +345,35 @@ Pillar 25 Extension — 80+ new passing tests (141 total in `tests/test_genetics
 
 ---
 
-## Books — Omega Edition Expanded (v3.0)
+## Books — Omega Edition Expanded (v11.0)
 
-Four full-length investigative books + a 6-part Substack series. All cross-referenced to the numbered posts above.
+Sixteen full-length books + a 6-part Substack series. All cross-referenced to the numbered posts above.
 
 | File | Type | Topic |
 |------|------|-------|
-| `book-broken-scale-omega.md` | **Book 1** | The Broken Scale — Criminal Justice, Governance, the Investigative Imperative (~138 KB, 12 parts) |
-| `book-climate-reckoning-omega.md` | **Book 2** | The Climate Reckoning — Fossil Fuel Accountability, Environmental Justice (~141 KB) |
-| `book-prediction-markets-omega.md` | **Book 3** | The Prediction Market Reckoning — Polymarket, Kalshi, Democratic Integrity (~162 KB) |
-| `book-axiom-journalism-omega.md` | **Book 4 Archive** | Axiom Journalism AI — Complete source archive (393 KB — use series below for Substack) |
-| `book-axiom-journalism-series-01-philosophy.md` | **Series 4/1** | The AxiomZero Method: Why Investigative Journalism Needs a Framework |
-| `book-axiom-journalism-series-02-system.md` | **Series 4/2** | AXIOM: The Investigative AI That Researches So You Can Judge |
-| `book-axiom-journalism-series-03-documents.md` | **Series 4/3** | The Document Hunters: FOIA, Public Records, and the Systematic Investigation |
-| `book-axiom-journalism-series-04-verification.md` | **Series 4/4** | The Hallucination Problem: LLMs, Verification, and the Non-Negotiable Human |
-| `book-axiom-journalism-series-05-oracle.md` | **Series 4/5** | The DelPHI Oracle: Probability, Pattern, and Structured Uncertainty |
-| `book-axiom-journalism-series-06-omega.md` | **Series 4/6** | The Fixed Point of Truth: Axiom Journalism and the Omega Synthesis |
+| `book-broken-scale.md` | **Book 1** | The Broken Scale — Criminal Justice, Governance, the Investigative Imperative (~138 KB, 12 parts) |
+| `book-climate-reckoning.md` | **Book 2** | The Climate Reckoning — Fossil Fuel Accountability, Environmental Justice (~141 KB) |
+| `book-prediction-markets.md` | **Book 3** | The Prediction Market Reckoning — Polymarket, Kalshi, Democratic Integrity (~162 KB) |
+| `External import (index only)` | **Book 4 Archive** | Axiom Journalism AI — Complete source archive + 6-part publication split. Canonical in-repo index: `books/BOOKS_README.md#book-4-the-6-part-substack-series` |
+| `External import — Part 1` | **Series 4/1** | The AxiomZero Method: Why Investigative Journalism Needs a Framework |
+| `External import — Part 2` | **Series 4/2** | AXIOM: The Investigative AI That Researches So You Can Judge |
+| `External import — Part 3` | **Series 4/3** | The Document Hunters: FOIA, Public Records, and the Systematic Investigation |
+| `External import — Part 4` | **Series 4/4** | The Hallucination Problem: LLMs, Verification, and the Non-Negotiable Human |
+| `External import — Part 5` | **Series 4/5** | The DelPHI Oracle: Probability, Pattern, and Structured Uncertainty |
+| `External import — Part 6` | **Series 4/6** | The Fixed Point of Truth: Axiom Journalism and the Omega Synthesis |
 | `book-systems-engineering-omega.md` | **Book 5** | The Engineer's Manifold — From Garage to Orbit: Systems Engineering for All Levels (~87 KB) |
 | `book-version-omega.md` | **Book 6** | The Unitary Manifold: Version Omega — Complete 18-Chapter Rewrite of the v9a Monograph (~91 KB) |
 | `book-learning-crisis-omega.md` | **Book 7** | The Learning Crisis — What's Broken in Education and What the Evidence Says (~117 KB) |
 | `book-curriculum-vol1-preK-5.md` | **Book 8** | K-12 Curriculum Guide Vol. 1: PreK–5 — Foundations for a Lifetime of Learning (~90 KB) |
 | `book-curriculum-vol2-6-8.md` | **Book 9** | K-12 Curriculum Guide Vol. 2: Grades 6–8 — The Middle School Years (~68 KB) |
 | `book-curriculum-vol3-9-12-beyond.md` | **Book 10** | K-12 Curriculum Guide Vol. 3: Grades 9–12 and Beyond — High School to the Research Frontier (~56 KB) |
+| `book-signal-and-noise.md` | **Book 11** | The Signal and the Noise — Politics, Media, and the Battle for American Reality (~89 KB) |
+| `book-air-traffic-control-omega.md` | **Book 12** | Cleared for Approach — But Not for Landing — Air Traffic Control deep-dive and reform roadmap (~94 KB) |
+| `book-theory-of-everything-and-everyone.md` | **Book 13** | The Theory of Everything and Everyone — repository orientation and claim-boundary guide (~14 KB) |
+| `book-taurid-density-risk-2030s.md` | **Book 14** | Taurid Density Window (2030s) — evidence-first risk and preparedness brief (~13 KB) |
+| `book-falsification-decade.md` | **Book 15** | The Falsification Decade — how to read, test, and pressure the framework before the sky decides (~12 KB) |
+| `book-honest-machine.md` | **Book 16** | The Honest Machine — human-AI co-emergence, judgment, and governance-first research (~13 KB) |
+| `book-pentad-deployment-guide.md` | **Book 17** | The Pentad Deployment Guide — setup, operations, integrations, and deployment criteria for the Unitary Pentad (~15 KB) |
 
 **Cross-references to numbered posts:**
 
@@ -437,3 +444,60 @@ Model parameter closure that followed.
 *Draft writing and document engineering: GitHub Copilot (AI).*
 
 **208 pillars. 23,524 tests. 0 failures. The sky will decide the rest.**
+
+---
+
+## Posts 146+: New Ordered Series Convention (v10.42+)
+
+To avoid collisions from legacy duplicate index numbers and to preserve both
+chronological and thematic ordering, new posts from 146 onward use this filename
+pattern:
+
+`post-<global>-s<series>e<episode>-<slug>.md`
+
+Where:
+
+- `<global>` = 3-digit canonical global post number (e.g., `146`, `147`, `148`)
+- `<series>` = 2-digit series number (`01`, `02`, ...)
+- `<episode>` = 3-digit episode number inside that series (`001`, `002`, ...)
+- `<slug>` = lowercase hyphenated title key
+
+Examples:
+
+- `post-146-s01e001-conclusions-ledger-and-falsification-roadmap.md`
+- `post-149-s01e002-the-falsification-decade-begins.md`
+- `post-160-s02e001-...`
+
+### Current entries under the new convention
+
+Posts 147 and 148 retain legacy filenames from the transition window. Posts 149 onward resume the explicit `SxxExxx` filename pattern.
+
+| File | Post | Topic |
+|------|------|-------|
+| `post-146-s01e001-conclusions-ledger-and-falsification-roadmap.md` | Post 146 · S01E001 | "The Conclusions Ledger — What We Conclude, Why We Conclude It, and What Could Still Break It" |
+| `post-147-pillar206-cosmological-constant.md` | Post 147 | "64 Orders Down, 58 to Go: What the Unitary Manifold Actually Does to the Cosmological Constant" |
+| `post-148-pillar207-dam-lattice-audit.md` | Post 148 | "The Leech Lattice Audit: Why K_CS = 74 Is Not a Dressed Constant" |
+| `post-149-s01e002-the-falsification-decade-begins.md` | Post 149 · S01E002 | "The Falsification Decade Begins" |
+| `post-150-s01e003-before-litebird-the-lab-lane.md` | Post 150 · S01E003 | "Before LiteBIRD: The Lab Lane That Can Hurt Us Now" |
+| `post-151-s01e004-the-honest-machine.md` | Post 151 · S01E004 | "The Honest Machine" |
+| `post-152-s01e005-pillar218-quantum-control.md` | Post 152 · S01E005 | "Quantum Control Without Hype: What Pillar 218 Actually Adds" |
+| `post-153-s01e006-pillar219-interstellar-travel.md` | Post 153 · S01E006 | "Interstellar Travel and the Honesty Test: What Pillar 219 Says Clearly" |
+| `post-154-s01e007-pillar220-energy-manifold.md` | Post 154 · S01E007 | "Energy as φ-Debt: How Pillar 220 Reframes the Transition Problem" |
+| `post-155-s01e008-pillar226-dimensional-understanding.md` | Post 155 · S01E008 | "The Dimensional Ladder (1D → 11D): Why Pillar 226 Is a Scaffold, Not Score Inflation" |
+| `post-156-s01e009-twelve-quantum-bottlenecks-um-answers.md` | Post 156 · S01E009 | "Twelve Quantum Computing Bottlenecks — Calculated, Not Estimated" |
+| `post-157-s01e010-pillar227-ai-robotics-bottlenecks-2026.md` | Post 157 · S01E010 | "From Demo Culture to Deployment Math: Pillar 227 on AI + Robotics Bottlenecks (2026)" |
+| `post-158-s01e011-twelve-cancer-bottlenecks-calculated.md` | Post 158 · S01E011 | "Twelve Cancer Bottlenecks — Calculated, Not Estimated" |
+| `post-159-s01e012-pillar229-ai-robotics-solutions.md` | Post 159 · S01E012 | "From Bottlenecks to Build Plans: Pillar 229 AI + Robotics Solutions" |
+| `post-160-s01e013-pillar230-cancer-solutions.md` | Post 160 · S01E013 | "Cancer Bottlenecks, Calculated and Solved: Pillar 230" |
+| `post-161-s01e014-pillar232-universal-cancer-control-framework.md` | Post 161 · S01E014 | "One Cure Is Unlikely. A Universal Method Is Plausible: Pillar 232" |
+| `post-162-s01e015-quantum-safe-crypto-transition.md` | Post 162 · S01E015 | "From Vulnerability to Viability: Quantum-Safe Migration as an Engineering Transition" |
+| `post-163-s01e016-pillar235-solar-physics-open-questions.md` | Post 163 · S01E016 | "The Sun's 12 Biggest Open Questions: A Rigorous, Falsifiable Pillar 235" |
+| `post-164-s01e017-pillar236-critique-hardening-ledger.md` | Post 164 · S01E017 | "Pillar 236: Critique-Hardening Ledger" |
+| `post-165-s01e018-pillar237-civilizational-resilience-os.md` | Post 165 · S01E018 | "Pillar 237: Civilizational Resilience OS" |
+| `post-166-s01e019-pillar238-global-disease-forecast-response-fabric.md` | Post 166 · S01E019 | "Pillar 238: Global Disease Forecast & Response Fabric" |
+| `post-167-s01e020-pillar239-autonomous-infrastructure-stability-engine.md` | Post 167 · S01E020 | "Pillar 239: Autonomous Infrastructure Stability Engine" |
+| `post-168-s01e021-pillar240-precision-agriculture-food-security-command.md` | Post 168 · S01E021 | "Pillar 240: Precision Agriculture & Food Security Command" |
+| `post-169-s01e022-pillar241-planetary-early-warning-response-grid.md` | Post 169 · S01E022 | "Pillar 241: Planetary Early-Warning & Response Grid" |
+| `post-170-s01e023-pillar242-planetary-coherence-cascade-resilience-engine.md` | Post 170 · S01E023 | "Pillar 242: Planetary Coherence Cascade Resilience Engine" |
+| `post-171-s01e024-pillar243-unified-scientific-interoperability-validation-fabric.md` | Post 171 · S01E024 | "Pillar 243: Interoperability Without Pretending Everything Is the Same" |
+| `post-172-s01e025-pillar243-usivf-live-validation-run.md` | Post 172 · S01E025 | "We Ran the Numbers: A Live Validation Report Using Pillar 243 (USIVF)" |

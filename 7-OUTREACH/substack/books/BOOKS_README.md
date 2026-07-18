@@ -2,20 +2,20 @@
 
 **Commissioned by:** AxiomZero · **Synthesized with:** GitHub Copilot
 **Framework:** The Unitary Manifold v9.29 (public domain · always free)
-**Version:** 8.0 — Critical Infrastructure Edition — May 2026
+**Version:** 12.0 — Deployment & Operations Edition — May 2026
 
 ---
 
-This folder contains the **Omega Edition (v6.0)** of ten full-length books authored under the
+This folder contains the **Omega Edition (v6.0–v12.0)** of seventeen full-length books authored under the
 AxiomZero / Unitary Manifold framework, plus the **Axiom Journalism AI 6-Part Series**
-that replaces the original single-post format of the oversized Book 4. Each book is
+that serves as the publication split for Book 4. Each book is
 Substack-publication-ready Markdown, integrated with the framework's φ-entropy vocabulary,
 FTUM fixed-point analysis, and the falsifiable Kaluza-Klein predictions of the Unitary
 Manifold v9.27.
 
 Books 1–4 were originally published at version 1.0 in the companion repository
 [wuzbak/Books](https://github.com/wuzbak/Books). The Omega Editions here are updated,
-expanded, and cross-referenced with the full physics framework. Books 5–10 are original
+expanded, and cross-referenced with the full physics framework. Books 5–17 are original
 to this repository.
 
 **v3.0 Expansion (April 2026):**
@@ -46,11 +46,29 @@ to this repository.
 - Covers: radar systems, communications, navigation, weather, automation (STARS/ERAM/TBFM), the staffing crisis, major incidents (DCA 2025, EWR 2025, NOTAM 2023), international models (Nav Canada, NATS, SESAR), AI/automation future, remote towers, TBO, UAM/eVTOL, cybersecurity, full 25-year roadmap
 - Framework connections: φ-collapse (capacity), B_μ divergence (queue pressure), G_AB degradation (connectivity failures), FTUM fixed-point analysis of NAS stability
 
+**v9.0 — Repository Orientation Edition (May 2026):**
+- Book 13: *The Theory of Everything and Everyone* — what this repository is, does, and teaches
+- Focus: epistemic boundaries, falsifiability, honest limitations, co-emergence roles, and responsible reading order
+- Framework connections: `FALLIBILITY.md`, `SEPARATION.md`, `5-GOVERNANCE/co-emergence/`, `5-GOVERNANCE/Unitary Pentad/`, `omega/`, `holon-zero/`
+
+**v10.0 — Taurid Risk Brief Edition (May 2026):**
+- Book 14: *Taurid Density Window (2030s)* — evidence-first hazard framing, uncertainty accounting, and preparedness triggers
+- Focus: consequence planning without deterministic overclaiming
+
+**v11.0 — Integrity & Co-Emergence Edition (May 2026):**
+- Book 15: *The Falsification Decade* — how to read, test, and pressure the framework before the primary sky instruments report
+- Book 16: *The Honest Machine* — human-AI co-emergence, scientific judgment, and governance-first research practice
+- Focus: public epistemics, claim-boundary discipline, and responsible collaboration under AI acceleration
+
+**v12.0 — Deployment & Operations Edition (May 2026):**
+- Book 17: *The Pentad Deployment Guide* — what the Unitary Pentad is, how to set it up, how to operate it, and where it can integrate
+- Focus: setup discipline, operator guidance, integration strategy, and immediate deployment criteria
+
 ---
 
 ## The Four Books (v3.0 — Omega Expanded)
 
-### 1. [The Broken Scale — Omega Edition](book-broken-scale-omega.md)
+### 1. [The Broken Scale — Omega Edition](book-broken-scale.md)
 **Criminal Justice, Governance, and the Investigative Imperative**
 
 | Property | Value |
@@ -77,7 +95,7 @@ international accountability comparison.
 
 ---
 
-### 2. [The Climate Reckoning — Omega Edition](book-climate-reckoning-omega.md)
+### 2. [The Climate Reckoning — Omega Edition](book-climate-reckoning.md)
 **Fossil Fuel Accountability, Environmental Justice, and the Fight for a Livable World**
 
 | Property | Value |
@@ -105,7 +123,7 @@ Loss and Damage Fund — now expanded with the full carbon market accountability
 
 ---
 
-### 3. [The Prediction Market Reckoning — Omega Edition](book-prediction-markets-omega.md)
+### 3. [The Prediction Market Reckoning — Omega Edition](book-prediction-markets.md)
 **Polymarket, Kalshi, and the Fight for Democratic Integrity**
 
 | Property | Value |
@@ -132,7 +150,7 @@ regulatory comparison.
 
 ---
 
-### 4. [Axiom Journalism AI — Omega Edition](book-axiom-journalism-omega.md)
+### 4. Axiom Journalism AI — Omega Edition *(external import series)*
 **The AxiomZero Framework for Investigative Reporting in the Age of AI**
 
 | Property | Value |
@@ -145,13 +163,15 @@ regulatory comparison.
 
 **Note:** At 393KB, this book is too large for a single Substack post. The complete source
 is preserved here for archival purposes. For publication, use the **6-Part Series** below.
+This series was produced externally and imported into outreach workflow; this section is the
+canonical in-repo reference index so context and publication order are preserved.
 
 ---
 
 ## Book 4: The 6-Part Substack Series
 
 ### Axiom Journalism AI — Part 1
-**[The AxiomZero Method: Why Investigative Journalism Needs a Framework](book-axiom-journalism-series-01-philosophy.md)**
+**[The AxiomZero Method: Why Investigative Journalism Needs a Framework](#book-4-the-6-part-substack-series)**
 
 Philosophy, core principles, the 7 operational rules of the AXIOM framework, information
 conservation as the journalist's foundation, HILS applied to editorial judgment.
@@ -159,7 +179,7 @@ conservation as the journalist's foundation, HILS applied to editorial judgment.
 ---
 
 ### Axiom Journalism AI — Part 2
-**[AXIOM: The Investigative AI That Researches So You Can Judge](book-axiom-journalism-series-02-system.md)**
+**[AXIOM: The Investigative AI That Researches So You Can Judge](#book-4-the-6-part-substack-series)**
 
 The 5-agent architecture (researcher, fact_checker, legal_auditor, editor, orchestrator),
 the investigation pipeline, the confidence scoring system, what an AXIOM brief looks like,
@@ -168,7 +188,7 @@ why editorial judgment remains human.
 ---
 
 ### Axiom Journalism AI — Part 3
-**[The Document Hunters: FOIA, Public Records, and the Systematic Investigation](book-axiom-journalism-series-03-documents.md)**
+**[The Document Hunters: FOIA, Public Records, and the Systematic Investigation](#book-4-the-6-part-substack-series)**
 
 The investigation template system (15+ templates), the document source hierarchy (GovInfo,
 PACER, SEC EDGAR, OpenSanctions), the watchlist system, source trust scoring, the Diary
@@ -177,7 +197,7 @@ APK integration, what a full investigation workflow looks like.
 ---
 
 ### Axiom Journalism AI — Part 4
-**[The Hallucination Problem: LLMs, Verification, and the Non-Negotiable Human](book-axiom-journalism-series-04-verification.md)**
+**[The Hallucination Problem: LLMs, Verification, and the Non-Negotiable Human](#book-4-the-6-part-substack-series)**
 
 The three journalism failure modes from LLMs, why text detectors don't work, C2PA content
 provenance, metadata forensics, what to use LLMs for vs. never, the HILS verification
@@ -186,7 +206,7 @@ protocol, the AxiomZero gate, why human judgment is structural not optional.
 ---
 
 ### Axiom Journalism AI — Part 5
-**[The DelPHI Oracle: Probability, Pattern, and Structured Uncertainty](book-axiom-journalism-series-05-oracle.md)**
+**[The DelPHI Oracle: Probability, Pattern, and Structured Uncertainty](#book-4-the-6-part-substack-series)**
 
 What DelPHI Oracle is, the honest framing (structured uncertainty tool, not prediction),
 why divination and prediction markets share architecture, I Ching as structured forecasting,
@@ -196,7 +216,7 @@ HILS in divination, who this is for.
 ---
 
 ### Axiom Journalism AI — Part 6
-**[The Fixed Point of Truth: Axiom Journalism and the Omega Synthesis](book-axiom-journalism-series-06-omega.md)**
+**[The Fixed Point of Truth: Axiom Journalism and the Omega Synthesis](#book-4-the-6-part-substack-series)**
 
 Co-emergence applied to journalism, information conservation as the journalist's physics,
 the Omega Synthesis implications for information systems, AxiomZero as a HILS instance,
@@ -397,6 +417,81 @@ The definitive expert treatment of U.S. air traffic control — how it works, wh
 
 ---
 
+### 13. [The Theory of Everything and Everyone](book-theory-of-everything-and-everyone.md)
+**What This Repository Is, Does, and Teaches**
+
+| Property | Value |
+|---|---|
+| Size | ~14 KB |
+| Audience | General readers, skeptical reviewers, collaborators, and AI systems |
+| Parts | Five parts + orientation guide + plain conclusions |
+| Framework connection | Claim hygiene (`DERIVED/FITTED/OPEN`), epistemic boundary (`SEPARATION.md`), honest limits (`FALLIBILITY.md`), co-emergence role partition, Pentad/omega/holon synthesis context |
+| Companion references | `README.md` · `FALLIBILITY.md` · `1-THEORY/DERIVATION_STATUS.md` · `3-FALSIFICATION/` · `5-GOVERNANCE/co-emergence/GENESIS.md` |
+
+A public-facing orientation volume for the full repository: what is core physics, what is framework application, what the tests show (and do not show), where the main falsifiers live, and how to read the project without over-claiming. Written to be meticulous, direct, and useful to both supporters and skeptics.
+
+---
+
+### 14. [Taurid Density Window (2030s)](book-taurid-density-risk-2030s.md)
+**An Evidence-First Risk and Preparedness Brief for Global Systems, Washington State, and Southern California**
+
+| Property | Value |
+|---|---|
+| Size | ~13 KB |
+| Audience | General readers, emergency planners, policy teams, and risk analysts |
+| Parts | Global consequences + WA and Southern California regional sections + operational triggers |
+| Framework connection | Falsifier-first discipline, uncertainty accounting, consequence planning under low-probability/high-consequence conditions |
+| Companion references | `3-FALSIFICATION/` · `tests/test_falsification_calendar.py` · `tests/test_prediction_registry.py` |
+
+A practical deep-dive on Taurid-density risk framing for the 2030s: what is known, what is unknown, how to separate plausible enhancement windows from deterministic claims, and what preparedness should look like at global and regional scales.
+
+---
+
+### 15. [The Falsification Decade](book-falsification-decade.md)
+**How to Read, Test, and Break the Unitary Manifold Before the Sky Decides**
+
+| Property | Value |
+|---|---|
+| Size | ~12 KB |
+| Audience | General readers, skeptical scientists, reviewers, and instrument-minded collaborators |
+| Parts | Eight parts + practical reading path |
+| Framework connection | `FALLIBILITY.md`, `SEPARATION.md`, `3-FALSIFICATION/`, AxiomZero-style purity culture, architecture-limit honesty |
+| Companion references | `FALLIBILITY.md` · `SEPARATION.md` · `3-FALSIFICATION/LAB_LITEBIRD_SUBSTITUTE_PROTOCOL.md` · `post-146-s01e001-conclusions-ledger-and-falsification-roadmap.md` |
+
+A falsification-first public volume on how to read the repository without hype: what counts as a real external test, how to distinguish physics claims from bridges and applications, why architecture limits matter, and why the next decade should be governed by pressure from sky, lab, and audit rather than by rhetoric.
+
+---
+
+### 16. [The Honest Machine](book-honest-machine.md)
+**Human-AI Co-Emergence, Scientific Judgment, and the Future of Responsible Research**
+
+| Property | Value |
+|---|---|
+| Size | ~13 KB |
+| Audience | General readers, AI researchers, science-of-science readers, and collaborators |
+| Parts | Eight parts + code-of-conduct section |
+| Framework connection | `5-GOVERNANCE/co-emergence/`, explicit role partition, claim-boundary governance, failure-mode discipline |
+| Companion references | `5-GOVERNANCE/co-emergence/GENESIS.md` · `5-GOVERNANCE/co-emergence/FRAMEWORK.md` · `SEPARATION.md` · `post-151-s01e004-the-honest-machine.md` |
+
+A public-facing co-emergence book on what human-led, AI-accelerated research looks like when judgment, responsibility, and governance remain explicit. It focuses on role partition, anti-overclaim discipline, failure modes of AI-assisted science, and why honesty in this context is a systems property rather than a tone.
+
+---
+
+### 17. [The Pentad Deployment Guide](book-pentad-deployment-guide.md)
+**What It Is, How to Set It Up, How to Operate It, and Where It Fits**
+
+| Property | Value |
+|---|---|
+| Size | ~15 KB |
+| Audience | Operators, integrators, governance teams, educators, and deployment-minded readers |
+| Parts | Three parts + deployment conclusion |
+| Framework connection | `5-GOVERNANCE/Unitary Pentad/README.md`, `DIY_PROTOTYPE_GUIDE.md`, `IMPLICATIONS.md`, `STABILITY_ANALYSIS.md`, `UOS/`, `omega/`, `holon_zero/` |
+| Companion references | `5-GOVERNANCE/Unitary Pentad/pentad_pilot.py` · `5-GOVERNANCE/Unitary Pentad/DIY_PROTOTYPE_GUIDE.md` · `5-GOVERNANCE/Unitary Pentad/unitary_pentad.py` |
+
+A deployment-facing outreach volume for the Unitary Pentad: what the system is, what it is not, how to start with the software pilot, how to operate it safely, where it fits operationally, and what the tradeoffs are when integrating it into real workflows.
+
+---
+
 **For Substack publication:**
 - Books 1, 2, 3: Self-contained, publication-ready Markdown. Copy directly into Substack.
   The `---` section dividers map naturally to Substack's section break formatting.
@@ -413,6 +508,8 @@ Each book is now cross-referenced from the relevant numbered Substack posts:
 | [post-53-education-implications.md](post-53-education-implications.md) | Axiom Journalism AI Series (Parts 1, 3, 4) + K-12 Curriculum Volumes 7–10 |
 | [post-54-ai-implications.md](post-54-ai-implications.md) | Axiom Journalism AI Series (Parts 1, 2, 4, 6) |
 | [post-24-educational-systems.md](post-24-educational-systems.md) | The Learning Crisis (Book 7) + K-12 Curriculum Volumes 8–10 |
+| [post-149-s01e002-the-falsification-decade-begins.md](post-149-s01e002-the-falsification-decade-begins.md) | The Falsification Decade (Book 15) |
+| [post-151-s01e004-the-honest-machine.md](post-151-s01e004-the-honest-machine.md) | The Honest Machine (Book 16) |
 
 **For cross-referencing the physics:**
 - Justice framework: [post-51-justice-implications.md](post-51-justice-implications.md)
@@ -422,6 +519,8 @@ Each book is now cross-referenced from the relevant numbered Substack posts:
 - Governance: [post-93-governance-is-a-physics-problem.md](post-93-governance-is-a-physics-problem.md)
 - Human-AI collaboration: [post-37-human-ai-collaboration.md](post-37-human-ai-collaboration.md)
 - Philosophy of science: [post-05-honest-gaps.md](post-05-honest-gaps.md)
+- Falsification culture: [post-149-s01e002-the-falsification-decade-begins.md](post-149-s01e002-the-falsification-decade-begins.md)
+- Co-emergence / AI governance: [post-151-s01e004-the-honest-machine.md](post-151-s01e004-the-honest-machine.md)
 
 ---
 
@@ -441,9 +540,14 @@ Each book is now cross-referenced from the relevant numbered Substack posts:
 | 10 | K-12 Curriculum Vol 3 | **Education** | Social commentary | No |
 | 11 | The Signal and the Noise | **Politics & Media** | Social commentary | No |
 | 12 | Cleared for Approach — But Not for Landing | **Critical Infrastructure** | Systems analysis (φ-collapse, B_μ divergence, FTUM) | No |
+| 13 | The Theory of Everything and Everyone | **Repository Orientation** | Framework map with explicit epistemic boundaries | No |
+| 14 | Taurid Density Window (2030s) | **Critical Infrastructure** | Falsifier-aware risk analysis; not a deterministic impact claim | No |
+| 15 | The Falsification Decade | **Scientific Method / Audit** | Falsification-first framework reading; not a new derivation claim | No |
+| 16 | The Honest Machine | **Co-Emergence / AI Governance** | Human-AI research governance and role-partition analysis | No |
 
-**Books 5–12 are AxiomZero-commissioned works, not peer-reviewed physics.**
-Books 7–11 (education, engineering, politics, climate) apply the UM mathematical language
+**Books 5–16 are AxiomZero-commissioned works, not peer-reviewed physics.**
+Books 7–16 (education, engineering, politics, climate, orientation, falsification, and co-emergence)
+apply the UM mathematical language
 as a lens; they are not physics predictions and should not be read as such.
 See [`OUTREACH_CALIBRATION.md`](../OUTREACH_CALIBRATION.md) for the full epistemic map.
 
@@ -462,6 +566,9 @@ See [`OUTREACH_CALIBRATION.md`](../OUTREACH_CALIBRATION.md) for the full epistem
 | 7.0 — SynBio Edition | April 2026 | Pillar 25 extended with `src/genetics/synthetic_biology.py` (10 φ-functions, 63 new tests, 141 total in test_genetics.py); biosecurity HILS governance added to Unitary Pentad (`pentad_scenarios.py`); post-27.a (filed as post-97) added; total tests 15,296 |
 | 7.1 — Politics & Media Edition | May 2026 | Book 11 added: *The Signal and the Noise* — politics and media in America; Parts I–VII; six appendices including source evaluation checklist, political ad guide, representative contact guide, local journalism support guide, reform organizations directory, further reading; ~89KB |
 | 8.0 — Critical Infrastructure Edition | May 2026 | Book 12 added: *Cleared for Approach — But Not for Landing* — complete expert treatment of U.S. air traffic control: hardware (radar, comms, nav, weather), software (STARS, ERAM, TBFM, NextGen), staffing crisis, major incidents (DCA 2025, EWR 2025, NOTAM 2023), international models (Nav Canada, NATS, EUROCONTROL/SESAR, Aireon), future technologies (AI, remote towers, TBO, AAM/eVTOL, cybersecurity, quantum), and a full 25-year implementation roadmap; ~94KB |
+| 9.0 — Repository Orientation Edition | May 2026 | Book 13 added: *The Theory of Everything and Everyone* — a meticulous public-facing synthesis of what this repository is, does, and teaches; includes claim-boundary discipline, falsifier-first reading path, explicit role partition (human direction / AI implementation), and honest status framing |
+| 10.0 — Taurid Risk Brief Edition | May 2026 | Book 14 added: *Taurid Density Window (2030s)* — global consequence analysis, WA and Southern California regional focus, decision triggers, preparedness guidance, and prediction-window test-run appendix |
+| 11.0 — Integrity & Co-Emergence Edition | May 2026 | Books 15–16 added: *The Falsification Decade* — falsification-first public audit and reading path for the next instrument cycle; *The Honest Machine* — a governance-forward account of human-AI co-emergent research, role partition, and responsible scientific collaboration |
 
 ---
 

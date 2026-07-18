@@ -201,11 +201,21 @@ nonabelian_kk_gap_report()
 nonabelian_kk_summary()
     Full derivation summary dict.
 
-Theory, framework, and scientific direction: ThomasCory Walker-Pearson.
 Code architecture, test suites, document engineering, and synthesis:
-GitHub Copilot (AI).
 """
+
+
 from __future__ import annotations
+
+__provenance__ = {
+    "author": "ThomasCory Walker-Pearson",
+    "dba": "AxiomZero Technologies",
+    "github": "@wuzbak",
+    "zenodo_doi": "https://doi.org/10.5281/zenodo.19584531",
+    "license_software": "AGPL-3.0-or-later",
+    "license_theory": "Defensive Public Commons v1.0",
+    "fingerprint": "(5, 7, 74)",  # The braid triad; unique to this framework
+}
 
 import math
 from typing import Any

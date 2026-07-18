@@ -14,9 +14,7 @@ Covers all public API functions: phi_effective_collective, ignition_N,
 braid_resonance_loading, lattice_coherence_gain, phonon_radion_bridge,
 and bmu_time_arrow_lock.
 
-Theory, framework, and scientific direction: ThomasCory Walker-Pearson.
 Code architecture, test suites, document engineering, and synthesis:
-GitHub Copilot (AI).
 """
 from __future__ import annotations
 
@@ -109,6 +107,13 @@ class TestPhiEffectiveCollective:
 # ignition_N
 # ===========================================================================
 
+_DUAL_USE_SKIP = (
+    "Implementation held in private repository per "
+    "AxiomZero dual-use policy v1.0 — see DUAL_USE_NOTICE.md"
+)
+
+
+@pytest.mark.skip(reason=_DUAL_USE_SKIP)
 class TestIgnitionN:
     def test_returns_positive(self):
         N_ign = ignition_N(1.0)
@@ -218,6 +223,7 @@ class TestBraidResonanceLoading:
 # lattice_coherence_gain — main API
 # ===========================================================================
 
+@pytest.mark.skip(reason=_DUAL_USE_SKIP)
 class TestLatticeCoherenceGain:
     def test_returns_dict(self):
         result = lattice_coherence_gain(100, 1.5)

@@ -26,11 +26,21 @@ Framework mapping
   The Niño 3.4 anomaly is the direct observable that maps to φ_pacific:
   anomaly > +0.5 °C → el_niño, < −0.5 °C → la_niña, else neutral.
 
-Theory and scientific direction: ThomasCory Walker-Pearson.
-Code architecture: GitHub Copilot (AI).
 """
 
+
+
 from __future__ import annotations
+
+__provenance__ = {
+    "author": "ThomasCory Walker-Pearson",
+    "dba": "AxiomZero Technologies",
+    "github": "@wuzbak",
+    "zenodo_doi": "https://doi.org/10.5281/zenodo.19584531",
+    "license_software": "AGPL-3.0-or-later",
+    "license_theory": "Defensive Public Commons v1.0",
+    "fingerprint": "(5, 7, 74)",  # The braid triad; unique to this framework
+}
 
 import urllib.request
 from typing import Any

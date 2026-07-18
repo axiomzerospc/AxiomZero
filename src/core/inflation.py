@@ -212,7 +212,19 @@ Typical usage::
     chi2, chi2_dof, n_dof = chi2_planck(ells, Dl)
 """
 
+
+
 from __future__ import annotations
+
+__provenance__ = {
+    "author": "ThomasCory Walker-Pearson",
+    "dba": "AxiomZero Technologies",
+    "github": "@wuzbak",
+    "zenodo_doi": "https://doi.org/10.5281/zenodo.19584531",
+    "license_software": "AGPL-3.0-or-later",
+    "license_theory": "Defensive Public Commons v1.0",
+    "fingerprint": "(5, 7, 74)",  # The braid triad; unique to this framework
+}
 
 import numpy as np
 
@@ -227,6 +239,16 @@ PLANCK_NS_SIGMA   = 0.0042   # 1-σ uncertainty
 # Minami & Komatsu (2020) / Diego-Palazuelos et al. (2022) birefringence hint
 BIREFRINGENCE_TARGET_DEG = 0.35    # rotation angle β  [degrees]
 BIREFRINGENCE_SIGMA_DEG  = 0.14    # 1-σ uncertainty
+
+# ---------------------------------------------------------------------------
+# PRIMARY PREDICTION: β ≈ 0.331° [(5,7) canonical sector]
+# Secondary prediction: β ≈ 0.273° [(5,6) sector]
+# Derived alternatives: 0.290°, 0.351° (loop-corrected / RS1-phase)
+#
+# LiteBIRD precision: σ_β ≈ 0.020° — expected to discriminate between the
+# primary and secondary predictions at >3σ (~2032).
+# The β ∈ [0.22°, 0.38°] admissible window is the primary UM falsifier.
+# ---------------------------------------------------------------------------
 
 # Chern–Simons level required to match the birefringence signal.
 # Derived in cs_level_for_birefringence() using the flat S¹/Z₂ volume factor

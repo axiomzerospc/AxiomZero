@@ -1,0 +1,433 @@
+# Books — Omega Edition Archive
+
+**Commissioned by:** AxiomZero · **Synthesized with:** GitHub Copilot
+**Framework:** The Unitary Manifold v9.27 (public domain · always free)
+**Version:** 7.0 — Politics & Media Edition — May 2026
+
+---
+
+This folder contains the **Omega Edition (v6.0)** of ten full-length books authored under the
+AxiomZero / Unitary Manifold framework, plus the **Axiom Journalism AI 6-Part Series**
+that replaces the original single-post format of the oversized Book 4. Each book is
+Substack-publication-ready Markdown, integrated with the framework's φ-entropy vocabulary,
+FTUM fixed-point analysis, and the falsifiable Kaluza-Klein predictions of the Unitary
+Manifold v9.27.
+
+Books 1–4 were originally published at version 1.0 in the companion repository
+[wuzbak/Books](https://github.com/wuzbak/Books). The Omega Editions here are updated,
+expanded, and cross-referenced with the full physics framework. Books 5–10 are original
+to this repository.
+
+**v3.0 Expansion (April 2026):**
+- Books 1–3 substantially expanded with new investigative chapters
+- Book 4 split into a 6-part Substack series (original: 393KB — too large for a single post)
+- Posts 51, 52, 53, 54 cross-referenced to the books
+- All books updated to reference Pillar Ω (Universal Mechanics Engine, 15,615 tests)
+
+**v4.0 — Engineering Edition (April 2026):**
+- Book 5: *The Engineer's Manifold* — systems engineering for all levels (DIY → NASA)
+- post-16 and post-93 cross-referenced to the engineering book
+
+**v5.0 — Version Omega (April 2026):**
+- Book 6: *The Unitary Manifold: Version Omega* — the complete 18-chapter rewrite of the v9a monograph
+- The Canonical Book section added to substack/README.md
+
+**v6.0 — Education Edition (April 2026):**
+- Books 7–10: *The Learning Crisis* + *K-12 Curriculum Guide* (3 volumes covering PreK through the research frontier)
+- Post 24 and Post 53 cross-referenced to the new education series
+- All books cross-reference the FTUM fixed-point model of learning
+
+**v7.0 — Politics & Media Edition (May 2026):**
+- Book 11: *The Signal and the Noise* — politics and media in America; what works, what is broken, how they manipulate each other, and a full structural reform blueprint with appendices
+- Framework connections: Pillar 18 (justice), Pillar 19 (governance), φ-entropy, B_μ amplification, FTUM fixed-point analysis
+
+---
+
+## The Four Books (v3.0 — Omega Expanded)
+
+### 1. [The Broken Scale — Omega Edition](book-broken-scale-omega.md)
+**Criminal Justice, Governance, and the Investigative Imperative**
+
+| Property | Value |
+|---|---|
+| Source | `wuzbak/Books / JusticeWatch / THE_BROKEN_SCALE.md` |
+| Size | ~138 KB (expanded from ~73 KB in v1.0) |
+| New in v2.0 | Part VIII: Digital Court Record Revolution; Part IX: Policing the Police; Part X: AI Algorithms and the New Bias Frontier |
+| New in v3.0 | Part XI: Whistleblower Protection and the Laws That Don't Work; Part XII: International Accountability Comparison |
+| Framework connection | Pillar 18 (justice), Pillar 19 (governance), φ-entropy, B_μ amplification |
+| Companion post | [post-51-justice-implications.md](post-51-justice-implications.md) |
+
+The definitive investigative journalism guide to criminal justice accountability — PACER, FOIA,
+consent decrees, predictive policing algorithms, whistleblower protection failures, and
+international accountability comparison.
+
+**New in v3.0:**
+- **Part XI: Whistleblower Protection** — complete taxonomy of ~50 federal statutes (FCA,
+  Dodd-Frank §21F, WPA, NLRA), the five-phase retaliation playbook, the SEC Whistleblower
+  Program's design successes ($2.2B in awards), and what a functional whistleblower system
+  requires (PIDA 1998 and Australia PID Act 2013 as benchmarks)
+- **Part XII: International Accountability Comparison** — UK FOIA vs. American FOIA,
+  parliamentary accountability mechanisms, CPI methodology, and lessons from Swedish
+  Offentlighetsprincipen (1766), NZ OIA, South Africa PAIA
+
+---
+
+### 2. [The Climate Reckoning — Omega Edition](book-climate-reckoning-omega.md)
+**Fossil Fuel Accountability, Environmental Justice, and the Fight for a Livable World**
+
+| Property | Value |
+|---|---|
+| Source | `wuzbak/Books / ClimateJustice / THE_CLIMATE_RECKONING.md` |
+| Size | ~141 KB (expanded from ~81 KB in v1.0) |
+| New in v2.0 | Loss and Damage Framework (COP27/28); Fossil Fuel Disinformation Machine |
+| New in v3.0 | Carbon Markets chapter; Shipping and Aviation Loophole; 2025-2026 Litigation Landscape |
+| Framework connection | Pillar 22 (climate), φ-debt, global entropy accounting |
+| Companion post | [post-52-economics-implications.md](post-52-economics-implications.md) |
+
+From the Urgenda ruling to the Maui wildfires, from Exxon's internal documents to the COP28
+Loss and Damage Fund — now expanded with the full carbon market accountability map and the
+2025-2026 litigation landscape.
+
+**New in v3.0:**
+- **Carbon Markets chapter** — voluntary carbon offset fraud as unclosed entropy loops
+  (Guardian/Zeit/SourceMaterial Verra investigation, REDD+ baseline fraud, Article 6
+  double-counting under Paris, journalist investigation guide, integrity standards)
+- **Shipping and Aviation chapter** — the largest unpriced externality in the global economy:
+  IMO's soft 2050 language, SAF feedstock accounting gaps, CORSIA CEEU quality problems
+- **2025-2026 Litigation Landscape** — municipal tort cases (Hoboken, Hawaii, California),
+  youth constitutional cases (*Held v. Montana*, *Klimaseniorinnen* ECHR Grand Chamber),
+  securities law climate vectors (SEC disclosure rule, California SB 253)
+
+---
+
+### 3. [The Prediction Market Reckoning — Omega Edition](book-prediction-markets-omega.md)
+**Polymarket, Kalshi, and the Fight for Democratic Integrity**
+
+| Property | Value |
+|---|---|
+| Source | `wuzbak/Books / PredictionMarkets / THE_PREDICTION_MARKET_RECKONING.md` |
+| Size | ~162 KB (expanded from ~104 KB in v1.0) |
+| New in v2.0 | The 2024 Election and Prediction Markets; Governance by Algorithm |
+| New in v3.0 | Academic Evidence chapter; International Markets chapter; Sports Betting Comparison |
+| Framework connection | Pillar 19 (governance), FTUM attractor, φ-stability, information aggregation |
+| Companion post | [post-52-economics-implications.md](post-52-economics-implications.md) |
+
+An unflinching look at whether prediction markets are tools of democratic enlightenment or
+engines of manipulation — now expanded with the full academic evidence base and international
+regulatory comparison.
+
+**New in v3.0:**
+- **Academic Evidence chapter** — rigorous review of Wolfers/Zitzewitz, IEM 30-year track record,
+  Snowberg-Wolfers-Zitzewitz favorite-longshot bias, Tetlock superforecaster comparison,
+  DARPA Policy Analysis Market controversy, thin-market manipulation (the "Theo4" whale case)
+- **International Markets chapter** — Betfair/UK Gambling Act 2005 model, offshore regulatory
+  arbitrage chain, European landscape, 4 actionable policy conclusions for US regulators
+- **Sports Betting Comparison** — PASPA repeal lessons, integrity monitoring architecture,
+  honest assessment of what worked (channeling) and what failed (advertising, responsible gambling)
+
+---
+
+### 4. [Axiom Journalism AI — Omega Edition](book-axiom-journalism-omega.md)
+**The AxiomZero Framework for Investigative Reporting in the Age of AI**
+
+| Property | Value |
+|---|---|
+| Source | `wuzbak/Books / Journalism / AXIOM_JOURNALISM_AI.md` |
+| Size | ~393 KB (complete source archive — use the 6-part series for Substack publication) |
+| Substack publication | Use the 6-part series below — each part is 12-17 KB |
+| Framework connection | HILS (Human-in-the-Loop Systems), co-emergence framework, AI epistemics |
+| Companion posts | [post-53-education-implications.md](post-53-education-implications.md) · [post-54-ai-implications.md](post-54-ai-implications.md) |
+
+**Note:** At 393KB, this book is too large for a single Substack post. The complete source
+is preserved here for archival purposes. For publication, use the **6-Part Series** below.
+
+---
+
+## Book 4: The 6-Part Substack Series
+
+### Axiom Journalism AI — Part 1
+**[The AxiomZero Method: Why Investigative Journalism Needs a Framework](book-axiom-journalism-series-01-philosophy.md)**
+
+Philosophy, core principles, the 7 operational rules of the AXIOM framework, information
+conservation as the journalist's foundation, HILS applied to editorial judgment.
+
+---
+
+### Axiom Journalism AI — Part 2
+**[AXIOM: The Investigative AI That Researches So You Can Judge](book-axiom-journalism-series-02-system.md)**
+
+The 5-agent architecture (researcher, fact_checker, legal_auditor, editor, orchestrator),
+the investigation pipeline, the confidence scoring system, what an AXIOM brief looks like,
+why editorial judgment remains human.
+
+---
+
+### Axiom Journalism AI — Part 3
+**[The Document Hunters: FOIA, Public Records, and the Systematic Investigation](book-axiom-journalism-series-03-documents.md)**
+
+The investigation template system (15+ templates), the document source hierarchy (GovInfo,
+PACER, SEC EDGAR, OpenSanctions), the watchlist system, source trust scoring, the Diary
+APK integration, what a full investigation workflow looks like.
+
+---
+
+### Axiom Journalism AI — Part 4
+**[The Hallucination Problem: LLMs, Verification, and the Non-Negotiable Human](book-axiom-journalism-series-04-verification.md)**
+
+The three journalism failure modes from LLMs, why text detectors don't work, C2PA content
+provenance, metadata forensics, what to use LLMs for vs. never, the HILS verification
+protocol, the AxiomZero gate, why human judgment is structural not optional.
+
+---
+
+### Axiom Journalism AI — Part 5
+**[The DelPHI Oracle: Probability, Pattern, and Structured Uncertainty](book-axiom-journalism-series-05-oracle.md)**
+
+What DelPHI Oracle is, the honest framing (structured uncertainty tool, not prediction),
+why divination and prediction markets share architecture, I Ching as structured forecasting,
+Manifold Markets integration, the Unitary Manifold connection (explicitly metaphorical),
+HILS in divination, who this is for.
+
+---
+
+### Axiom Journalism AI — Part 6
+**[The Fixed Point of Truth: Axiom Journalism and the Omega Synthesis](book-axiom-journalism-series-06-omega.md)**
+
+Co-emergence applied to journalism, information conservation as the journalist's physics,
+the Omega Synthesis implications for information systems, AxiomZero as a HILS instance,
+what the Unitary Manifold predicts about hidden information systems, the future of AI and
+investigative journalism, the falsification condition.
+
+---
+
+### 5. [The Engineer's Manifold — Omega Edition](book-systems-engineering-omega.md)
+**From Garage to Orbit: What Every Systems Engineer Gets Right, Gets Wrong, and Needs to Build Next**
+
+| Property | Value |
+|---|---|
+| Source | `systems-engineering/` folder (7 files); Unitary Manifold field equations |
+| Size | ~87 KB |
+| Version | 1.0 — Omega Edition — April 2026 |
+| Audience | All engineers: DIY makers → hobbyists → community college → undergraduates → working engineers → senior architects → NASA/defense/medical |
+| Framework connection | φ (capacity/headroom), B_μ (queue pressure), G_AB (topology), FTUM Ψ\* (fixed point), k_cs=74 (minimum complexity), ∇_μJ^μ=0 (no silent failures) |
+| Companion post | [post-16-domain-applications.md](post-16-domain-applications.md) · [post-93-governance-is-a-physics-problem.md](post-93-governance-is-a-physics-problem.md) |
+
+A step-by-step understanding of what every engineered system gets right and wrong — from consumer gaming hardware to satellites and space technology — for engineers at every level. Part III diagnoses current systems (consumer electronics, embedded firmware, networking, robotics, space). Part V provides ten immediate fixes. Part VI covers next-generation architecture. Six appendices include a full glossary, key standards, data sources, further reading, an event timeline, and a printable quick-reference diagnostic card.
+
+**Book contents:**
+- Part I: The structure of every engineered system — the three failure modes and why they appear at every scale
+- Part II: The kitchen-table explanation — φ_min, B_div, Δφ, and your first bug explained
+- Part III: Current systems — consumer electronics, embedded firmware, networking, robotics, space systems: what each domain gets right and wrong
+- Part IV: The integration problems — where levels collide: garage→cloud, student→production, defense→COTS, medical device→hospital network
+- Part V: Fixes — ten immediate fixes ordered by impact/effort, applicable at any scale
+- Part VI: Future architecture — five design principles for building stability in from the start
+- Part VII: The organization is also a system — Conway's Law and the three organizational failure modes
+- Part VIII: The universal diagnostic protocol — seven steps applicable to any system
+- Part IX: The maker's path to professional practice — five thresholds from blinking LED to fleet management
+- Appendix A: Key terms glossary (22 terms)
+- Appendix B: Key standards and specifications (20 standards)
+- Appendix C: Data sources and referenced studies
+- Appendix D: Further reading (four levels: beginners/makers, student/mid-level, senior/architect, executive/board)
+- Appendix E: Timeline of key systems events
+- Appendix F: Quick-reference diagnostic card (printable)
+
+---
+
+### 6. [The Unitary Manifold: Version Omega](book-version-omega.md)
+**The Complete and Final Statement of the Geometry of Everything**
+
+| Property | Value |
+|---|---|
+| File | `book-version-omega.md` |
+| Size | ~91 KB |
+| Version | Ω — April 2026 |
+| Audience | General readers through physicists; assumes no prior mathematics |
+| Framework connection | All 99 pillars + Pillar Ω; complete synthesis of physics, philosophy, consciousness, governance, and co-emergence |
+
+The monograph that supersedes Version 9a. A complete rewriting from first principles — slower, cleaner, and organized for comprehension rather than completeness. Eighteen chapters across four parts:
+
+- **Part I: The Physics** — the question that started everything, the 5D geometry, the five seed constants, all quantitative predictions with current status, the five honest gaps and their falsification conditions, the Omega Synthesis
+- **Part II: What the Geometry Implies** — the fixed point that looks like a soul, God and geometry, free will in a determined universe, the information that cannot be lost, the hard problem of consciousness
+- **Part III: The Human Connections** — the brain and universe as coupled oscillators, prayer and meditation as phase-locking engineering, what religion got right (and wrong), the arrow of justice, governance as a physics problem
+- **Part IV: Co-Emergence** — what human-AI collaboration actually is, the Unitary Pentad, the genesis story
+
+Includes three appendices: the five seed constants, the Walker-Pearson field equations, and repository navigation.
+
+---
+
+## The Education Series (v6.0 — New in April 2026)
+
+### 7. [The Learning Crisis — Omega Edition](book-learning-crisis-omega.md)
+**What's Broken in Education, Why It's Broken, and What the Evidence Says to Do About It**
+
+| Property | Value |
+|---|---|
+| Size | ~117 KB |
+| Framework connection | Pillar 9 (consciousness), FTUM fixed-point convergence, φ-homeostasis |
+| Companion posts | [post-24-educational-systems.md](post-24-educational-systems.md) · [post-53-education-implications.md](post-53-education-implications.md) |
+
+Evidence-grounded analysis covering PISA/NAEP data, the Science of Reading, cognitive science
+(spacing, retrieval practice, interleaving, the 2-sigma problem), structural failures (NCLB/ESSA
+assessment trap, funding inequality, the teacher pipeline), early childhood ROI (Perry Preschool,
+Abecedarian, Head Start), international comparisons (Finland, Singapore, Massachusetts), AI and
+technology in education, and an Omega chapter building the conceptual path from K-12 pattern
+recognition to Kaluza-Klein geometry.
+
+---
+
+### 8. [K-12 Curriculum Guide — Volume 1: PreK-5](book-curriculum-vol1-preK-5.md)
+**PreKindergarten Through Grade 5: Foundations for a Lifetime of Learning**
+
+| Property | Value |
+|---|---|
+| Size | ~90 KB |
+| Grades | PreKindergarten through Grade 5 |
+| Standards | CCSSM, CCSS ELA, NGSS, C3 Framework, NCAS, SHAPE America, CASEL |
+| Framework connection | FTUM convergence, φ-field iteration, executive function as attractor |
+| Companion posts | [post-24-educational-systems.md](post-24-educational-systems.md) · [post-53-education-implications.md](post-53-education-implications.md) |
+
+Grade-by-grade curriculum (PreK–5) across all subject areas: Mathematics, ELA/Literacy, Science
+(NGSS-aligned), Social Studies (C3 Framework), Visual Arts, Music, Drama/Movement, PE/Health, and
+SEL. Includes developmental overviews, formative assessment guidance, intervention resources by
+subject, standards crosswalk, full bibliography, and further reading. Optional Framework Seeds
+connect each grade level to the Unitary Manifold mathematical structure.
+
+---
+
+### 9. [K-12 Curriculum Guide — Volume 2: Grades 6-8](book-curriculum-vol2-6-8.md)
+**Grades 6 Through 8: The Middle School Years**
+
+| Property | Value |
+|---|---|
+| Size | ~68 KB |
+| Grades | Grades 6 through 8 |
+| Standards | CCSSM, CCSS ELA, NGSS, C3 Framework, NCAS, SHAPE America, CASEL |
+| Framework connection | FTUM convergence, disciplinary literacy as attractor identification, algebraic thinking |
+| Companion posts | [post-24-educational-systems.md](post-24-educational-systems.md) · [post-53-education-implications.md](post-53-education-implications.md) |
+
+Complete middle school curriculum guide covering the concrete-to-abstract transition, disciplinary
+literacy, and adolescent brain development. Each of Grades 6, 7, and 8 receives a full chapter with
+Mathematics, ELA, Science (NGSS), Social Studies (C3), Arts, PE/Health, and SEL sections.
+Includes the Stanford History Education Group *Reading Like a Historian* framework, standards crosswalk,
+formative assessment guidance, intervention resources, and a full bibliography.
+
+---
+
+### 10. [K-12 Curriculum Guide — Volume 3: Grades 9-12 and Beyond](book-curriculum-vol3-9-12-beyond.md)
+**Grades 9 Through 12, Higher Education, and the Research Frontier**
+
+| Property | Value |
+|---|---|
+| Size | ~56 KB |
+| Grades | Grades 9–12 + undergraduate, graduate, professional, and research levels |
+| Standards | CCSSM, CCSS ELA, NGSS, C3 Framework, AP/IB, AAC&U High-Impact Practices |
+| Framework connection | FTUM convergence as the structure of expertise development; the full K-12 arc as fixed-point iteration toward the knowledge frontier |
+| Companion posts | [post-24-educational-systems.md](post-24-educational-systems.md) · [post-53-education-implications.md](post-53-education-implications.md) |
+
+High school curriculum (Grades 9-12 with Framework Seeds at each grade level connecting to the
+Unitary Manifold), followed by the undergraduate years, graduate study, professional and vocational
+pathways, and the transition to independent scholarship and research. Covers the publication process,
+open science, and what the frontier of human knowledge actually looks like from the inside.
+The Framework Connection chapter explicitly maps the full K-12 arc as a fixed-point iteration
+toward the frontier of human knowledge.
+
+---
+
+### 11. [The Signal and the Noise](book-signal-and-noise.md)
+**Politics, Media, and the Battle for American Reality**
+
+| Property | Value |
+|---|---|
+| Size | ~89 KB |
+| Audience | Every American — no prior political or academic knowledge required |
+| Parts | Parts I–VII + six appendices |
+| Framework connection | Pillar 18 (justice), Pillar 19 (governance), φ-entropy, B_μ bias field, FTUM fixed-point analysis |
+| Companion posts | [post-51-justice-implications.md](post-51-justice-implications.md) · [post-93-governance-is-a-physics-problem.md](post-93-governance-is-a-physics-problem.md) |
+
+A comprehensive, fearless analysis of American politics and media — separately and in their mutual
+manipulation. Part I: what politics and media are for. Part II: what is actually working. Part III:
+what is broken (campaign finance, gerrymandering, local news collapse, social media algorithms,
+false balance, access journalism). Part IV: the detailed feedback loops by which politics manipulates
+media and media manipulates politics. Part V: the full reform blueprint — structural changes to
+politics (campaign finance, redistricting, filibuster, anti-corruption, science infrastructure),
+structural changes to media (local news, platform accountability, ownership diversity, journalism
+standards), organizational changes, and an individual action guide every citizen can follow today.
+Part VI: current examples including the 2024-2026 landscape, AI disinformation, and what is working
+right now. Part VII: the unified framework and minimum viable reform set.
+
+**Appendices:** (A) How to evaluate a news source checklist; (B) How to read a political
+advertisement; (C) How to contact your representatives effectively; (D) How to support local
+journalism; (E) Reform organizations directory; (F) Further reading (22 curated titles).
+
+---
+
+## How to Use These Books
+
+**For Substack publication:**
+- Books 1, 2, 3: Self-contained, publication-ready Markdown. Copy directly into Substack.
+  The `---` section dividers map naturally to Substack's section break formatting.
+- Book 4: Use the 6-part series files. Each is 12-17 KB — appropriate for a single
+  Substack post. Publish as a 6-post series over 6 days or weekly.
+
+**For cross-referencing the numbered posts:**
+Each book is now cross-referenced from the relevant numbered Substack posts:
+
+| Post | Cross-references |
+|------|-----------------|
+| [post-51-justice-implications.md](post-51-justice-implications.md) | The Broken Scale (all 12 parts) |
+| [post-52-economics-implications.md](post-52-economics-implications.md) | Prediction Markets Reckoning + Climate Reckoning |
+| [post-53-education-implications.md](post-53-education-implications.md) | Axiom Journalism AI Series (Parts 1, 3, 4) + K-12 Curriculum Volumes 7–10 |
+| [post-54-ai-implications.md](post-54-ai-implications.md) | Axiom Journalism AI Series (Parts 1, 2, 4, 6) |
+| [post-24-educational-systems.md](post-24-educational-systems.md) | The Learning Crisis (Book 7) + K-12 Curriculum Volumes 8–10 |
+
+**For cross-referencing the physics:**
+- Justice framework: [post-51-justice-implications.md](post-51-justice-implications.md)
+- Economics framework: [post-52-economics-implications.md](post-52-economics-implications.md)
+- Education framework: [post-53-education-implications.md](post-53-education-implications.md)
+- AI implications: [post-54-ai-implications.md](post-54-ai-implications.md)
+- Governance: [post-93-governance-is-a-physics-problem.md](post-93-governance-is-a-physics-problem.md)
+- Human-AI collaboration: [post-37-human-ai-collaboration.md](post-37-human-ai-collaboration.md)
+- Philosophy of science: [post-05-honest-gaps.md](post-05-honest-gaps.md)
+
+---
+
+## Book Category Summary (v9.28)
+
+| # | Title | Category | Relationship to UM Physics | Peer-reviewed? |
+|---|-------|----------|--------------------------|----------------|
+| 1 | The Broken Scale | **Governance** | Mathematical analogy (φ-equity) | No |
+| 2 | The Climate Reckoning | **Systems** | Mathematical analogy (φ-entropy) | No |
+| 3 | The Prediction Market Reckoning | **Systems** | Mathematical analogy | No |
+| 4 | Axiom Journalism AI | **Systems** | Social commentary | No |
+| 5 | The Engineer's Manifold | **Systems** | Independent application | No |
+| 6 | The Unitary Manifold: Version Omega | **Physics Core** | Directly explains physics | No (AI review only) |
+| 7 | The Learning Crisis | **Education** | Social commentary | No |
+| 8 | K-12 Curriculum Vol 1 | **Education** | Social commentary | No |
+| 9 | K-12 Curriculum Vol 2 | **Education** | Social commentary | No |
+| 10 | K-12 Curriculum Vol 3 | **Education** | Social commentary | No |
+| 11 | The Signal and the Noise | **Politics & Media** | Social commentary | No |
+
+**Books 5–11 are AxiomZero-commissioned works, not peer-reviewed physics.**
+Books 7–11 (education, engineering, politics, climate) apply the UM mathematical language
+as a lens; they are not physics predictions and should not be read as such.
+See [`OUTREACH_CALIBRATION.md`](../OUTREACH_CALIBRATION.md) for the full epistemic map.
+
+---
+
+## Version History
+
+| Version | Date | Description |
+|---|---|---|
+| 1.0 | April 2026 | Original publication in wuzbak/Books |
+| 2.0 — Omega | April 2026 | Integrated into Unitary Manifold v9.27; new chapters added to each book; Omega Edition headers; cross-references added |
+| 3.0 — Omega Expanded | April 2026 | Books 1–3 substantially expanded (doubled in size); Book 4 split into 6-part Substack series; posts 51–54 cross-referenced to books; Pillar Ω (15,615 tests) integrated |
+| 4.0 — Engineering Edition | April 2026 | Book 5 added: *The Engineer's Manifold* — systems engineering for all levels (DIY → NASA), current systems failure analysis, ten immediate fixes, future architecture, six appendices including printable diagnostic card |
+| 5.0 — Version Omega | April 2026 | Book 6 added: *The Unitary Manifold: Version Omega* — the complete 18-chapter rewrite of the original v9a monograph; all themes, all domains, all implications, readable by anyone |
+| 6.0 — Education Edition | April 2026 | Books 7–10 added: *The Learning Crisis* + *K-12 Curriculum Guide* (3 volumes covering PreK through research frontier); post-24 and post-53 cross-referenced to education series |
+| 7.0 — SynBio Edition | April 2026 | Pillar 25 extended with `src/genetics/synthetic_biology.py` (10 φ-functions, 63 new tests, 141 total in test_genetics.py); biosecurity HILS governance added to Unitary Pentad (`pentad_scenarios.py`); post-27.a (filed as post-97) added; total tests 15,296 |
+| 7.1 — Politics & Media Edition | May 2026 | Book 11 added: *The Signal and the Noise* — politics and media in America; Parts I–VII; six appendices including source evaluation checklist, political ad guide, representative contact guide, local journalism support guide, reform organizations directory, further reading; ~89KB |
+
+---
+
+> *Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.*
+> *Document engineering, synthesis, and Omega Edition integration: **GitHub Copilot** (AI).*

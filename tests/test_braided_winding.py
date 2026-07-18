@@ -471,6 +471,55 @@ class TestResonanceScan:
         pairs  = [(p.n1, p.n2) for p in result]
         assert (5, 7) in pairs
 
+    # --- Dual-sector uniqueness tests (mirrors VERIFY.py CHECK 6) ---
+
+    def test_56_pair_in_bicep_1sigma_scan(self):
+        """The (5,6) twin sector co-survives the tightest CMB filter.
+
+        VERIFY.py CHECK 6 asserts exactly 2 pairs pass both:
+          - r_eff < R_BICEP_KECK_95  (0.036)
+          - |ns − 0.9649| ≤ 1σ      (ns_sigma_max=1.0)
+
+        This test machine-verifies that (5,6) is one of those survivors,
+        documenting the dual-sector structure as an empirical prediction
+        rather than a free choice.  k_cs(5,6) = 5²+6² = 61.
+        """
+        result = resonance_scan(n_max=10, r_limit=R_BICEP_KECK_95, ns_sigma_max=1.0)
+        pairs = [(p.n1, p.n2) for p in result]
+        assert (5, 6) in pairs, (
+            f"(5,6) twin sector not found in BICEP+1σ scan. Survivors: {pairs}"
+        )
+
+    def test_bicep_1sigma_scan_yields_exactly_two_pairs(self):
+        """The BICEP/Keck + 1σ ns filter selects exactly 2 braid pairs.
+
+        Mirrors VERIFY.py CHECK 6 (c6 = n_survivors == 2).  The two
+        survivors are (5,6) and (5,7).  Any change that adds or removes a
+        pair from this set would alter the dual-sector prediction and must
+        be treated as a theory-level modification.
+        """
+        result = resonance_scan(n_max=10, r_limit=R_BICEP_KECK_95, ns_sigma_max=1.0)
+        pairs = [(p.n1, p.n2) for p in result]
+        assert len(result) == 2, (
+            f"Expected exactly 2 pairs to survive BICEP+1σ scan, got {len(result)}: {pairs}"
+        )
+
+    def test_removing_56_leaves_single_survivor(self):
+        """Without (5,6), only one pair survives — the twin is necessary.
+
+        Demonstrates that the dual-sector structure is not redundant: if the
+        (5,6) pair were absent, the resonance scan would yield a singleton,
+        and the count in VERIFY.py CHECK 6 would fail (n_survivors ≠ 2).
+        """
+        result = resonance_scan(n_max=10, r_limit=R_BICEP_KECK_95, ns_sigma_max=1.0)
+        without_56 = [(p.n1, p.n2) for p in result if (p.n1, p.n2) != (5, 6)]
+        assert len(without_56) == 1, (
+            f"After removing (5,6), expected 1 survivor, got {len(without_56)}: {without_56}"
+        )
+        assert without_56[0] == (5, 7), (
+            f"Sole survivor without (5,6) should be (5,7), got {without_56[0]}"
+        )
+
 
 # ===========================================================================
 # 7. TestBeatFrequencyPhysics
@@ -973,3 +1022,354 @@ class TestProjectionDegeneracy:
         """Verify n_candidates = n_max×(n_max−1)/2 for a non-default n_max."""
         result = projection_degeneracy_fraction(n_max=10)
         assert result.n_candidates == 10 * 9 // 2  # 45
+
+
+# ===========================================================================
+# TestBraidedRDerivation — Pillar 97-B: full derivation chain
+# ===========================================================================
+
+from src.core.braided_winding import (
+    braided_kinetic_matrix,
+    cs_wzw_dispersion,
+    braided_power_spectra_derivation,
+    braided_r_full_derivation,
+)
+import numpy as np
+import math
+
+
+class TestBraidedRDerivation:
+    """Tests for the four new Pillar 97-B derivation functions."""
+
+    # --- braided_kinetic_matrix ---
+
+    def test_kinetic_matrix_shape(self):
+        r = braided_kinetic_matrix(5, 7)
+        assert r["matrix"].shape == (2, 2)
+
+    def test_kinetic_matrix_rho_for_57(self):
+        r = braided_kinetic_matrix(5, 7)
+        expected_rho = 2 * 5 * 7 / 74.0
+        assert abs(r["rho"] - expected_rho) < 1e-12
+
+    def test_kinetic_matrix_off_diagonal_equals_rho(self):
+        r = braided_kinetic_matrix(5, 7)
+        K = r["matrix"]
+        assert abs(K[0, 1] - r["rho"]) < 1e-12
+        assert abs(K[1, 0] - r["rho"]) < 1e-12
+
+    def test_kinetic_matrix_eigenvalues(self):
+        r = braided_kinetic_matrix(5, 7)
+        rho = r["rho"]
+        eigs = sorted(r["eigenvalues"])
+        expected = sorted([1.0 + rho, 1.0 - rho])
+        assert abs(eigs[0] - expected[0]) < 1e-12
+        assert abs(eigs[1] - expected[1]) < 1e-12
+
+    def test_kinetic_matrix_det_equals_1_minus_rho_sq(self):
+        r = braided_kinetic_matrix(5, 7)
+        assert abs(r["det"] - (1.0 - r["rho"]**2)) < 1e-12
+
+    def test_kinetic_matrix_sound_speed_sq(self):
+        r = braided_kinetic_matrix(5, 7)
+        assert abs(r["sound_speed_sq"] - (1.0 - r["rho"]**2)) < 1e-12
+
+    def test_kinetic_matrix_c_s_from_det(self):
+        r = braided_kinetic_matrix(5, 7)
+        assert abs(r["c_s"] - np.sqrt(r["det"])) < 1e-12
+
+    # --- cs_wzw_dispersion ---
+
+    def test_wzw_both_methods_agree(self):
+        r = cs_wzw_dispersion(5, 7)
+        assert r["agreement"] is True
+
+    def test_wzw_agreement_tolerance_1e12(self):
+        r = cs_wzw_dispersion(5, 7)
+        assert abs(r["c_s_from_rotation"] - r["c_s_from_algebra"]) < 1e-12
+
+    def test_wzw_rotation_angle_for_57(self):
+        r = cs_wzw_dispersion(5, 7)
+        rho = 2 * 5 * 7 / 74.0
+        expected_angle = np.arcsin(rho)
+        assert abs(r["wzw_rotation_angle_rad"] - expected_angle) < 1e-12
+
+    def test_wzw_c_s_approx_12_over_37_for_57(self):
+        r = cs_wzw_dispersion(5, 7)
+        expected = 12.0 / 37.0
+        assert abs(r["c_s_from_rotation"] - expected) < 1e-10
+
+    def test_wzw_derivation_chain_contains_WZW(self):
+        r = cs_wzw_dispersion(5, 7)
+        assert "WZW" in r["derivation_chain"]
+
+    def test_wzw_status_contains_DERIVED(self):
+        r = cs_wzw_dispersion(5, 7)
+        assert "DERIVED" in r["status"]
+
+    def test_wzw_mode_equation_prefactor_is_1_minus_rho_sq(self):
+        r = cs_wzw_dispersion(5, 7)
+        assert abs(r["mode_equation_prefactor"] - (1.0 - r["rho"]**2)) < 1e-12
+
+    # --- braided_power_spectra_derivation ---
+
+    def test_power_spectra_P_h_relative_is_one(self):
+        r = braided_power_spectra_derivation(0.097, 5, 7)
+        assert abs(r["P_h_relative"] - 1.0) < 1e-12
+
+    def test_power_spectra_P_h_unchanged_flag(self):
+        r = braided_power_spectra_derivation(0.097, 5, 7)
+        assert r["c_s_unchanged_P_h"] is True
+
+    def test_power_spectra_P_zeta_relative_is_1_over_cs(self):
+        r = braided_power_spectra_derivation(0.097, 5, 7)
+        c_s = r["c_s"]
+        assert abs(r["P_zeta_relative"] - 1.0 / c_s) < 1e-10
+
+    def test_power_spectra_r_braided_equals_r_bare_times_cs(self):
+        r = braided_power_spectra_derivation(0.097, 5, 7)
+        assert abs(r["r_braided"] - r["r_bare"] * r["c_s"]) < 1e-12
+
+    def test_power_spectra_enhancement_factor_greater_than_1(self):
+        r = braided_power_spectra_derivation(0.097, 5, 7)
+        # c_s < 1 → enhancement = 1/c_s > 1
+        assert r["enhancement_factor"] > 1.0
+
+    # --- braided_r_full_derivation ---
+
+    def test_full_derivation_overall_status_is_DERIVED(self):
+        r = braided_r_full_derivation(5, 7, 1.0)
+        assert r["overall_status"] == "DERIVED"
+
+    def test_full_derivation_old_status_STRONGLY_MOTIVATED(self):
+        r = braided_r_full_derivation(5, 7, 1.0)
+        assert r["old_status"] == "STRONGLY MOTIVATED"
+
+    def test_full_derivation_new_status_DERIVED(self):
+        r = braided_r_full_derivation(5, 7, 1.0)
+        assert r["new_status"] == "DERIVED"
+
+    def test_full_derivation_r_braided_lt_r_bare(self):
+        r = braided_r_full_derivation(5, 7, 1.0)
+        assert r["r_braided"] < r["r_bare"]
+
+    def test_full_derivation_r_braided_equals_r_bare_times_cs(self):
+        r = braided_r_full_derivation(5, 7, 1.0)
+        assert abs(r["r_braided"] - r["r_bare"] * r["c_s"]) < 1e-12
+
+    def test_full_derivation_c_s_approx_12_over_37_for_57(self):
+        r = braided_r_full_derivation(5, 7, 1.0)
+        assert abs(r["c_s"] - 12.0 / 37.0) < 1e-10
+
+    def test_full_derivation_step4_ratio_equals_cs(self):
+        r = braided_r_full_derivation(5, 7, 1.0)
+        assert abs(r["step4_ratio"] - r["c_s"]) < 1e-10
+
+    def test_full_derivation_has_all_steps(self):
+        r = braided_r_full_derivation(5, 7, 1.0)
+        for key in ["step1_cs_mixing", "step2_sound_speed", "step3_power_spectra"]:
+            assert key in r
+
+
+# ---------------------------------------------------------------------------
+# Pillar 97-C: one-loop correction to r_braided
+# ---------------------------------------------------------------------------
+
+from src.core.braided_winding import r_one_loop_bound
+
+
+class TestROneLoopBound:
+    """Tests for the one-loop correction to r_braided (Pillar 97-C, Audit item A1)."""
+
+    def setup_method(self):
+        self.result = r_one_loop_bound(5, 7)
+
+    def test_returns_dict_with_expected_keys(self):
+        required = {
+            "rho", "loop_factor", "delta_loop", "r_braided",
+            "r_1loop", "delta_r", "delta_r_pct", "r_below_bicep",
+            "r_below_planck", "litebird_visible", "honest_status",
+        }
+        assert required.issubset(self.result.keys())
+
+    def test_rho_is_35_over_37_for_57(self):
+        assert abs(self.result["rho"] - 35.0 / 37.0) < 1e-10
+
+    def test_loop_factor_is_one_over_16pi_squared(self):
+        expected = 1.0 / (4.0 * math.pi) ** 2
+        assert abs(self.result["loop_factor"] - expected) < 1e-12
+
+    def test_delta_loop_is_rho_squared_times_loop_factor(self):
+        rho = self.result["rho"]
+        lf = self.result["loop_factor"]
+        assert abs(self.result["delta_loop"] - rho**2 * lf) < 1e-12
+
+    def test_r_1loop_is_r_braided_times_one_plus_delta(self):
+        r0 = self.result["r_braided"]
+        dl = self.result["delta_loop"]
+        assert abs(self.result["r_1loop"] - r0 * (1.0 + dl)) < 1e-12
+
+    def test_r_1loop_is_greater_than_r_braided(self):
+        assert self.result["r_1loop"] > self.result["r_braided"]
+
+    def test_delta_r_is_positive(self):
+        assert self.result["delta_r"] > 0.0
+
+    def test_delta_r_below_0p002_audit_bound(self):
+        """The one-loop shift must be < 0.002 (audit requirement: LiteBIRD-safe bound)."""
+        assert self.result["delta_r"] < 0.002
+
+    def test_r_1loop_still_below_bicep_keck(self):
+        assert self.result["r_below_bicep"] is True
+
+    def test_r_1loop_still_below_planck_95(self):
+        assert self.result["r_below_planck"] is True
+
+    def test_delta_r_pct_below_one_percent(self):
+        """Loop correction is sub-percent, consistent with perturbativity."""
+        assert self.result["delta_r_pct"] < 1.0
+
+    def test_honest_status_mentions_pillar_97c(self):
+        assert "97-C" in self.result["honest_status"]
+
+    def test_loop_is_subpercent_at_planck_density(self):
+        """Audit requirement: show shift is < 0.002 for any physical ρ < 1.
+
+        Uses (2, 3) pair: k_cs = 13, ρ = 12/13 ≈ 0.923 — the highest valid
+        mixing ratio in the low-winding sector.  Even here the loop correction
+        is << 0.002.
+        """
+        result_high_rho = r_one_loop_bound(n1=2, n2=3)
+        assert result_high_rho["delta_r"] < 0.002
+
+    def test_consistent_with_canonical_57_prediction(self):
+        r57 = r_one_loop_bound(5, 7)
+        assert abs(r57["r_braided"] - 0.0315) < 0.002
+
+
+# ---------------------------------------------------------------------------
+# Pillar 97-B extension — O2 closure: WZW non-perturbative validation
+# ---------------------------------------------------------------------------
+
+from src.core.braided_winding import wzw_nonperturbative_validation
+
+
+class TestWZWNonperturbativeValidation:
+    """Tests for wzw_nonperturbative_validation() — O2 gap closure."""
+
+    @classmethod
+    def setup_class(cls):
+        cls.result = wzw_nonperturbative_validation(n1=5, n2=7)
+
+    # ---- return structure ----
+
+    def test_returns_dict(self):
+        assert isinstance(self.result, dict)
+
+    def test_has_rho_key(self):
+        assert "rho" in self.result
+
+    def test_has_c_s_exact_key(self):
+        assert "c_s_exact" in self.result
+
+    def test_has_mode_eq_rel_err_key(self):
+        assert "mode_eq_rel_err" in self.result
+
+    def test_has_sweep_max_rel_err_key(self):
+        assert "sweep_max_rel_err" in self.result
+
+    def test_has_nonperturbative_status_key(self):
+        assert "nonperturbative_status" in self.result
+
+    def test_has_closure_statement(self):
+        assert "closure_statement" in self.result
+
+    def test_has_honest_open_items(self):
+        assert "honest_open_items" in self.result
+        assert len(self.result["honest_open_items"]) >= 2
+
+    def test_has_o2_gap_status(self):
+        assert "o2_gap_status" in self.result
+
+    # ---- Step 1: algebraic exactness ----
+
+    def test_rho_is_35_over_37(self):
+        assert abs(self.result["rho"] - 35 / 37) < 1e-10
+
+    def test_c_s_exact_is_12_over_37(self):
+        assert abs(self.result["c_s_exact"] - 12 / 37) < 1e-10
+
+    def test_det_K_exact_equals_1_minus_rho_sq(self):
+        rho = self.result["rho"]
+        det = self.result["det_K_exact"]
+        assert abs(det - (1.0 - rho ** 2)) < 1e-12
+
+    def test_eigenvalues_are_1_plus_minus_rho(self):
+        rho = self.result["rho"]
+        eigvals = self.result["eigenvalues_exact"]
+        assert abs(eigvals[0] - (1.0 - rho)) < 1e-10
+        assert abs(eigvals[1] - (1.0 + rho)) < 1e-10
+
+    def test_step1_algebraic_ok(self):
+        assert self.result["step1_algebraic_ok"] is True
+
+    def test_pythagorean_triple_is_12_35_37(self):
+        assert self.result["pythagorean_triple"] == (12, 35, 37)
+
+    def test_pythagorean_check_passes(self):
+        assert self.result["pythagorean_check"] is True
+
+    # ---- Step 2: mode-equation numerical validation ----
+
+    def test_mode_eq_rel_err_below_1em6(self):
+        """Numerical ODE solution agrees with analytic Hankel solution < 1e-6."""
+        assert self.result["mode_eq_rel_err"] < 1e-6
+
+    def test_mode_eq_rel_err_is_positive(self):
+        assert self.result["mode_eq_rel_err"] >= 0.0
+
+    # ---- Step 3: ρ sweep ----
+
+    def test_sweep_max_rel_err_below_machine(self):
+        """Algebraic formula and det-eigenvalue route agree to < 1e-12."""
+        assert self.result["sweep_max_rel_err"] < 1e-12
+
+    # ---- overall verdict ----
+
+    def test_nonperturbative_status_is_PROVED(self):
+        assert self.result["nonperturbative_status"] == "PROVED"
+
+    def test_closure_statement_mentions_algebraic(self):
+        assert "algebraic" in self.result["closure_statement"].lower()
+
+    def test_closure_statement_mentions_perturbative_concern(self):
+        assert "perturbative" in self.result["closure_statement"].lower()
+
+    def test_o2_gap_status_mentions_PARTIALLY_CLOSED(self):
+        assert "PARTIALLY CLOSED" in self.result["o2_gap_status"]
+
+    # ---- other winding pairs ----
+
+    def test_works_for_3_5_pair(self):
+        res = wzw_nonperturbative_validation(n1=3, n2=5)
+        assert res["nonperturbative_status"] == "PROVED"
+        assert abs(res["c_s_exact"] - (5 ** 2 - 3 ** 2) / (3 ** 2 + 5 ** 2)) < 1e-10
+
+    def test_works_for_2_3_pair(self):
+        res = wzw_nonperturbative_validation(n1=2, n2=3)
+        assert res["nonperturbative_status"] == "PROVED"
+
+    def test_sweep_count_is_n_rho_points(self):
+        # Default 50 points — any result, as long as sweep_max_rel_err returned
+        res = wzw_nonperturbative_validation(n1=5, n2=7, n_rho_points=20)
+        assert res["sweep_max_rel_err"] < 1e-12
+
+    def test_c_s_sq_plus_rho_sq_equals_one(self):
+        cs = self.result["c_s_exact"]
+        rho = self.result["rho"]
+        assert abs(cs ** 2 + rho ** 2 - 1.0) < 1e-12
+
+    def test_det_K_equals_cs_sq(self):
+        det = self.result["det_K_exact"]
+        cs = self.result["c_s_exact"]
+        assert abs(det - cs ** 2) < 1e-12

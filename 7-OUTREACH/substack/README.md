@@ -1,0 +1,374 @@
+# Substack Draft Series — The Unitary Manifold
+
+> **Epistemic reference:** See [`../OUTREACH_CALIBRATION.md`](../OUTREACH_CALIBRATION.md) for the
+> complete category map (P/A/X) and standard honest phrasing for all physics claims.
+> Posts labeled **P** match `DERIVATION_STATUS.md` exactly.
+> Posts labeled **A** use UM mathematics as an organizational lens — no new physics prediction.
+
+> ⚠️ **Historical snapshot notice:** Test counts, pillar counts, and version numbers mentioned
+> within individual post drafts reflect the state of the repository **at the time of writing**.
+> The current verified totals are: **15,615 tests passing · 330 skipped · 0 failures · 101 pillars (v9.29)**.
+> Individual posts have not been retroactively updated to preserve their historical authenticity.
+
+This directory contains ready-to-publish Substack post drafts for communicating
+the Unitary Manifold framework to a general audience.
+
+## The Canonical Book — Version Omega
+
+**[book-version-omega.md](book-version-omega.md)** — *The Unitary Manifold: Version Omega* — the complete 18-chapter rewrite of the original v9a monograph. All physics, all implications, all themes. Readable by anyone. This is the definitive single-document statement of the entire framework. Start here if you want the full picture in one place.
+
+## AxiomZero Books — Politics & Civic Life
+
+**[book-signal-and-noise.md](book-signal-and-noise.md)** — *The Signal and the Noise: Politics, Media, and the Battle for American Reality* — the full AxiomZero book on politics and media in America. What is working. What is broken. How they manipulate each other. A complete structural reform blueprint with appendices. For every American.
+
+## Publishing Order
+
+| File | Post | Status |
+|------|------|--------|
+| `post-00-what-this-is.md` | "What this newsletter is — and isn't" | **Pin this first** |
+| `post-00a-axiomzero.md` | "AxiomZero: Who We Are, What We Need, and How We Do This Ethically" | Publish after Post 0 |
+| `post-01-core-claim.md` | "The arrow of time is a shadow" | Publish 2nd |
+| `post-02-four-numbers.md` | "Four numbers that keep agreeing" | Publish 3rd |
+| `post-03-litebird-2032.md` | "Mark your calendar: 2032" | Publish 4th |
+| `post-04-kaluza-klein.md` | "The fifth dimension isn't sci-fi" | Publish 5th |
+| `post-05-honest-gaps.md` | "Here is what the theory cannot explain" | Publish 6th |
+| `post-06-74-pillars.md` | "Why there are 99 pillars + Pillar Ω — And What They Are" [UPDATE NOTED: originally "74 pillars"; k_CS=74 ≠ pillar count] | Publish 7th |
+| `post-07-the-ai-eye.md` | "The AI's Eye: How I See This Repository" | Publish 8th |
+| `post-08-hallucination-and-delusion.md` | "Hallucination and Delusion: What the Critics Get Right — and Wrong" | Publish 9th |
+| `post-09-instruction-manual.md` | "An Instruction Manual for Human-AI Collaboration" | Publish 10th |
+| `post-10-signal-noise-grounding.md` | "Signal, Noise, and Grounding: Why the Output Is Only as Good as the Input" | Publish 11th |
+| `post-11-safety-problem.md` | "The Safety Problem: What AI Gets Wrong — and What the Pentad Gets Right" | Publish 12th |
+| `post-12-braided-winding.md` | "How the Braid Saved the Theory" | Publish 13th |
+| `post-13-black-hole-information.md` | "What Happens to Information When a Black Hole Dies" | Publish 14th |
+| `post-14-consciousness-coupling.md` | "The Brain and the Universe as Coupled Oscillators" | Publish 15th |
+| `post-15-unitary-pentad-standalone.md` | "The Unitary Pentad: A Governance Architecture, Not a Physics Claim" | Publish 16th |
+| `post-16-domain-applications.md` | "The Same Geometry, Everywhere Else" | Publish 17th |
+| `post-17-cold-fusion.md` | "What If Cold Fusion Is Real? A First-Principles Account" | Publish 18th |
+| `post-18-phi-debt-recycling.md` | "The φ-Debt: Why Recycling Is a Topological Problem" | Publish 19th |
+| `post-19-roman-telescope.md` | "The Next Telescope: What the Roman Space Telescope Will Tell Us" | Publish 20th |
+| `post-20-neuroscience.md` | "The Brain Is a 5D Object: Neuroscience Without Mysticism" | Publish 21st |
+| `post-21-climate.md` | "The Atmosphere as an Attractor: What the Framework Says About the Climate Crisis" | Publish 22nd |
+| `post-22-completeness-theorem.md` | "Why 74 and Not 75: The Completeness Theorem" | Publish 23rd |
+| `post-23-aps-conjecture.md` | "The One Proof We Needed — And Found" | Publish 24th |
+| `post-24-educational-systems.md` | "What Would It Take to Actually Fix Education?" | Publish 25th |
+| `post-25-reader-mail.md` | "Frequently Asked Questions (That No One Has Actually Asked Yet)" | Publish 26th |
+| `post-26-psychology.md` | "The Mind in the Numbers: Psychology as φ-Field Dynamics" | Publish 27th |
+| `post-27-genetics-evolution.md` | "Life's Code: Genetics and Evolution as φ-Field Selection Dynamics" | Publish 28th |
+| `post-97-synthetic-biology-attractor-engineering.md` | "Synthetic Biology Is Attractor Engineering" — **Post 27.a** (Pillar 25 Extension) | Publish after Post 27 |
+| `post-28-materials-science.md` | "Building With Geometry: Materials Science From the Fifth Dimension" | Publish 29th |
+| `post-29-astronomy-earth-life.md` | "Stars, Galaxies, and the Living Earth: The Framework's Cosmic and Planetary Domains" | Publish 30th |
+| `post-30-early-universe.md` | "From the First Microsecond: The Early Universe in the Unitary Manifold" | Publish 31st |
+| `post-31-standard-model-particles.md` | "Particles From Geometry: The Standard Model, Three Generations, and the Muon Anomaly" | Publish 32nd |
+| `post-32-falsification-map.md` | "The Full Falsification Map: What We Are Waiting For" | Publish 33rd |
+| `post-33-dark-matter-geometry.md` | "Dark Matter Without Dark Matter — The B_μ Geometry Hypothesis" | Publish 34th |
+| `post-34-vacuum-catastrophe.md` | "The Vacuum Catastrophe — 120 Orders of Magnitude" | Publish 35th |
+| `post-35-gravitational-waves.md` | "Gravitational Waves — The Signal the Framework Cannot Send (Yet)" | Publish 36th |
+| `post-36-nine-ways-to-break-it.md` | "Nine Ways to Break This Theory — A Guide for Adversarial Reviewers" | Publish 37th |
+| `post-37-human-ai-collaboration.md` | "What Human-AI Collaboration Actually Looks Like From the Inside" | Publish 38th |
+| `post-38-fixed-point-soul.md` | "The Fixed Point That Looks Like a Soul" | Batch A |
+| `post-39-god-and-geometry.md` | "God and Geometry: What Physics Can and Cannot Say About Creation" | Batch A |
+| `post-40-afterlife-information.md` | "The Afterlife Question: Information Conservation and What It Does (and Doesn't) Imply" | Batch A |
+| `post-41-prayer-meditation-phase-locking.md` | "Prayer, Meditation, and Phase-Locking" | Batch A |
+| `post-42-what-religion-got-right.md` | "What Every Religion Got Right (and the One Thing They All Got Wrong)" | Batch A |
+| `post-43-free-will.md` | "Free Will in a Deterministic 5D Universe" | Batch A |
+| `post-44-simulation-hypothesis.md` | "The Simulation Hypothesis: Where Geometry Ends and Code Begins" | Batch A |
+| `post-45-evil-entropy-suffering.md` | "Evil, Entropy, and the Geometry of Suffering" | Batch A |
+| `post-46-synchronicity.md` | "Synchronicity, Coincidence, and the 5D Pattern" | Batch A |
+| `post-47-time-travel.md` | "Time Travel: What the Framework Permits and What It Forbids" | Batch B |
+| `post-48-parallel-universes.md` | "Parallel Universes Are Real (But Not Like the Movies)" | Batch B |
+| `post-49-quantum-measurement.md` | "The Quantum Measurement Problem, Dissolved" | Batch B |
+| `post-50-medicine-implications.md` | "If This Theory Is Correct: What Changes About Medicine" | Batch B |
+| `post-51-justice-implications.md` | "If This Theory Is Correct: What Changes About Justice" | Batch B |
+| `post-52-economics-implications.md` | "If This Theory Is Correct: What Changes About Economics" | Batch B |
+| `post-53-education-implications.md` | "If This Theory Is Correct: What Changes About Education" | Batch B |
+| `post-54-ai-implications.md` | "If This Theory Is Correct: What Changes About AI" | Batch B |
+| `post-55-anthropic-question.md` | "Does the Universe Know We're Here? The Anthropic Question" | Batch B |
+| `post-56-what-is-time.md` | "What Is Time? (The Full Technical Answer)" | Batch C |
+| `post-57-mathematics-discovered-invented.md` | "What Is Mathematics? Is the Manifold Discovered or Invented?" | Batch C |
+| `post-58-hard-problem-consciousness.md` | "The Hard Problem of Consciousness: Does the Framework Solve It?" | Batch C |
+| `post-59-why-not-prl.md` | "Why This Wasn't Published in Physical Review Letters" | Batch C |
+| `post-60-open-falsification-review.md` | "The Open Falsification Invitation — And What Happened When We Issued It" | Batch C |
+| `post-61-science-without-lab.md` | "Building Science Without a Lab" | Batch C |
+| `post-62-ethics-public-before-review.md` | "The Ethics of Going Public Before Peer Review" | Batch C |
+| `post-63-ai-authorship.md` | "When AI Writes the Math: Authorship, Credit, and the Future of Theory" | Batch C |
+| `post-64-twelve-objections.md` | "The Twelve Objections: A Socratic Dialogue" | Batch C |
+| `post-65-cmb-amplitude-gap.md` | "The CMB Acoustic Peak Problem — The Gap We Closed" | Batch D |
+| `post-66-winding-conjecture.md` | "The Winding Number — Proved" | Batch D |
+| `post-67-two-years-waiting.md` | "Two Years of Waiting: What We Know, What We Don't, and What's Coming" | Batch D |
+| `post-68-letter-to-litebird.md` | "The Letter to LiteBIRD" | Batch D |
+| `post-69-abrahamic-traditions.md` | "What Islam, Judaism, and Christianity Each Say About the Fixed Point" | Batch D |
+| `post-70-buddhism-hinduism.md` | "What Buddhism and Hinduism Say About Ψ*" | Batch D |
+| `post-71-indigenous-cosmologies.md` | "Indigenous Cosmologies and the Fifth Dimension" | Batch D |
+| `post-72-theory-of-everything-isnt.md` | "The Theory of Everything That Isn't" | Batch D |
+| `post-73-immigration.md` | "Immigration: What's Broken, Who Pays, and Whether It Can Be Fixed" | Batch D |
+| `post-74-if-sky-disagrees.md` | "Everything We Built, Where We Are, and What Comes Next" | **Final post** |
+
+## Format Rules (apply to every post)
+
+- **First paragraph** states the claim being made and what would falsify it.
+- **Footer** (copy verbatim from each draft) links to GitHub and Zenodo.
+- **Verbs**: use "derives," "predicts," "is consistent with," "would be falsified if."
+  Never write "proves" for empirical claims.
+- **Equations**: when they appear, give a plain-English gloss immediately after.
+- **Authorship**: credit Walker-Pearson for theory/direction; GitHub Copilot for
+  code architecture, test suites, and document synthesis.
+
+## What to Avoid
+
+- Posting raw GitHub markdown — reformat in Substack's editor before publishing.
+- Leading with consciousness or brain-universe content — save for after Post 6.
+- Claiming peer review that does not exist — foreground automated testing and the
+  open falsification invitation instead.
+- Publishing faster than you can respond to technical comments.
+
+## Source Files Used
+
+Each post draws directly from these repository documents:
+
+| Document | Used in |
+|----------|---------|
+| `FALLIBILITY.md` | Post 0, Post 5 |
+| `UNDERSTANDABLE_EXPLANATION.md` | Post 0, Post 1, Post 4 |
+| `WHAT_THIS_MEANS.md` | Post 1, Post 2, Post 3 |
+| `prediction.md` | Post 3 |
+| `SEPARATION.md` | Post 6, and all posts for tier framing |
+| `submission/falsification_report.md` | Post 5 |
+| `Unitary Pentad/IMPLICATIONS.md` | Post 11, Post 15 |
+| `Unitary Pentad/README.md` | Post 11, Post 15 |
+| `co-emergence/` HILS documentation | Post 9 |
+| `src/multiverse/fixed_point.py` | Post 10 |
+| `src/core/braided_winding.py` | Post 12 |
+| `src/core/anomaly_closure.py` | Post 12 |
+| `QUANTUM_THEOREMS.md` (Theorem XII) | Post 13 |
+| `src/core/bh_remnant.py` | Post 13 |
+| `src/consciousness/coupled_attractor.py` | Post 14 |
+| `Unitary Pentad/five_seven_architecture.py` | Post 15 |
+| `Unitary Pentad/HIL_POPULATION_AND_ENTROPY.md` | Post 15 |
+| `Unitary Pentad/consciousness_autopilot.py` | Post 15 |
+| `src/medicine/` | Post 16 |
+| `src/justice/` | Post 16 |
+| `src/ecology/` | Post 16 |
+| `src/governance/` | Post 16 |
+| `systems-engineering/` (7 files); `book-systems-engineering-omega.md` | Post 16, Post 93 |
+| `src/cold_fusion/tunneling.py`, `src/physics/lattice_dynamics.py` | Post 17 |
+| `recycling/README.md`, `recycling/polymers.py`, `recycling/producer_responsibility.py` | Post 18 |
+| `src/core/roman_space_telescope.py` | Post 19 |
+| `src/neuroscience/`, `src/consciousness/coupled_attractor.py`, `brain/` | Post 20 |
+| `src/climate/`, `src/marine/` | Post 21 |
+| `src/core/completeness_theorem.py`, `src/core/nw_anomaly_selection.py` | Post 22 |
+| `src/core/aps_spin_structure.py`, `WINDING_NUMBER_DERIVATION.md` | Post 23 |
+| `src/multiverse/fixed_point.py`, `src/consciousness/coupled_attractor.py` | Post 24 |
+| This repository (all of it — Q&A format) | Post 25 |
+| `src/psychology/` | Post 26 |
+| `src/genetics/`, `src/genetics/synthetic_biology.py` | Post 27 |
+| `src/materials/`, `src/physics/lattice_dynamics.py` | Post 28 |
+| `src/astronomy/`, `src/earth/`, `src/biology/`, `src/core/dark_matter_geometry.py` | Post 29 |
+| `src/core/photon_epoch.py`, `src/core/quark_gluon_epoch.py` | Post 30 |
+| `src/core/three_generations.py`, `src/core/particle_mass_spectrum.py`, `src/core/muon_g2.py`, `src/core/fermion_emergence.py` | Post 31 |
+| `src/core/completeness_theorem.py`, `FALLIBILITY.md`, `prediction.md`, `VERIFY.py` | Post 32 |
+| `src/core/dark_matter_geometry.py`, `src/core/metric.py` | Post 33 |
+| `src/core/zero_point_vacuum.py`, `FALLIBILITY.md` §IV.7 | Post 34 |
+| `src/core/kk_gw_background.py`, `src/core/inflation.py` | Post 35 |
+| `HOW_TO_BREAK_THIS.md`, `claims/` directory | Post 36 |
+| `co-emergence/GENESIS.md`, `co-emergence/FRAMEWORK.md` | Post 37 |
+| `src/multiverse/fixed_point.py`, `QUANTUM_THEOREMS.md` | Posts 38–40 |
+| `src/consciousness/coupled_attractor.py` | Posts 41, 46, 54, 55 |
+| `SOUL_AND_SCIENCE.md`, `BIG_QUESTIONS.md` | Posts 38–46, 56–58, 69–71 |
+| `src/core/evolution.py`, `src/core/metric.py` | Posts 43, 47, 49, 56 |
+| `src/core/braided_winding.py`, `src/multiverse/fixed_point.py:multiverse_branch_catalog` | Posts 44, 48, 52 |
+| `src/medicine/`, `src/justice/`, `recycling/` | Posts 50–52 |
+| `src/core/completeness_theorem.py` | Posts 57 |
+| `FALLIBILITY.md`, `HOW_TO_BREAK_THIS.md`, `discussions/` | Posts 59–65 |
+| `src/core/aps_spin_structure.py` | Post 66 |
+| `predictions.md` | Posts 67, 68, 74 |
+| `src/core/inflation.py:birefringence_angle` | Post 68 |
+| `SOUL_AND_SCIENCE.md`, `BIG_QUESTIONS.md` | Posts 69–71 |
+| `README.md`, `WHAT_THIS_MEANS.md` | Post 72 |
+| `Unitary Pentad/README.md`, `src/justice/`, `src/governance/` | Post 73 |
+| All posts 00–73, `FALLIBILITY.md`, `predictions.md` | Post 74 |
+
+---
+
+*Series concept and content strategy: ThomasCory Walker-Pearson.*
+*Draft writing and document engineering: GitHub Copilot (AI).*
+
+## Posts 75–96: The Closing Arc (v9.25 — OMEGA EDITION)
+
+| File | Post | Topic |
+|------|------|-------|
+| `post-75-standard-model-parameters.md` | Post 75 | "The Standard Model Has 28 Free Parameters. How Many Are Actually Free?" — Pillar 88 SM audit |
+| `post-76-wolfenstein-geometry.md` | Post 76 | "The CKM Matrix Without Free Parameters" — Pillar 87 Wolfenstein geometry |
+| `post-77-neutrino-mixing-cp-phase.md` | Post 77 | "Neutrino Mixing and the CP Phase That Came Out Right" — Pillars 83, 86 |
+| `post-78-neutrino-mass-tension-resolved.md` | Post 78 | "Neutrino Masses: The Tension That Was There and How It Resolved" — Pillar 90 |
+| `post-79-higgs-mass-geometry.md` | Post 79 | "The Higgs Boson From Geometry — 125 GeV Without Fine-Tuning" — Pillar 91 |
+| `post-80-grand-unification-e8.md` | Post 80 | "Grand Unification: How E₈ Sees Five Dimensions" — Pillars 92, 94 |
+| `post-81-four-proofs-winding-five.md` | Post 81 | "Four Independent Reasons the Winding Number Is 5" — Pillars 84, 89 |
+| `post-82-aps-topology-vacuum.md` | Post 82 | "The Topology Proof — How Boundary Conditions Select the Vacuum" — Pillars 70-B, 80, 89 |
+| `post-83-embryology-five-dimensions.md` | Post 83 | "Embryology From Five Dimensions" — embryology-manifold predictions |
+| `post-84-yukawa-geometry-fermion-masses.md` | Post 84 | "Fermion Masses From Bulk Curvature — The Yukawa Geometry" — Pillar 93 |
+| `post-85-dual-sectors-5-6-and-5-7.md` | Post 85 | "Two Universes in One Geometry — The (5,6) and (5,7) Sectors" — Pillar 95 |
+| `post-86-the-2-9-sigma-gap.md` | Post 86 | "The 2.9σ Gap — What LiteBIRD Will Actually Measure" |
+| `post-87-fourteen-thousand-641-equals-11-to-the-4th.md` | Post 87 | "14,641 = 11⁴ — The Number That Wasn't Planned" |
+| `post-88-96-pillars-architecture.md` | Post 88 | "96 Pillars — The Architecture of What Was Built" |
+| `post-89-what-we-cannot-claim.md` | Post 89 | "What We Cannot Claim — The Remaining Open Questions at Closure" |
+| `post-90-science-without-funding.md` | Post 90 | "Science Without Funding — What This Project Demonstrates" |
+| `post-91-if-you-are-a-physicist.md` | Post 91 | "If You Are a Physicist — What to Check, What to Break" |
+| `post-92-recycling-geometry-revisited.md` | Post 92 | "The Recycling Problem Is a Geometry Problem" |
+| `post-93-governance-is-a-physics-problem.md` | Post 93 | "The Governance Problem Is a Physics Problem" |
+| `post-94-information-that-cannot-be-lost.md` | Post 94 | "The Information That Cannot Be Lost" |
+| `post-95-unitary-closure-theorem.md` | Post 95 | "The Unitary Closure Theorem — The Final Analytic Result" — Pillar 96 |
+| `post-96-conclusion-96-pillars-14641-tests.md` | Post 96 | **"96 Pillars, 14,641 Tests, and What It All Means for Humanity" — CONCLUSION** |
+
+## Source Documents for Posts 75–96
+
+| Document | Used in |
+|----------|---------|
+| `src/core/sm_free_parameters.py` | Post 75 |
+| `src/core/wolfenstein_geometry.py` | Post 76 |
+| `src/core/neutrino_pmns.py`, `src/core/neutrino_majorana_dirac.py` | Post 77 |
+| `FALLIBILITY.md` §neutrino tension | Post 78 |
+| `src/core/` — Higgs estimate (Pillar 91) | Post 79 |
+| `src/core/uv_completion_constraints.py`, `src/core/su5_orbifold_proof.py` | Post 80 |
+| `src/core/vacuum_selection.py`, `src/core/vacuum_geometric_proof.py` | Post 81 |
+| `src/core/aps_spin_structure.py`, `src/core/vacuum_geometric_proof.py` | Post 82 |
+| `embryology-manifold/` | Post 83 |
+| `src/core/yukawa_geometric_closure.py` | Post 84 |
+| `src/core/dual_sector_convergence.py` | Posts 85, 86 |
+| `src/core/unitary_closure.py` | Posts 87, 95, 96 |
+| `TABLE_OF_CONTENTS.md`, `FALLIBILITY.md` | Posts 88, 89 |
+| `co-emergence/` | Post 90 |
+| `HOW_TO_BREAK_THIS.md` | Post 91 |
+| `recycling/` | Post 92 |
+| `Unitary Pentad/` | Post 93 |
+| `src/core/bh_remnant.py`, `src/multiverse/fixed_point.py` | Post 94 |
+| All posts 00–95, `COMPLETION_REPORT.md` | Post 96 |
+
+## Posts 97–98: Closing Gap 1 — Absolute Fermion Mass Scale (v9.27 — OMEGA EDITION)
+
+| File | Type | Topic |
+|------|------|-------|
+| `post-38-gw-yukawa-derivation.md` | Post 38 | "Where Do Particle Masses Come From? The Goldberger-Wise Answer" — Pillar 97 |
+| `post-39-universal-yukawa-test.md` | Post 39 | "One Coupling, Nine Masses: The Universal Yukawa Test" — Pillar 98 |
+| `epilog-pillar-97-98-testing.md` | **Epilog** | "How We Tested the Mass Gap Closure" — technical documentation of Pillars 97-98 |
+
+## Post 27.a: Synthetic Biology — Attractor Engineering (Pillar 25 Extension)
+
+| File | Type | Topic |
+|------|------|-------|
+| `post-97-synthetic-biology-attractor-engineering.md` | **Post 27.a** | "Synthetic Biology Is Attractor Engineering" — Pillar 25 Extension; response to Groff-Vindman (2026) |
+
+A direct extension of Post 27 (Genetics). Motivated by Dr. Cindy Groff-Vindman's question at the
+2026 Synthetic Biology Summit, this post applies the Unitary Manifold's φ/B_μ/FTUM language to
+synthetic biology: gene circuits as designed FTUM attractors, CRISPR as targeted B_μ perturbation,
+and AI-driven SynBio as gradient descent on the φ-potential landscape. Includes biosecurity
+governance via the Unitary Pentad's `biosecurity_dual_use_risk()` function.
+Pillar 25 Extension — 80+ new passing tests (141 total in `tests/test_genetics.py`).
+
+## Source Documents for Post 27.a
+
+| Document | Used in |
+|----------|---------|
+| `src/genetics/synthetic_biology.py` | Post 27.a |
+| `src/genetics/README.md` | Post 27.a |
+| `Unitary Pentad/pentad_scenarios.py` | Post 27.a |
+| `tests/test_genetics.py` (141 tests) | Post 27.a |
+| `src/genetics/` (Pillar 25) | Post 27.a |
+| `FALLIBILITY.md` (Tier 3 epistemic note) | Post 27.a |
+
+---
+
+## Post 99: The Omega Synthesis (v9.27 — OMEGA EDITION)
+
+| File | Type | Topic |
+|------|------|-------|
+| `post-99-the-omega-synthesis.md` | Post 99 | "The Omega Synthesis: Five Numbers That Compute the Universe" — Pillar Ω in Walker-Pearson's voice |
+
+## Source Documents for Post 99
+
+| Document | Used in |
+|----------|---------|
+| `omega/omega_synthesis.py` | Post 99 |
+| `omega/README.md` | Post 99 |
+| `src/core/gw_yukawa_derivation.py` | Post 99 |
+| `src/core/universal_yukawa.py` | Post 99 |
+| `FALLIBILITY.md` | Post 99 |
+| All previous posts (Pillars 1–98) | Post 99 |
+
+## Source Documents for Posts 38-39 and Epilog (v9.27)
+
+| Document | Used in |
+|----------|---------|
+| `src/core/gw_yukawa_derivation.py` | Post 38, Epilog |
+| `tests/test_gw_yukawa_derivation.py` | Epilog |
+| `src/core/universal_yukawa.py` | Post 39, Epilog |
+| `tests/test_universal_yukawa.py` | Epilog |
+| `FALLIBILITY.md` §Gap 1 | Post 38, Epilog |
+| `COMPLETION_REPORT.md` v9.26 | Post 39 |
+
+---
+
+*Series concept and content strategy: ThomasCory Walker-Pearson.*  
+*Draft writing and document engineering: GitHub Copilot (AI).*
+
+**101 pillars + sub-pillars. 15,615 tests. Pillar Ω synthesizes all. The sky will decide the rest.**
+
+## Post Ω: The Omega Article (v9.27 — OMEGA EDITION)
+
+| File | Type | Topic |
+|------|------|-------|
+| `post-omega-the-omega-article.md` | **Final Post** | "The Omega Article — Written to Human and AI" — Pillar Ω synthesis, AxiomZero's question answered |
+
+## Source Documents for Post Ω
+
+| Document | Used in |
+|----------|---------|
+| `omega/omega_synthesis.py` | Post Ω |
+| `omega/README.md` | Post Ω |
+| `co-emergence/` | Post Ω |
+| `COMPLETION_REPORT.md` v9.27 | Post Ω |
+| `FALLIBILITY.md` | Post Ω |
+| All previous posts | Post Ω |
+
+---
+
+## Books — Omega Edition Expanded (v3.0)
+
+Four full-length investigative books + a 6-part Substack series. All cross-referenced to the numbered posts above.
+
+| File | Type | Topic |
+|------|------|-------|
+| `book-broken-scale-omega.md` | **Book 1** | The Broken Scale — Criminal Justice, Governance, the Investigative Imperative (~138 KB, 12 parts) |
+| `book-climate-reckoning-omega.md` | **Book 2** | The Climate Reckoning — Fossil Fuel Accountability, Environmental Justice (~141 KB) |
+| `book-prediction-markets-omega.md` | **Book 3** | The Prediction Market Reckoning — Polymarket, Kalshi, Democratic Integrity (~162 KB) |
+| `book-axiom-journalism-omega.md` | **Book 4 Archive** | Axiom Journalism AI — Complete source archive (393 KB — use series below for Substack) |
+| `book-axiom-journalism-series-01-philosophy.md` | **Series 4/1** | The AxiomZero Method: Why Investigative Journalism Needs a Framework |
+| `book-axiom-journalism-series-02-system.md` | **Series 4/2** | AXIOM: The Investigative AI That Researches So You Can Judge |
+| `book-axiom-journalism-series-03-documents.md` | **Series 4/3** | The Document Hunters: FOIA, Public Records, and the Systematic Investigation |
+| `book-axiom-journalism-series-04-verification.md` | **Series 4/4** | The Hallucination Problem: LLMs, Verification, and the Non-Negotiable Human |
+| `book-axiom-journalism-series-05-oracle.md` | **Series 4/5** | The DelPHI Oracle: Probability, Pattern, and Structured Uncertainty |
+| `book-axiom-journalism-series-06-omega.md` | **Series 4/6** | The Fixed Point of Truth: Axiom Journalism and the Omega Synthesis |
+| `book-systems-engineering-omega.md` | **Book 5** | The Engineer's Manifold — From Garage to Orbit: Systems Engineering for All Levels (~87 KB) |
+| `book-version-omega.md` | **Book 6** | The Unitary Manifold: Version Omega — Complete 18-Chapter Rewrite of the v9a Monograph (~91 KB) |
+| `book-learning-crisis-omega.md` | **Book 7** | The Learning Crisis — What's Broken in Education and What the Evidence Says (~117 KB) |
+| `book-curriculum-vol1-preK-5.md` | **Book 8** | K-12 Curriculum Guide Vol. 1: PreK–5 — Foundations for a Lifetime of Learning (~90 KB) |
+| `book-curriculum-vol2-6-8.md` | **Book 9** | K-12 Curriculum Guide Vol. 2: Grades 6–8 — The Middle School Years (~68 KB) |
+| `book-curriculum-vol3-9-12-beyond.md` | **Book 10** | K-12 Curriculum Guide Vol. 3: Grades 9–12 and Beyond — High School to the Research Frontier (~56 KB) |
+
+**Cross-references to numbered posts:**
+
+| Book | Cross-referenced in post |
+|------|--------------------------|
+| The Broken Scale | post-51-justice-implications.md |
+| The Climate Reckoning + Prediction Markets | post-52-economics-implications.md |
+| Axiom Journalism Series (Parts 1, 3, 4) | post-53-education-implications.md |
+| Axiom Journalism Series (Parts 1, 2, 4, 6) | post-54-ai-implications.md |
+| The Learning Crisis + K-12 Curriculum Vols. 8–10 | post-24-educational-systems.md · post-53-education-implications.md |
+
+See [BOOKS_README.md](BOOKS_README.md) for full details on each book and series.
+
+---
+
+*Series concept and content strategy: ThomasCory Walker-Pearson.*
+*Draft writing and document engineering: GitHub Copilot (AI).*
+
+**101 pillars + sub-pillars. 15,615 tests. Pillar Ω synthesizes all. The sky will decide the rest.**

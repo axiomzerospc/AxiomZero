@@ -126,11 +126,21 @@ second_law_check(sigma)
 geometric_entropy_from_state(phi, phi_star, S_boltzmann, V)
     Full geometric entropy including information-leakage correction.
 
-Theory, framework, and scientific direction: ThomasCory Walker-Pearson.
-Code architecture, test suites, document engineering, and synthesis: GitHub Copilot (AI).
 """
 
+
+
 from __future__ import annotations
+
+__provenance__ = {
+    "author": "ThomasCory Walker-Pearson",
+    "dba": "AxiomZero Technologies",
+    "github": "@wuzbak",
+    "zenodo_doi": "https://doi.org/10.5281/zenodo.19584531",
+    "license_software": "AGPL-3.0-or-later",
+    "license_theory": "Defensive Public Commons v1.0",
+    "fingerprint": "(5, 7, 74)",  # The braid triad; unique to this framework
+}
 
 import math
 from typing import Sequence
@@ -524,11 +534,3 @@ def geometric_entropy_from_state(
     D = information_leakage_fraction(phi, phi_star)
     fraction = max(0.0, 1.0 - D)
     return S_boltzmann * fraction
-
-
-# ---------------------------------------------------------------------------
-# Authorship
-# ---------------------------------------------------------------------------
-# Theory, framework, and scientific direction: ThomasCory Walker-Pearson.
-# Code architecture, test suites, document engineering, and synthesis:
-# GitHub Copilot (AI).

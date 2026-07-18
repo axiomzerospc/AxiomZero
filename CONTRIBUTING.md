@@ -11,9 +11,9 @@ verifications, extensions, and discussions — are welcome.
 git clone https://github.com/wuzbak/Unitary-Manifold-
 cd Unitary-Manifold-
 pip install -r requirements.txt pytest
-python -m pytest tests/ recycling/ "Unitary Pentad/" -q
-# Expected: 11688 passed, 1 skipped, 11 deselected, 0 failed
-python -m pytest tests/ -q           # tests/ only: 10138 passed, 1 skipped, 11 deselected
+python -m pytest tests/ recycling/ "5-GOVERNANCE/Unitary Pentad/" omega/ -q
+# Expected: 15615 passed, 330 skipped, 11 deselected, 0 failed
+python -m pytest tests/ -q           # tests/ only: ~14103 passed, 76 skipped, 11 deselected
 python -m pytest tests/ -m slow     # 11 slow tests (Richardson convergence)
 ```
 
@@ -47,9 +47,9 @@ The test suite covers:
 | Quantum unification | BH info conservation, CCR, Hawking temperature, ER=EPR (26 tests) |
 | Richardson (slow) | Second-order convergence rate in time step (11 tests) |
 | Derivation integers | Key-integer derivations: k_cs=74, n_w=5/7, k_rc=12, φ_min=18 — geometry-forced (59 tests) |
-| **Total (current)** | **Grand total: 11700 collected · 11688 passed · 1 skipped · 11 slow-deselected · 0 failed** (see README.md for full per-file breakdown) |
+| **Total (current)** | **Grand total: 15956 collected · 15615 passed · 330 skipped · 11 slow-deselected · 0 failed** (see README.md for full per-file breakdown) |
 
-> **Skip note:** 1 test in `test_arrow_of_time.py` uses a conditional `pytest.skip()` guard that fires when `fixed_point_iteration` converges in fewer than 2 steps (immediate convergence = correct behaviour). This is not a failure.
+> **Skip note:** 330 tests use conditional `pytest.skip()` guards — 76 dual-use stubs (cold fusion / lattice dynamics) and 254 Pentad product stubs. See `DUAL_USE_NOTICE.md` and `PENTAD_PRODUCT_NOTICE.md`.
 > **Slow note:** 11 tests in `test_richardson_multitime.py` are marked `@pytest.mark.slow` and deselected by default via `pytest.ini`. Run with `pytest tests/ -m slow`.
 
 ---
@@ -118,6 +118,66 @@ governance framework) are original works of ThomasCory Walker-Pearson, produced 
 **AxiomZero Technologies** trade name (DBA commenced March 26, 2026, United States).  Copyright is
 retained by ThomasCory Walker-Pearson; the DPC v1.0 and AGPL-3.0 licenses grant you broad
 freedoms to use and build upon this work — they do not transfer ownership.
+
+### Authorship roles
+
+| Role | Person / Agent |
+|------|---------------|
+| Theory, framework, and scientific direction | **ThomasCory Walker-Pearson** |
+| Code architecture, test suites, document engineering, and synthesis | **GitHub Copilot (AI)** |
+
+AI-generated contributions (code, documentation, and test suites produced by GitHub Copilot)
+are acknowledged in every `.py` source file via the SPDX header
+`# Copyright (C) 2026  ThomasCory Walker-Pearson` and the two-line credit at the bottom
+of every substantive document.  **AI contributions do not constitute co-authorship under
+academic norms** — they are acknowledged in the same way that significant software tools
+and infrastructure contributions are acknowledged, not as an equal intellectual contribution
+to the scientific theory.  Pull requests that include AI-generated code or text should note
+this in the PR description; they will be attributed using the same two-line standard.
+
+---
+
+## 6 · Developer Certificate of Origin (DCO)
+
+By submitting a pull request or patch to this repository, you certify the following
+**Developer Certificate of Origin** (version 1.1, https://developercertificate.org):
+
+> *"I hereby certify that:*
+> *(a) The contribution was created in whole or in part by me and I have the right to submit it
+> under the open source licenses indicated in the file; or*
+> *(b) The contribution is based upon previous work that, to the best of my knowledge, is covered
+> under an appropriate open source license and I have the right under that license to submit that
+> work with modifications, whether created in whole or in part by me, under the same open source
+> license (unless I am permitted to submit under a different license), as indicated in the file; or*
+> *(c) The contribution was provided directly to me by some other person who certified (a), (b) or
+> (c) and I have not modified it.*
+> *I understand and agree that this project and the contribution are public and that a record of the
+> contribution (including all personal information I submit with it, including my sign-off) is
+> maintained indefinitely and may be redistributed consistent with this project or the open source
+> license(s) involved."*
+
+**How to sign off:** Add a `Signed-off-by` line to every commit message:
+
+```
+git commit -s -m "Your commit message"
+# produces: Signed-off-by: Your Name <your@email.example>
+```
+
+Pull requests without a `Signed-off-by` trailer on every commit may be asked to
+rebase and add the sign-off before merging.
+
+### Additional grant to copyright holder
+
+By submitting a contribution, you additionally grant **ThomasCory Walker-Pearson**
+a perpetual, worldwide, royalty-free, non-exclusive licence to use, reproduce, modify,
+distribute, sub-license (including under commercial terms as described in
+[`COMMERCIAL_TERMS.md`](COMMERCIAL_TERMS.md) § 4-A), and otherwise exploit your
+contribution, for the purpose of operating and commercialising the Unitary Manifold
+project in accordance with its open-core business model.
+
+This additional grant does **not** restrict your own rights in your contribution; you
+retain whatever rights you held before submitting.  The public's rights under DPC v1.0
+and AGPL-3.0 are never diminished by this grant.
 
 ---
 

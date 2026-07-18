@@ -1,266 +1,137 @@
-# Separation of Concerns — What Is Physics, What Is Application
+# SEPARATION.md
+## Epistemic Boundary Between Physics Claims and Phenomenological Bridges
 
-*Unitary Manifold v9.11 — ThomasCory Walker-Pearson, 2026*
+This document defines the precise boundary between two distinct categories
+of content in the Unitary Manifold repository:
 
----
+1. **Physics Claims** — statements derived from the 5D metric ansatz, backed
+   by proofs, algebraic theorems, or observational constraints, and expressly
+   falsifiable.
 
-## Why This Document Exists
+2. **Phenomenological Bridges** — mathematical analogies, interpretive models,
+   or conceptual extensions that borrow the UM's mathematical structure but are
+   NOT derived from the 5D action and have no current experimental test (or have
+   an identified but as-yet-unperformed test).
 
-All 60+ "Pillars" in this repository look the same: each has Python source code,
-automated tests, and a "✓ passed" badge.  That visual equality is **misleading**.
-
-The epistemic status of
-
-> "test_medicine.py passes 139 tests"
-
-is fundamentally different from
-
-> "test_inflation.py passes 271 tests"
-
-In the first case the tests confirm that the code faithfully implements the
-definition *"disease = φ-deviation from homeostasis fixed point."*  They say
-nothing about whether disease is actually a 5D geometric phenomenon.
-
-In the second case the tests confirm that the code correctly computes a CMB
-spectral index nₛ from the KK geometry — a quantity that can be compared
-directly against real Planck 2018 satellite data.
-
-This document makes the distinction explicit so that neither you nor any
-downstream reader confuses one for the other.
+This distinction matters.  Conflating them would misrepresent the framework's
+epistemic status and damage its scientific credibility.
 
 ---
 
-## The Four Tiers
+## Category 1 — Physics Claims (derived from the 5D action)
 
-### TIER 1 — Physics Core ✅ Verified mathematical physics
+The following are formal predictions or theorems of the Unitary Manifold:
 
-**Location:** `src/core/`, `src/holography/`, `src/multiverse/`  
-**Tests:** `tests/test_metric.py`, `tests/test_evolution.py`,
-`tests/test_inflation.py`, `tests/test_braided_winding.py`,
-`tests/test_boundary.py`, `tests/test_fixed_point.py`, and related
-
-**What it is:**
-The actual scientific claim.  Five-dimensional Kaluza–Klein geometry with Bμ
-as the irreversibility gauge field.  The coupling constant α = φ₀⁻² is
-*derived* from the 5D cross-block Riemann tensor — it is not a free parameter.
-
-**Testable predictions against real data:**
-
-| Observable | Prediction | Measurement | Status |
-|------------|-----------|-------------|--------|
-| CMB spectral index nₛ | 0.9635 | 0.9649 ± 0.0042 (Planck 2018) | ✅ Within 1σ |
-| CMB birefringence β | ≈ 0.331° | 0.30° ± 0.11° (Diego-Palazuelos 2022) | ✅ Consistent |
-| Tensor-to-scalar ratio r | ~0.0315 (braided) | < 0.036 (BICEP/Keck) | ⚠️ Resolved via (5,7) braiding — speculative |
-
-**Open tension:** The canonical n_w = 5 mode gives r > 0.036, violating
-BICEP/Keck.  The braided (5,7) resolution is a real mathematical structure
-but has not been independently confirmed.  This is documented honestly in
-`HOW_TO_BREAK_THIS.md` §3.
-
-**Unification claims — five specific gaps (see `UNIFICATION_PROOF.md` Part XII):**
-
-| Claim | Gap |
-|-------|-----|
-| Im(S_eff) = Feynman path integral | Quantisation procedure is missing; this is an identification |
-| φ² = Born rule | Hilbert space structure (linearity, superposition) not derived |
-| UEUM → Schrödinger equation | Reverse-engineered from known result; not a forward derivation |
-| λBμ = electromagnetic potential | Recovery by construction; not an independent prediction |
-| KK tower = Standard Model | SU(3)×SU(2)×U(1) and chiral fermions are not derived |
-
-These gaps do not invalidate the KK geometry or the α derivation.  They define what a complete proof would need to supply.
-
-**What the tests prove:**
-- The KK geometry pipeline (4D→5D→4D) is implemented correctly
-- α is genuinely derived from the geometry, not inserted by hand
-- The CMB predictions are computed correctly from the stated equations
-- The code is internally self-consistent
-
-**What the tests do NOT prove:** That the framework is the correct description
-of nature.  External observational discrimination from competing models is
-still required.
+| Claim | Status | Pillar / File | Falsifier |
+|-------|--------|---------------|-----------|
+| n_w ∈ {5, 7} from Z₂ orbifold | PROVED | Pillars 39, 67 | Any observed n_s excluding both |
+| η̄(5) = ½, η̄(7) = 0 | DERIVED | Pillar 70-B (`aps_spin_structure.py`) | — (algebraic) |
+| n_w = 5 selected from {5,7} by GW geometry | DERIVED | Pillar 70-C (`geometric_chirality_uniqueness.py`) | Cosmological observation of n_w ≠ 5 |
+| k_CS = 74 from CS cubic integral | DERIVED | Pillar 99-B (`anomaly_closure.py`) | — (algebraic) |
+| n_s = 0.9635 | PREDICTION | Pillar 27 | Planck n_s outside 2σ window |
+| r = 0.0315 | PREDICTION | Pillar 27 | BICEP/Keck r > 0.036 |
+| β ∈ {0.273°, 0.331°} | PREDICTION | Pillar 27 | LiteBIRD β outside [0.22°, 0.38°] |
+| 9 of 28 SM parameters derived | AUDIT | Pillar 88 (`sm_free_parameters.py`) | Any derived parameter measured to conflict |
+| sin²θ_W, α_s from SU(5) orbifold | PROVED (Pillar 94) | `su5_orbifold_proof.py` | GUT-scale measurement |
+| Gamow factor enhancement (cold fusion) | FALSIFIABLE PREDICTION | Pillar 15 | Calorimetry null at predicted COP |
 
 ---
 
-### TIER 2 — Speculative Physics Extensions ⚠️ Physically motivated, unconfirmed
+## Category 2 — Phenomenological Bridges (mathematical analogies, not physics derivations)
 
-**Location:** `src/core/black_hole_transceiver.py`, `src/core/particle_geometry.py`,
-`src/core/dark_matter_geometry.py`, `src/consciousness/`, `src/astronomy/`,
-`src/atomic_structure/`, `src/cold_fusion/`
+The following modules use UM mathematical structure as a language for
+modelling non-physics domains.  They are NOT predictions of the 5D action.
 
-#### Tier 2→3 Bridge (Pillar 9-B)
+### 2.1 Consciousness Coupling (`src/consciousness/coupled_attractor.py`)
 
-**Location:** `src/consciousness/consciousness_deployment.py`
+**What it is:** A mathematical analogy in which a "brain manifold" and
+"universe manifold" are coupled oscillators governed by the same field
+equations as the UM.  The birefringence angle β is used as a coupling
+constant.
 
-A dedicated bridge module maps the converged ``CoupledSystem`` (Pillar 9) onto
-the 17 analogical application domains (Pillars 10–26).  It extracts the bridge
-observables (``phi_eff``, ``info_gap``, ``resonance_quality``,
-``entropy_coherence``, ``beta``) and provides one deployment method per domain.
+**What it is NOT:**
+- Not a QFT derivation.  No path integral, Feynman diagram, or partition
+  function in the UM produces the brain-universe coupling from the 5D action.
+- Not a prediction of the framework.  The "Information Gap", "Moiré alignment",
+  and "samadhi limit" are interpretive labels, not observational categories.
+- The claim that brain-universe coupling occurs through the KK radion field has
+  no current experimental test.
 
-**Epistemic status:** sits at the Tier 2→3 boundary.  The consciousness-bridge
-side is speculative (Tier 2); the domain-model side is analogical (Tier 3).
-The bridge does **not** claim that the physics is "solved," nor that medicine,
-justice, or governance are literally 5D geometric phenomena.
+**The one testable prediction:**
+The resonance-ratio lock ω_brain/ω_univ → 5/7 implies grid-cell module spacing
+ratios cluster near 7/5 = 1.40.  This is compared against published data in
+`grid_cell_falsification_test()` (Stensola et al. 2012; Barry et al. 2007).
+A deviation > 2σ from the prediction at sufficient sample size would FALSIFY
+this specific claim.
 
-**Tests:** `tests/test_consciousness_deployment.py` (~104 tests).
+**Classification:** Phenomenological Bridge — mathematical analogy, not physics claim.
 
-**What it is:**
-Consequences that follow *mathematically* if Tier 1 is correct.  These extend
-the framework into domains where it makes contact with real physics, but where
-independent experimental confirmation is either absent or contested.
+### 2.2 Medicine, Justice, Governance, Psychology, Ecology, Climate, Marine
+(`src/medicine/`, `src/justice/`, `src/governance/`, `src/psychology/`,
+`src/ecology/`, `src/climate/`, `src/marine/`)
 
-**Epistemic rule:** "This follows from the framework" ≠ "This is true."
-The framework could still be wrong; if it is, these extensions fall with it.
+**What they are:** Domain models that use the UM's φ-based attractor
+framework as a mathematical organising principle for complex-systems analysis.
 
-| Pillar | Module | Claim | Confirmable? |
-|--------|--------|-------|--------------|
-| 6 | `black_hole_transceiver.py` | BH information via 5D topology; Hubble tension via α-drift | Not yet |
-| 7 | `particle_geometry.py` | Particles as winding modes; mass from 5D loop curvature | Not yet |
-| 8 | `dark_matter_geometry.py` | Dark matter as Bμ geometric pressure | Not yet |
-| 9 | `consciousness/coupled_attractor.py` | Consciousness as Ψ*_brain ⊗ Ψ*_univ coupled fixed point | Speculative |
-| 11 | `astronomy/` | Stars/planets as FTUM fixed points | Partially testable |
-| 14 | `atomic_structure/` | Hydrogen spectrum from KK modes | Internally consistent; Rydberg inserted not derived |
-| 15 | `cold_fusion/` | φ-enhanced tunneling explains anomalous heat | Contested experimental domain |
+**What they are NOT:** Predictions of the 5D Kaluza-Klein geometry.  The
+equations in these modules use the same functional forms (φ-attractors,
+HILS coupling constants) as the physics modules, but the mapping from 5D
+geometry to, e.g., criminal sentencing or ecosystem dynamics is analogy,
+not derivation.
 
-**What the tests prove:** The models are internally self-consistent.  
-**What the tests do NOT prove:** The models are physically correct.
+**Classification:** Phenomenological Bridge — mathematical framework application.
 
----
+### 2.3 The Unitary Pentad (`5-GOVERNANCE/Unitary Pentad/`)
 
-### TIER 3 — Analogical Applications 🔵 Mathematical framework; not physics claims
+**What it is:** An independent governance framework (HILS — Human-in-the-Loop
+Systems) that borrows mathematical structure from the UM but does NOT depend
+on the UM physics being correct.
 
-**Location:** `src/chemistry/`, `src/earth/`, `src/biology/`, `src/medicine/`,
-`src/justice/`, `src/governance/`, `src/neuroscience/`, `src/ecology/`,
-`src/climate/`, `src/marine/`, `src/psychology/`, `src/genetics/`,
-`src/materials/`, `recycling/`
+**What it is NOT:** A physics prediction.  The Pentad's "Axiom" structure,
+"Sentinel Capacity", and "HIL phase shift" are governance constructs, not KK
+geometry theorems.
 
-**What it is:**
-The φ/Bμ mathematical structure is applied as a *modeling language* for other
-domains.  Each module defines domain quantities in terms of φ-fields and shows
-that the resulting equations are internally consistent.
-
-**The critical distinction — read carefully:**
-
-> A passing test in `test_medicine.py` confirms that the code faithfully
-> implements the definition: *"disease is a deviation from the body's
-> φ-homeostasis fixed point."*
->
-> It does **not** confirm that disease is actually a 5D geometric phenomenon.
->
-> The definition could be wrong.  The test cannot see that.
-
-These modules are better understood as:
-*"If you model this domain using this mathematical structure, here is what
-follows."* That is potentially useful.  It may yield novel frameworks for
-thinking about complex systems.  But it is a **different kind of claim** from
-Tier 1, and should be read as such.
-
-| Pillar | Module | Domain modeled |
-|--------|--------|----------------|
-| 10 | `chemistry/` | Chemical bonds and reactions |
-| 12 | `earth/` | Geology, oceanography, meteorology |
-| 13 | `biology/` | Life as negentropy attractor |
-| 16 | `recycling/` | Material entropy accounting |
-| 17 | `medicine/` | Disease as φ-deviation |
-| 18 | `justice/` | Justice as φ-equity |
-| 19 | `governance/` | Governance as φ-stability |
-| 20 | `neuroscience/` | Neural dynamics as φ-field |
-| 21 | `ecology/` | Ecosystems as φ-dynamics |
-| 22 | `climate/` | Climate as φ-radiative engine |
-| 23 | `marine/` | Marine science as φ-fluid |
-| 24 | `psychology/` | Behaviour as φ-field |
-| 25 | `genetics/` | Genetics as φ-information archive |
-| 26 | `materials/` | Materials as φ-lattice |
-
-**Falsifiability:** These modules are not straightforwardly falsifiable in the
-way Tier 1 predictions are.  There is no single experiment that would confirm
-or refute "justice is a φ-equity process."  This is a feature of the analogy,
-not a bug — but it means these modules are *not* in the same epistemic category
-as the CMB predictions.
+**Classification:** Independent governance framework — not a physics claim.
 
 ---
 
-### TIER 4 — Independent Frameworks 🟣 Self-contained; does not depend on the physics
+## How to Use This Document
 
-**Location:** `Unitary Pentad/`
+When writing documentation, blog posts, or paper abstracts about the UM:
 
-**What it is:**
-A 5-node governance and decision-making architecture inspired by the
-framework's structure (5D geometry, fixed points, attractor dynamics) but
-operating as an independent system.  Its correctness does not depend on the
-physics theory being right.
+- **Only cite Category 1 items** as predictions or derivations of the framework.
+- **Clearly label Category 2 items** as "phenomenological model", "mathematical
+  analogy", or "framework application" before presenting them.
+- **Do not** describe the consciousness coupling, domain models, or Pentad as
+  "derived from the 5D action" or "predicted by the UM geometry".
 
-**Modules (as of v1.1):**
+When adding new modules:
 
-| File | Purpose |
-|---|---|
-| `unitary_pentad.py` | 5-body master equation; PentadSystem; pentagonal coupling |
-| `pentad_scenarios.py` | Collapse detection; Trust Erasure; asymmetric stress test |
-| `stochastic_jitter.py` | Langevin noise extension; (5,7)-braid jitter-suppression test |
-| `non_hermitian_coupling.py` | Directed AI↔Human influence; Berry phase accumulation |
-| `hils_thermalization.py` | Cold-start handover protocol; deception-guard warm-up |
-| `consciousness_autopilot.py` | 5+7 body autopilot; AWAITING\_SHIFT / SETTLING state machine |
-| `collective_braid.py` | Moiré alignment; observer stabilisation; ripple effect |
-| `seed_protocol.py` | Adversarial survival protocol |
-| `lesson_plan.py` | Pedagogical fixed-point sequence |
-| `distributed_authority.py` | Beacon entropy; manipulation resistance |
-| `sentinel_load_balance.py` | Sentinel capacity; load redistribution |
-| `mvm.py` | Minimum Viable Manifold search |
-
-**Tests:** `python3 -m pytest "Unitary Pentad/" -q`  
-**What the tests prove:** The Pentad system's internal logic is correct.
+- Determine which category the new work falls into *before* writing the code.
+- Add the module to the appropriate table above.
+- If it is Category 2, add the `EPISTEMIC STATUS — PHENOMENOLOGICAL BRIDGE`
+  disclaimer to the module docstring.
 
 ---
 
-## What the Passing Tests Actually Mean
+## Why This Matters
 
-| Test file | Tier | What "passing" proves |
-|-----------|------|-----------------------|
-| `test_metric.py` | 1 | KK geometry correctly implemented |
-| `test_evolution.py` | 1 | Field evolution correctly implemented |
-| `test_inflation.py` | 1 | CMB predictions computed correctly |
-| `test_braided_winding.py` | 1 | Winding states and birefringence computed correctly |
-| `test_boundary.py` | 1 | Holographic boundary dynamics correct |
-| `test_fixed_point.py` | 1 | FTUM iteration correct |
-| `test_quantum_unification.py` | 1–2 | QM/EM projections self-consistent |
-| `test_black_hole_transceiver.py` | 2 | BH model internally consistent |
-| `test_atomic_structure.py` | 2 | KK atomic model internally consistent |
-| `test_cold_fusion.py` | 2 | φ-tunneling model internally consistent |
-| `test_chemistry.py` through `test_materials.py` | 3 | Each domain model internally consistent |
-| `test_medicine.py` | 3 | φ-homeostasis model of disease internally consistent |
-| `test_justice.py` | 3 | φ-equity model of justice internally consistent |
-| `test_governance.py` | 3 | φ-stability model of governance internally consistent |
+The Unitary Manifold's scientific credibility rests entirely on the honesty
+and precision of its Category 1 claims.  Those claims are falsifiable,
+derivation-backed, and numerically verifiable.  Conflating them with Category 2
+analogies would:
 
-**Summary:**
-> Passing tests means: **the code is correct.**  
-> It does not mean: **all the claims are physically true.**
+1. Make the framework unfalsifiable in practice (which specific claim is being
+   tested?).
+2. Damage the credibility of the genuine physics predictions.
+3. Misrepresent the framework to scientists and the public.
 
-The FALLIBILITY.md document states this at the level of a refereed submission.
-This document maps which claims need which kind of validation.
+The phenomenological bridges are valuable as mathematical languages for complex
+systems thinking.  They do not need to be physics claims to be useful.
 
 ---
 
-## How to Navigate This Repository
+*SEPARATION.md — version 1.0 — May 2026*
 
-**If you want the physics theory (Tier 1):**
-→ Start with `WHAT_THIS_MEANS.md`  
-→ Read `README.md §2` for the mathematics  
-→ Read `UNIFICATION_PROOF.md` for the formal proof  
-→ The key open question: does β ≈ 0.331° match future CMB observations?
-
-**If you want the speculative extensions (Tier 2):**
-→ Read each Pillar's source file docstring for the physical motivation  
-→ Treat as: "here is what follows *if* the theory is correct"
-
-**If you want the analogical applications (Tier 3):**
-→ Read them as mathematical frameworks for modeling complex systems  
-→ Do NOT read them as physics proofs about medicine, justice, or governance
-
-**If you want the Unitary Pentad (Tier 4):**
-→ `Unitary Pentad/README.md` is the entry point  
-→ It is self-contained and does not depend on the physics being correct
-
----
-
-*This document was written because intellectual honesty requires it.*  
-*Passing tests and a high pillar count are not evidence of physical truth.*  
-*The physics core stands on its own and deserves to be evaluated on its own merits.*
+*Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.*
+*Code architecture, test suites, document engineering, and synthesis: **GitHub Copilot** (AI).*
